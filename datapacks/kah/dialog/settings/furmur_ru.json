@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:notice",
+  "title": "Выбор маньяка",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Введите имя игрока, который станет маньяком в следующем раунде! Также можно использовать @s, @p, @r!"
+  },
+  "inputs": [
+    {
+      "type": "minecraft:text",
+      "key": "furmur",
+      "label": ""
+    }
+  ],
+  "can_close_with_escape": true,
+  "pause": false,
+  "action": {
+    "label": "Сделать маньяком",
+    "action": {
+      "type": "dynamic/run_command",
+      "template": "scoreboard players set $(furmur) furmur 1"
+    }
+  }
+}

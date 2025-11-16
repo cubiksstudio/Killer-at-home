@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:confirmation",
+  "title": "Operator mode",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Only the operator who has started this mode will be able to start the game!\n When the operator mode is enabled, start the game through the admin panel! The game start button will not be available!"
+  },
+  "inputs": [],
+  "can_close_with_escape": true,
+  "pause": false,
+  "yes": {
+    "label": "Turn on",
+    "tooltip": "Trunt on operator mode",
+    "action": {
+      "type": "run_command",
+      "command": "function kah:settings/operator_mode/on"
+    }
+  },
+  "no": {
+    "label": "Turn off",
+    "tooltip": "Trunt off operator mode",
+    "action": {
+      "type": "run_command",
+      "command": "function kah:settings/operator_mode/off"
+    }
+  }
+}
