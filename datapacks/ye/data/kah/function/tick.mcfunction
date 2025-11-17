@@ -193,8 +193,12 @@ execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run kill @s
 
 #execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
 
+
 execute if entity @a[team=kids] unless entity @a[team=murder] run scoreboard players set *var win 3
-#execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
+execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
+
+execute unless entity @a[team=kids] if entity @a[team=murder] run scoreboard players set *var win 1
+execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
 
 execute if score *game timer matches 0 run scoreboard players set *var win 0
 execute if score *game timer matches 0 run function kah:util/game/end

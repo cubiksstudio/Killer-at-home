@@ -9,6 +9,7 @@
     "criteria": {
       "minecraft:jungle": "2025-11-16 19:46:23 +0300",
       "minecraft:river": "2025-11-16 19:15:13 +0300",
+      "minecraft:old_growth_spruce_taiga": "2025-11-17 11:25:26 +0300",
       "minecraft:plains": "2025-11-16 19:15:17 +0300"
     },
     "done": false
@@ -170,18 +171,6 @@
     },
     "done": true
   },
-  "minecraft:recipes/building_blocks/dark_oak_slab": {
-    "criteria": {
-      "has_planks": "2025-11-16 21:47:44 +0300"
-    },
-    "done": true
-  },
-  "minecraft:recipes/redstone/dark_oak_door": {
-    "criteria": {
-      "has_planks": "2025-11-16 21:47:44 +0300"
-    },
-    "done": true
-  },
   "minecraft:recipes/redstone/calibrated_sculk_sensor": {
     "criteria": {
       "has_amethyst_shard": "2025-11-16 21:47:28 +0300"
@@ -191,6 +180,30 @@
   "minecraft:recipes/building_blocks/tinted_glass": {
     "criteria": {
       "has_amethyst_shard": "2025-11-16 21:47:28 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/tools/spyglass": {
+    "criteria": {
+      "has_amethyst_shard": "2025-11-16 21:47:28 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/amethyst_block": {
+    "criteria": {
+      "has_amethyst_shard": "2025-11-16 21:47:28 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/dark_oak_slab": {
+    "criteria": {
+      "has_planks": "2025-11-16 21:47:44 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/redstone/dark_oak_door": {
+    "criteria": {
+      "has_planks": "2025-11-16 21:47:44 +0300"
     },
     "done": true
   },
@@ -215,18 +228,6 @@
   "minecraft:recipes/misc/stick": {
     "criteria": {
       "has_planks": "2025-11-16 21:47:44 +0300"
-    },
-    "done": true
-  },
-  "minecraft:recipes/tools/spyglass": {
-    "criteria": {
-      "has_amethyst_shard": "2025-11-16 21:47:28 +0300"
-    },
-    "done": true
-  },
-  "minecraft:recipes/building_blocks/amethyst_block": {
-    "criteria": {
-      "has_amethyst_shard": "2025-11-16 21:47:28 +0300"
     },
     "done": true
   },
