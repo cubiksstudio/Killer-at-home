@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:confirmation",
+  "title": "Режим оператора",
+  "body": {
+    "type": "minecraft:plain_message",
+    "contents": "Запускать игру сможет только оператор, запустивший этот режим!\n При включёном режиме оператора, запускаете игру через админ панель! Кнопка старта игры будет не доступна!"
+  },
+  "inputs": [],
+  "can_close_with_escape": true,
+  "pause": false,
+  "yes": {
+    "label": "Включить",
+    "tooltip": "Включает режим оператора",
+    "action": {
+      "type": "run_command",
+      "command": "function kah:settings/operator_mode/on"
+    }
+  },
+  "no": {
+    "label": "Выключить",
+    "tooltip": "Выключае режим оператора",
+    "action": {
+      "type": "run_command",
+      "command": "function kah:settings/operator_mode/off"
+    }
+  }
+}
