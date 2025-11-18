@@ -261,5 +261,17 @@
     },
     "done": true
   },
+  "minecraft:recipes/misc/charcoal": {
+    "criteria": {
+      "has_log": "2025-11-18 16:21:29 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/acacia_planks": {
+    "criteria": {
+      "has_log": "2025-11-18 16:21:29 +0300"
+    },
+    "done": true
+  },
   "DataVersion": 4440
 }

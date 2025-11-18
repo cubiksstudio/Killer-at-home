@@ -109,3 +109,5 @@ data modify storage lang key18 set value {'text':'сарая','color':'#bfbd3f'}
 data modify storage lang key19 set value {'text':'кладовки','color':'#93e6d1'}
 data modify storage lang openGate set value {'text':' открыл ворота! Направляйся к выходу!','color':'white'}
 data modify storage lang openGateTittle set value {'text':'Ворота открыты!','color':'cyan'}
+
+data modify storage lang gameend set value {'text':'Конец игры!','color':'white'}

@@ -14,22 +14,29 @@ kill @e[type=minecraft:armor_stand,tag=Trap]
 kill @e[type=minecraft:item_display,tag=lock]
 clear @a
 kill @e[type=minecraft:interaction,tag=door]
-execute if score *var lang matches 1 if score *var win matches -1 run tellraw @a ["",{"text":"Конец игры!!! "}]
-execute if score *var lang matches 2 if score *var win matches -1 run tellraw @a ["",{"text":"Game over!!! "}]
-execute if score *var lang matches 1 if score *var win matches -1 run tellraw @a ["",{"text":"Оператор принудительно закончил игру!","color":"aqua"}]
-execute if score *var lang matches 2 if score *var win matches -1 run tellraw @a ["",{"text":"Operator finished the game!","color":"aqua"}]
-execute if score *var lang matches 1 if score *var win matches 0..1 run tellraw @a ["",{"text":"Конец игры!!! "}]
-execute if score *var lang matches 1 if score *var win matches 0 run tellraw @a ["",{"text":"Дети победили!","color":"green"}]
-execute if score *var lang matches 1 if score *var win matches 1 run tellraw @a ["",{"text":"Маньяк победили!","color":"red"}]
-execute if score *var lang matches 2 if score *var win matches 0..1 run tellraw @a ["",{"text":"Game over!!! "}]
-execute if score *var lang matches 2 if score *var win matches 0 run tellraw @a ["",{"text":"kids win!","color":"green"}]
-execute if score *var lang matches 2 if score *var win matches 1 run tellraw @a ["",{"text":"Killer win!","color":"red"}]
-execute if score *var lang matches 1 if score *var win matches 3 run tellraw @a ["",{"text":"Конец игры!!! "}]
-execute if score *var lang matches 2 if score *var win matches 3 run tellraw @a ["",{"text":"Game over!!! "}]
-execute if score *var lang matches 1 if score *var win matches 3 run tellraw @a ["",{"text":"Маньяк вышел из игры!","color":"aqua"}]
-execute if score *var lang matches 2 if score *var win matches 3 run tellraw @a ["",{"text":"Killer left the game!","color":"aqua"}]
-execute if score *var lang matches 1 if score *game timer matches 0 run tellraw @a ["",{"text":"Конец игры!!! "}]
-execute if score *var lang matches 2 if score *game timer matches 0 run tellraw @a ["",{"text":"Game over!!! "}]
-execute if score *var lang matches 1 if score *game timer matches 0 run tellraw @a ["",{"text":"Время вышло! Маньяк победил!","color":"dark_purple"}]
-execute if score *var lang matches 2 if score *game timer matches 0 run tellraw @a ["",{"text":"Time's up! Killer won!","color":"dark_purple"}]
+
+
+
+
 team join lobby @a
+
+
+tellraw @a {storage:"lang",nbt:"gameend"}
+
+execute if score *var win matches -1 run tellraw @a ["",{"text":"Оператор принудительно закончил игру!","color":"aqua"}]
+
+execute if score *var win matches -1 run tellraw @a ["",{"text":"Operator finished the game!","color":"aqua"}]
+execute if score *var win matches 0..1 run tellraw @a ["",{"text":"Конец игры!!! "}]
+execute if score *var win matches 0 run tellraw @a ["",{"text":"Дети победили!","color":"green"}]
+execute if score *var win matches 1 run tellraw @a ["",{"text":"Маньяк победили!","color":"red"}]
+execute if score *var win matches 0..1 run tellraw @a ["",{"text":"Game over!!! "}]
+execute if score *var win matches 0 run tellraw @a ["",{"text":"kids win!","color":"green"}]
+execute if score *var win matches 1 run tellraw @a ["",{"text":"Killer win!","color":"red"}]
+execute if score *var win matches 3 run tellraw @a ["",{"text":"Конец игры!!! "}]
+execute if score *var win matches 3 run tellraw @a ["",{"text":"Game over!!! "}]
+execute if score *var win matches 3 run tellraw @a ["",{"text":"Маньяк вышел из игры!","color":"aqua"}]
+execute if score *var win matches 3 run tellraw @a ["",{"text":"Killer left the game!","color":"aqua"}]
+execute if score *game timer matches 0 run tellraw @a ["",{"text":"Конец игры!!! "}]
+execute if score *game timer matches 0 run tellraw @a ["",{"text":"Game over!!! "}]
+execute if score *game timer matches 0 run tellraw @a ["",{"text":"Время вышло! Маньяк победил!","color":"dark_purple"}]
+execute if score *game timer matches 0 run tellraw @a ["",{"text":"Time's up! Killer won!","color":"dark_purple"}]

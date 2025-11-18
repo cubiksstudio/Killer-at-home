@@ -15,7 +15,7 @@ scoreboard players set *var help 0
 execute if score *var lang matches 1 run title @a[team=murder] title "Игра началась!"
 execute if score *var lang matches 2 run title @a[team=murder] title "Game start!"
 
-function kah:doors/wow_set
+execute if score *var map matches 1 run function kah:doors/wow_set/map1
 function kah:doors/set
 function kah:doors/keyspawn
 
@@ -23,7 +23,7 @@ function kah:doors/keyspawn
 #роли
 execute as @a[team=kids] run function kah:roles/give_kids
 
-execute if score *var lang matches 1 as @a[team=murder] run function kah:roles/give_killer_ru
+execute as @a[team=murder] run function kah:roles/give_killer
 
 
 #лифт

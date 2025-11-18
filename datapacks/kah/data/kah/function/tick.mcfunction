@@ -200,6 +200,9 @@ execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:u
 execute unless entity @a[team=kids] if entity @a[team=murder] run scoreboard players set *var win 1
 execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
 
+execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run tp @a 73 -19 13 180 0
+execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run team join lobby
+
 execute if score *game timer matches 0 run scoreboard players set *var win 0
 execute if score *game timer matches 0 run function kah:util/game/end
 
