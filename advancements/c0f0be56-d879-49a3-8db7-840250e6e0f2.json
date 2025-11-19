@@ -273,5 +273,11 @@
     },
     "done": true
   },
+  "minecraft:recipes/building_blocks/mangrove_planks": {
+    "criteria": {
+      "has_logs": "2025-11-18 17:00:32 +0300"
+    },
+    "done": true
+  },
   "DataVersion": 4440
 }

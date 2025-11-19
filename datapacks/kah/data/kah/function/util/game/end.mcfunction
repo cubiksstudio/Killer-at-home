@@ -21,22 +21,25 @@ kill @e[type=minecraft:interaction,tag=door]
 team join lobby @a
 
 
-tellraw @a {storage:"lang",nbt:"gameend"}
+execute if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"gameend","interpret":true}
+execute if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"gameend_en","interpret":true}
 
-execute if score *var win matches -1 run tellraw @a ["",{"text":"Оператор принудительно закончил игру!","color":"aqua"}]
+────
 
-execute if score *var win matches -1 run tellraw @a ["",{"text":"Operator finished the game!","color":"aqua"}]
-execute if score *var win matches 0..1 run tellraw @a ["",{"text":"Конец игры!!! "}]
-execute if score *var win matches 0 run tellraw @a ["",{"text":"Дети победили!","color":"green"}]
-execute if score *var win matches 1 run tellraw @a ["",{"text":"Маньяк победили!","color":"red"}]
-execute if score *var win matches 0..1 run tellraw @a ["",{"text":"Game over!!! "}]
-execute if score *var win matches 0 run tellraw @a ["",{"text":"kids win!","color":"green"}]
-execute if score *var win matches 1 run tellraw @a ["",{"text":"Killer win!","color":"red"}]
-execute if score *var win matches 3 run tellraw @a ["",{"text":"Конец игры!!! "}]
-execute if score *var win matches 3 run tellraw @a ["",{"text":"Game over!!! "}]
-execute if score *var win matches 3 run tellraw @a ["",{"text":"Маньяк вышел из игры!","color":"aqua"}]
-execute if score *var win matches 3 run tellraw @a ["",{"text":"Killer left the game!","color":"aqua"}]
-execute if score *game timer matches 0 run tellraw @a ["",{"text":"Конец игры!!! "}]
-execute if score *game timer matches 0 run tellraw @a ["",{"text":"Game over!!! "}]
-execute if score *game timer matches 0 run tellraw @a ["",{"text":"Время вышло! Маньяк победил!","color":"dark_purple"}]
-execute if score *game timer matches 0 run tellraw @a ["",{"text":"Time's up! Killer won!","color":"dark_purple"}]
+execute if score *var win matches 0 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"kw","interpret":true}
+execute if score *var win matches 0 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"kw_en","interpret":true}
+
+
+execute if score *var win matches 1 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"mw","interpret":true}
+execute if score *var win matches 1 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"mw_en","interpret":true}
+
+
+execute if score *var win matches 3 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"ml","interpret":true}
+execute if score *var win matches 3 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"ml_en","interpret":true}
+
+
+execute if score *var win matches -1 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"oftg","interpret":true}
+execute if score *var win matches -1 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"oftg_en","interpret":true}
+
+execute if score *var win matches 228 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"oftg","interpret":true}
+execute if score *var win matches 228 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"oftg_en","interpret":true}

@@ -111,3 +111,16 @@ data modify storage lang openGate set value {'text':' открыл ворота!
 data modify storage lang openGateTittle set value {'text':'Ворота открыты!','color':'cyan'}
 
 data modify storage lang gameend set value {'text':'Конец игры!','color':'white'}
+data modify storage lang oftg set value {'text': 'Оператор принудительно закончил игру!', 'color':'aqua'}
+data modify storage lang kw set value {'text': 'Дети победили!', 'color':'green'}
+data modify storage lang ml set value {'text': 'Маньяк вышел из игры!', 'color':'aqua'}
+data modify storage lang te set value {'text': 'Время вышло! Маньяк победил!', 'color':'dark_purple'}
+
+data modify storage lang gameend_en set value {'text':'Game over!','color':'white'}
+data modify storage lang oftg_en set value {'text': 'Operator finished the game!', 'color':'aqua'}
+data modify storage lang kw_en set value {'text': 'Kids win!', 'color':'green'}
+data modify storage lang ml_en set value {'text': 'Killer left the game!', 'color':'aqua'}
+data modify storage lang te_en set value {'text': 'Time\'s up! Killer won!', 'color':'dark_purple'}
+
+data modify storage lang mw set value {'text': 'Маньяк победил!', 'color':'red'}
+data modify storage lang mw_en set value {'text': 'Killer won!', 'color':'red'}
