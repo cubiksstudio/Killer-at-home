@@ -24,22 +24,17 @@ team join lobby @a
 execute if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"gameend","interpret":true}
 execute if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"gameend_en","interpret":true}
 
-────
+execute if score $var win matches 0 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"kw","interpret":true}
+execute if score $var win matches 0 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"kw_en","interpret":true}
 
-execute if score *var win matches 0 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"kw","interpret":true}
-execute if score *var win matches 0 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"kw_en","interpret":true}
+execute if score $var win matches 1 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"mw","interpret":true}
+execute if score $var win matches 1 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"mw_en","interpret":true}
 
+execute if score $var win matches 3 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"ml","interpret":true}
+execute if score $var win matches 3 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"ml_en","interpret":true}
 
-execute if score *var win matches 1 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"mw","interpret":true}
-execute if score *var win matches 1 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"mw_en","interpret":true}
+execute if score $var win matches -1 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"oftg","interpret":true}
+execute if score $var win matches -1 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"oftg_en","interpret":true}
 
-
-execute if score *var win matches 3 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"ml","interpret":true}
-execute if score *var win matches 3 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"ml_en","interpret":true}
-
-
-execute if score *var win matches -1 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"oftg","interpret":true}
-execute if score *var win matches -1 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"oftg_en","interpret":true}
-
-execute if score *var win matches 228 if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"oftg","interpret":true}
-execute if score *var win matches 228 if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"oftg_en","interpret":true}
+execute if score $var win matches 228 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"oftg","interpret":true}
+execute if score $var win matches 228 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"oftg_en","interpret":true}
