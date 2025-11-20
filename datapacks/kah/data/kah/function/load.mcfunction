@@ -55,3 +55,5 @@ forceload add 9 57 -46 -29
 
 scoreboard objectives add op_mode trigger
 scoreboard objectives add furmur_dil trigger
+
+function kah:util/lang/ru

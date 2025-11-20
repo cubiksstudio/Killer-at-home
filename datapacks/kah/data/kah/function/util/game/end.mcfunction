@@ -1,4 +1,3 @@
-scoreboard players set *var win 228
 scoreboard players set @a furmur 0
 scoreboard players set *game timer -1
 scoreboard players set *vote timer -1
@@ -14,27 +13,24 @@ kill @e[type=minecraft:armor_stand,tag=Trap]
 kill @e[type=minecraft:item_display,tag=lock]
 clear @a
 kill @e[type=minecraft:interaction,tag=door]
-
-
-
-
 team join lobby @a
 
 
-execute if score *var lang matches 1 run tellraw @a {"storage":"lang","nbt":"gameend","interpret":true}
-execute if score *var lang matches 2 run tellraw @a {"storage":"lang","nbt":"gameend_en","interpret":true}
 
-execute if score $var win matches 0 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"kw","interpret":true}
-execute if score $var win matches 0 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"kw_en","interpret":true}
 
-execute if score $var win matches 1 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"mw","interpret":true}
-execute if score $var win matches 1 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"mw_en","interpret":true}
+execute if score *var win matches 0 run data modify storage temp reason set from storage lang kidsWon
+execute if score *var win matches 1 run data modify storage temp reason set from storage lang killerWon
+execute if score *var win matches 2 run data modify storage temp reason set from storage lang killerLeft
+execute if score *var win matches 3 run data modify storage temp reason set from storage lang timeOut
+execute if score *var win matches -1 run data modify storage temp reason set from storage lang opEnd
 
-execute if score $var win matches 3 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"ml","interpret":true}
-execute if score $var win matches 3 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"ml_en","interpret":true}
 
-execute if score $var win matches -1 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"oftg","interpret":true}
-execute if score $var win matches -1 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"oftg_en","interpret":true}
 
-execute if score $var win matches 228 if score $var lang matches 1 run tellraw @a {"storage":"lang","nbt":"oftg","interpret":true}
-execute if score $var win matches 228 if score $var lang matches 2 run tellraw @a {"storage":"lang","nbt":"oftg_en","interpret":true}
+
+
+tellraw @a ""
+tellraw @a {"storage":"lang","nbt":"gameEnd","interpret":true}
+tellraw @a {"storage":"temp","nbt":"reason","interpret":true}
+tellraw @a {text:"-----------------------------------------------------",color:gray}
+tellraw @a {text:" "}
+tellraw @a ""
