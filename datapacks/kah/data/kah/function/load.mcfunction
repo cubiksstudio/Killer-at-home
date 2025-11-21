@@ -41,6 +41,7 @@ scoreboard objectives add hp health
 scoreboard objectives add hp2 dummy
 scoreboard objectives add plr dummy
 scoreboard objectives add debug dummy
+scoreboard objectives add block minecraft.custom:minecraft.damage_blocked_by_shield
 
 scoreboard players set *var2 tstart 20
 scoreboard players set *20 timer 20

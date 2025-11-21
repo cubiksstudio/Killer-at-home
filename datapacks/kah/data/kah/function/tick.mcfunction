@@ -169,6 +169,8 @@ execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s
 execute as @a store result score @s hp2 run scoreboard players get @s hp
 scoreboard players remove @a tstart 1
 
+execute as @a[scores={block=1..}] run function kah:roles/util/attack_block
+
 #мёртвые
 execute as @a[scores={died=1}] if entity @a[team=murder] run team join died
 execute as @a[scores={died=1}] if entity @a[team=lobby] run team join lobby
