@@ -86,7 +86,7 @@ execute as @e[tag=creator] run data remove entity @s interaction
 execute as @e[tag=tutorial] on target run tp @s -1.0 -60 24.0 90 0
 execute as @e[tag=tutorial] run data remove entity @s interaction
 
-spawnpoint @a 73 -19 13 180
+spawnpoint @a 73 -19 13 180 0
 execute as @e[tag=exit,type=marker] on target run kill @s
 execute as @e[tag=exit,type=marker] run data remove entity @s interaction
 

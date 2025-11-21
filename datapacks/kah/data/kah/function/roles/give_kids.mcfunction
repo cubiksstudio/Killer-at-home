@@ -4,6 +4,11 @@ execute if entity @s[scores={role=3}] run attribute @s minecraft:max_health base
 execute if entity @s[scores={role=3}] run attribute @s minecraft:movement_speed base set .143
 execute if entity @s[scores={role=3}] run attribute @s minecraft:scale base set 0.5
 
+
+execute if entity @s[scores={role=2}] run give @s wooden_sword[max_damage=130,blocks_attacks={block_sound:"minecraft:item.shield.block",disable_cooldown_scale:1.7, \
+damage_reductions:[{horizontal_blocking_angle:130,base:69,factor:100}],item_damage:{base:10,factor:0,threshold:2}}]
+
+
 execute if entity @s[scores={role=5}] run item replace entity @s weapon.offhand with minecraft:nautilus_shell\
 [death_protection={death_effects:[{type:apply_effects,effects:[{amplifier:5,duration:120,id:"minecraft:speed"}]}]},custom_name={storage:"lang",nbt:"item1",interpret:true}]
 
