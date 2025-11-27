@@ -3173,5 +3173,11 @@
     },
     "done": true
   },
+  "minecraft:recipes/building_blocks/waxed_weathered_copper_bars_from_honeycomb": {
+    "criteria": {
+      "has_weathered_copper_bars": "2025-11-26 22:31:36 +0300"
+    },
+    "done": true
+  },
   "DataVersion": 4556
 }

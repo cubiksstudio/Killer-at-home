@@ -290,7 +290,6 @@ execute as @e[tag=doorLock] run data remove entity @s interaction
 #стандартный
 execute as @a[team=murder] if score *var map matches 1 if score *var start matches 0 run tp @s 11.5 -44 15.0
 execute as @a[team=murder] if score *var map matches 2 if score *var start matches 0 run tp @s -29.4 -36 190.0 90 0
-execute as @a[team=murder] if score *var start matches 0 run function kah:roles/give_killer
 execute as @e[tag=Start] on target run function kah:util/game/start
 
 scoreboard players set *max plr 0
@@ -329,7 +328,7 @@ execute as @e[type=minecraft:item,nbt={PickupDelay:32767s}] run kill @s
 particle minecraft:effect -1.204 -50.2 0.205 0.2 0.7 0.2 0.5 1 normal
 
 
-#execute at @e[type=pufferfish] run summon minecraft:block_display ~ ~0.3 ~ {block_state: {Name: "minecraft:dead_bush"}, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.75f, 0.75f, 0.75f], translation: [-0.375f, -0.375f, -0.375f]}}
+execute at @e[type=pufferfish] run summon minecraft:block_display ~ ~0.3 ~ {block_state: {Name: "minecraft:dead_bush"}, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.75f, 0.75f, 0.75f], translation: [-0.375f, -0.375f, -0.375f]}}
 execute at @e[type=pufferfish] run summon minecraft:interaction ~ ~ ~ {width:1.02,height:0.6}
 kill @e[type=pufferfish]
 

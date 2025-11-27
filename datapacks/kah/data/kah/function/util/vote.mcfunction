@@ -97,8 +97,8 @@ execute if score *vote timer matches 101 if score *mode vote matches 2 run score
 
 execute if entity @a[scores={ready=0}] if score *mode vote matches 3 run scoreboard players set *vote timer 101
 
-execute if score *vote timer matches 0 if score *mode vote matches 3 run function kah:start
-execute if score *vote timer matches 0 if score *mode vote matches 3 run tp @a[team=murder] 106.5 -20.0 -40.0 180 0
-execute if score *vote timer matches 0 if score *mode vote matches 3 run scoreboard players set *mode vote 0
+execute if score *vote timer matches -1 if score *mode vote matches 3 run function kah:start
+execute if score *vote timer matches -1 if score *mode vote matches 3 run tp @a[team=murder] 106.5 -20.0 -40.0 180 0
+execute if score *vote timer matches -1 if score *mode vote matches 3 run scoreboard players set *mode vote 0
 
 execute at @n[tag=roleShow] as @a[distance=..35] if score *mode vote matches 3 run function kah:util/role_select

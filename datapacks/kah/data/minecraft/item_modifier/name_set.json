@@ -1,7 +1,13 @@
 {
   "function": "minecraft:set_name",
   "entity": "this",
-  "name": {"entity":"66f57f08-f38c-4c6c-a6a0-cddbc4ea8540","nbt":"text","interpret":true},
+  "name": {
+    "entity": "66f57f08-f38c-4c6c-a6a0-cddbc4ea8540",
+    "nbt": "text",
+    "source": "entity",
+    "type": "nbt",
+    "interpret": true
+  },
   "target": "item_name",
   "conditions": []
 }

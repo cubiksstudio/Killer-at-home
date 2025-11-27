@@ -243,5 +243,11 @@
     },
     "done": true
   },
-  "DataVersion": 4435
+  "minecraft:recipes/building_blocks/sea_lantern": {
+    "criteria": {
+      "has_prismarine_crystals": "2025-11-26 22:47:04 +0300"
+    },
+    "done": true
+  },
+  "DataVersion": 4556
 }

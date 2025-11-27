@@ -40,4 +40,4 @@ setblock -35 -36 183 minecraft:iron_bars
 setblock -32 -36 178 minecraft:iron_bars
 setblock -29 -36 177 minecraft:iron_bars
 setblock -22 -36 193 minecraft:iron_bars
-setblock -34 -24 175 minecraft:iron_bars
+setblock -34 -24 175 minecraft:waxed_exposed_copper_bars
