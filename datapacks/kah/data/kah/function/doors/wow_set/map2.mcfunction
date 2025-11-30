@@ -17,11 +17,11 @@ summon minecraft:item_display -32.0 -42.8125 188.0 {item: {components: {"minecra
 summon minecraft:interaction -15.0 -36 178.0 {width:2.2,height:3.2,data:{key:1},Tags:["door"]}
 summon minecraft:interaction -43.0 -30 181.0 {width:2.2,height:3.2,data:{key:2},Tags:["door"]}
 summon minecraft:interaction -26.0 -30.0 202.0 {width:2.2,height:3.2,data:{key:3},Tags:["door"]}
-summon minecraft:interaction -37.0 -36 198.0 {width:2.2,height:3.2,data:{key:4},Tags:["door"]}
-summon minecraft:interaction -26.01 -24.0 198.0 {width:2.2,height:3.2,data:{key:5},Tags:["door"]}
-summon minecraft:interaction -38.0 -30.0 202.0 {width:2.2,height:3.2,data:{key:6},Tags:["door"]}
-summon minecraft:interaction -32.0 -44 188.5 {width:2.2,height:3.2,data:{key:9},Tags:["door"]}
-summon minecraft:interaction -32.0 -36 184.0 {width:2.2,height:3.2,data:{key:10},Tags:["door"]}
+summon minecraft:interaction -32.0 -36 184.0 {width:2.2,height:3.2,data:{key:4},Tags:["door"]}
+summon minecraft:interaction -37.0 -36 198.0 {width:2.2,height:3.2,data:{key:5},Tags:["door"]}
+summon minecraft:interaction -26.01 -24.0 198.0 {width:2.2,height:3.2,data:{key:6},Tags:["door"]}
+summon minecraft:interaction -38.0 -30.0 202.0 {width:2.2,height:3.2,data:{key:7},Tags:["door"]}
+summon minecraft:interaction -32.0 -44 188.5 {width:2.2,height:3.2,data:{key:10},Tags:["door"]}
 summon minecraft:interaction -10.0 -37 166.0 {width:2.2,height:3.2,data:{key:11},Tags:["door"]}
 summon minecraft:interaction -35.0 -24 189.0 {width:2.2,height:3.2,data:{key:12},Tags:["door"]}
 summon minecraft:interaction -45.0 -24 176.0 {width:2.2,height:3.2,data:{key:13},Tags:["door"]}
@@ -29,6 +29,8 @@ summon minecraft:interaction -36.5 -24 176.5 {width:2.2,height:3.2,data:{key:14}
 summon minecraft:interaction -26.2 -29 189.0 {width:2.2,height:3.2,data:{key:15},Tags:["door"]}
 summon minecraft:interaction -27.5 -29 175.0 {width:2.2,height:3.2,data:{key:16},Tags:["door"]}
 summon minecraft:interaction -28.0 -36 190.0 {width:2.2,height:3.2,data:{key:17},Tags:["door"]}
+summon minecraft:interaction -24.3 -37 171.4 {width:2.2,height:3.2,data:{key:18},Tags:["door"]}
+summon minecraft:interaction -22.5 -24 194.7 {width:2.2,height:3.2,data:{key:19},Tags:["door"]}
 
 fill -11 -35 166 -10 -37 166 minecraft:iron_bars
 setblock -38 -24 192 minecraft:iron_bars
