@@ -7,7 +7,7 @@ kill @e[tag=trap4]
 kill @e[tag=trap5]
 team leave @a
 tp @a 73 -19 13 180 0
-kill @e[type=minecraft:item_frame]
+kill @e[type=minecraft:item_frame,tag=!sky]
 kill @e[type=minecraft:item]
 kill @e[type=minecraft:armor_stand,tag=Trap]
 kill @e[type=minecraft:item_display,tag=lock]

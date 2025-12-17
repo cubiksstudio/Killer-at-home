@@ -62,10 +62,10 @@ execute as @a[nbt={SelectedItem:{id:"minecraft:lantern"}}] at @s run fill ~-1 ~-
 #Предметы
 #----------
 kill @e[type=item,nbt={Item:{id:"minecraft:item_frame"}}]
-execute at @a[team=kids] as @e[type=minecraft:item_frame,distance=..1.5] run data merge entity @s {Fixed:false}
-execute at @a[team=lobby] as @e[type=minecraft:item_frame,distance=..1.5] run data merge entity @s {Fixed:false}
-execute at @a[team=kids] as @e[type=minecraft:item_frame,distance=..1.5] run damage @s 100 minecraft:player_attack
-execute at @a[team=lobby] as @e[type=minecraft:item_frame,distance=..1.5] run damage @s 100 minecraft:player_attack
+execute at @a[team=kids] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run data merge entity @s {Fixed:false}
+execute at @a[team=lobby] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run data merge entity @s {Fixed:false}
+execute at @a[team=kids] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run damage @s 100 minecraft:player_attack
+execute at @a[team=lobby] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run damage @s 100 minecraft:player_attack
 
 execute at @a[team=murder] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:trial_key"}}] run data merge entity @s {PickupDelay:4}
 execute at @a[team=murder] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:ominous_trial_key"}}] run data merge entity @s {PickupDelay:4}
