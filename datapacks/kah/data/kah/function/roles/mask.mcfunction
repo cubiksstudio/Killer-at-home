@@ -10,9 +10,9 @@ attribute @s minecraft:attack_knockback base set 1
 attribute @s minecraft:max_health base set 20
 
 
-item replace entity @s[scores={mrole=1}] armor.head with minecraft:stick[item_model="kah:bear_mask",item_name=[{text:"Маска ",color:dark_red},{text:"медведя",color:"#6b3c10",bold:true}]]
-item replace entity @s[scores={mrole=2}] armor.head with minecraft:stick[item_model="kah:fox_mask",item_name=[{text:"Маска ",color:dark_red},{text:"лисы",color:"#d36f12",bold:true}]]
-item replace entity @s[scores={mrole=3}] armor.head with minecraft:stick[item_model="kah:frog_mask",item_name=[{text:"Маска ",color:dark_red},{text:"жабы",color:"#2b5f0c",bold:true}]]
-item replace entity @s[scores={mrole=4}] armor.head with minecraft:stick[item_model="kah:rabbit_mask",item_name=[{text:"Маска ",color:dark_red},{text:"зайца",color:"#b9ccd4",bold:true}]]
+item replace entity @s[scores={mrole=1}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[1]},item_name=[{text:"Маска ",color:dark_red},{text:"медведя",color:"#6b3c10",bold:true}]]
+item replace entity @s[scores={mrole=2}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[2]},item_name=[{text:"Маска ",color:dark_red},{text:"лисы",color:"#d36f12",bold:true}]]
+item replace entity @s[scores={mrole=3}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[3]},item_name=[{text:"Маска ",color:dark_red},{text:"жабы",color:"#2b5f0c",bold:true}]]
+item replace entity @s[scores={mrole=4}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[4]},item_name=[{text:"Маска ",color:dark_red},{text:"зайца",color:"#b9ccd4",bold:true}]]
 
 execute as @a[nbt={active_effects:[{id:"minecraft:invisibility"}]}] run item replace entity @s armor.head with air

@@ -29,14 +29,6 @@ execute as @e[tag=liv] run data modify entity @s text set value 'Живучий'
 execute as @e[tag=livd] run data modify entity @s text set value 'Постепенно лечит здоровье каждые 20 секунд'
 execute as @e[tag=soon] run data modify entity @s text set value 'Скоро'
 execute as @e[tag=soond] run data modify entity @s text set value 'Будет добавлен в следующей версии! Ждите обновлений!'
-execute as @e[tag=clasict] run data modify entity @s text set value 'Класика'
-execute as @e[tag=clasicd] run data modify entity @s text set value 'Самый обычный режим без дополнительных усложнений'
-execute as @e[tag=Infectt] run data modify entity @s text set value 'Заражение'
-execute as @e[tag=Infectd] run data modify entity @s text set value 'Маньяков становиться всё больше и больше! Попробуй выжить!'
-execute as @e[tag=db] run data modify entity @s text set value 'Двойной'
-execute as @e[tag=map1] run data modify entity @s text set value 'Классикческий дом'
-execute as @e[tag=map2] run data modify entity @s text set value 'Мёртвый особняк'
-execute as @e[tag=dbd] run data modify entity @s text set value 'На карте два маньяка, вдвое сложнее и больше веселья'
 execute as @e[tag=tuhi] run data modify entity @s text set value '            Привет!            Добро пожаловать в обучение! В игре существует всего 3 типа проходов'
 execute as @e[tag=tudo] run data modify entity @s text set value 'Двери'
 execute as @e[tag=tupa] run data modify entity @s text set value 'Проходы'
@@ -48,11 +40,26 @@ execute as @e[tag=tuch] run data modify entity @s text set value 'Брось к�
 execute as @e[tag=tutr] run data modify entity @s text set value '     Это капкан!     Брось в него камень чтобы обезвредить его!'
 execute as @e[tag=tuit] run data modify entity @s text set value 'Чтобы подобрать предмет, наступи на него'
 execute as @e[tag=yd] run data modify entity @s text set value 'Ты мёртв!'
-execute as @e[tag=yd] run data modify entity @s text set value 'You are dead!'
 execute as @e[tag=ydd] run data modify entity @s text set value 'Наблюдай за другими игроками'
-execute as @e[tag=ydd] run data modify entity @s text set value 'Watch other players'
 execute as @e[tag=dis] run data modify entity @s text set value 'Заходите в наш дискорд сервер, чтоб следить за обновлениями на карту и другими проектами, также общаться с другими фанатами наших карт!'
 tp @e[tag=dis] 77.9375 -17.6875 7.9375
+
+execute as @e[tag=randomt] run data modify entity @s text set value 'Случайная карта'
+execute as @e[tag=randomd] run data modify entity @s text set value 'Не можешь выбрать карту? Пусть рандом выберет её за тебя!'
+execute as @e[tag=map1] run data modify entity @s text set value 'Классикческий дом'
+execute as @e[tag=map1d] run data modify entity @s text set value 'Просторная карта без осбеностей: большие коридоры, просторные комнаты, два этажа'
+execute as @e[tag=map2] run data modify entity @s text set value 'Мёртвый особняк'
+execute as @e[tag=map2d] run data modify entity @s text set value 'Мёртвый особняк'
+
+execute as @e[tag=clasict] run data modify entity @s text set value 'Класика'
+execute as @e[tag=clasicd] run data modify entity @s text set value 'Самый обычный режим без дополнительных усложнений'
+execute as @e[tag=Infectt] run data modify entity @s text set value 'Заражение'
+execute as @e[tag=Infectd] run data modify entity @s text set value 'Маньяков становиться всё больше и больше! Попробуй выжить'
+execute as @e[tag=hidet] run data modify entity @s text set value 'Прятки'
+execute as @e[tag=hided] run data modify entity @s text set value 'Спрячься и проживи до конца игры, иначе ищи других!'
+execute as @e[tag=db] run data modify entity @s text set value 'Двойной'
+execute as @e[tag=dbd] run data modify entity @s text set value 'На карте два маньяка, вдвое сложнее и больше веселья'
+
 
 data modify storage lang you set value 'Ты '
 data modify storage lang ready set value {'text':'Готов','color':'#71e83a'}
@@ -107,6 +114,7 @@ data modify storage lang key16 set value {'text':'кладовой в саду',
 data modify storage lang key17 set value {'text':'прихожей','color':'#d3df66'}
 data modify storage lang key18 set value {'text':'сарая','color':'#bfbd3f'}
 data modify storage lang key19 set value {'text':'кладовки','color':'#93e6d1'}
+data modify storage lang key20 set value {'text':'комната слуг','color':'#93e6d1'}
 data modify storage lang openGate set value {'text':' открыл ворота! Направляйся к выходу!','color':'white'}
 data modify storage lang openGateTittle set value {'text':'Ворота открыты!','color':'cyan'} 
 

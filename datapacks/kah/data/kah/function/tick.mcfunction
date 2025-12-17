@@ -93,9 +93,12 @@ execute as @e[tag=exit,type=marker] run data remove entity @s interaction
 execute as @e[tag=reset] on target run function kah:tutorial/reset
 
 effect give @a[team=lobby] minecraft:instant_health 1 3
-execute as @a[team=lobby] run attribute @s minecraft:max_health base set 20
 effect give @a minecraft:saturation infinite 255 true
-execute as @a[team=lobby] run attribute @s minecraft:scale base set 1
+execute as @a[team=lobby,scores={debug=0}] run attribute @s minecraft:scale base reset
+execute as @a[team=lobby,scores={debug=0}] run attribute @s minecraft:max_health base set 20
+execute as @a[team=lobby,scores={debug=0}] run attribute @s movement_speed base reset
+execute as @a[team=] run team join lobby
+execute as @a unless score @s debug matches -2147483648..2147483647 run scoreboard players set @s debug 0
 clear @a minecraft:glass_bottle
 
 execute as @e[tag=discord] on target run tellraw @a ""
@@ -114,18 +117,11 @@ execute as @e[tag=En] run data remove entity @s interaction
 #роли
 #----------
 
-#Лобби
-execute as @a[team=lobby] run attribute @s minecraft:scale base reset
-execute as @a[team=lobby] run attribute @s minecraft:max_health base set 20
-execute as @a[team=lobby] run attribute @s movement_speed base reset
-execute as @a[team=] run team join lobby
-execute as @a unless score @s debug matches -2147483648..2147483647 run scoreboard players set @s debug 0
-
 #gamemode
-execute as @a[team=murder,scores={debug=..0}] run gamemode adventure @s
-execute as @a[team=lobby,scores={debug=..0}] run gamemode adventure @s
-execute as @a[team=kids,scores={debug=..0}] run gamemode adventure @s
-execute as @a[team=died,scores={debug=..0}] run gamemode spectator
+execute as @a[team=murder,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
+execute as @a[team=lobby,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
+execute as @a[team=kids,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
+execute as @a[team=died,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode spectator
 execute as @a[team=kids] run attribute @s minecraft:sneaking_speed base set 0.7
 execute as @a[team=lobby] run attribute @s minecraft:sneaking_speed base reset
 execute as @a[team=lobby] run attribute @s minecraft:movement_speed base reset
@@ -196,10 +192,10 @@ execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run kill @s
 
 
 execute unless entity @a[team=kids] if entity @a[team=murder] run scoreboard players set *var win 1
-execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
+#execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
 
 execute if entity @a[team=kids] unless entity @a[team=murder] run scoreboard players set *var win 2
-execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
+#execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
 
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run tp @a 73 -19 13 180 0
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run team join lobby
@@ -244,7 +240,6 @@ execute as @a[scores={air=0}] run scoreboard players set @s air 100
 
 #Скорборды
 execute if score *var start matches 0.. run scoreboard players remove *var start 1
-execute if score *var start matches ..1 run scoreboard players add *var help 1
 
 #таймер
 scoreboard players remove *game timer 1
@@ -290,6 +285,7 @@ execute as @e[tag=doorLock] run data remove entity @s interaction
 #стандартный
 execute as @a[team=murder] if score *var map matches 1 if score *var start matches 0 run tp @s 11.5 -44 15.0
 execute as @a[team=murder] if score *var map matches 2 if score *var start matches 0 run tp @s -29.4 -36 190.0 90 0
+execute as @a[team=murder] if score *var start matches 0 run execute as @a[team=murder] run function kah:roles/give_killer
 execute as @e[tag=Start] on target run function kah:util/game/start
 
 scoreboard players set *max plr 0

@@ -3281,5 +3281,17 @@
     },
     "done": true
   },
+  "minecraft:recipes/misc/copper_nugget_from_smelting": {
+    "criteria": {
+      "has_copper_axe": "2025-12-16 07:41:24 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/copper_nugget_from_blasting": {
+    "criteria": {
+      "has_copper_axe": "2025-12-16 07:41:24 +0300"
+    },
+    "done": true
+  },
   "DataVersion": 4556
 }

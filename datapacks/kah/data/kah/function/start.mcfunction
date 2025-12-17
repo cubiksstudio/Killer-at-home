@@ -1,19 +1,16 @@
+gamemode adventure @a
 execute if score *game timer matches 0.. run return fail
-execute unless entity @a[team=murder] unless entity @a[scores={furmur=1}] run team join murder @r
-execute unless entity @a[team=murder] as @a[scores={furmur=1}] run team join murder @s
-team join kids @a[team=!murder]
 execute as @a[team=kids] run attribute @s minecraft:scale base set 0.65
 scoreboard players set *var start 600
 execute if score *var map matches 1 run tp @a[team=kids] -14 -38 41
 execute if score *var map matches 2 run tp @a[team=kids] -44.5 -24 198.5
+tp @a[team=murder] 106.5 -20.0 -40.0 180 0
 clear @a
 scoreboard players set @a furmur 0
 scoreboard players set *var win 1
 scoreboard players set @a air 600
 scoreboard players set *game timer 12000
 scoreboard players set *var help 0
-execute if score *var lang matches 1 run title @a[team=murder] title "Игра началась!"
-execute if score *var lang matches 2 run title @a[team=murder] title "Game start!"
 
 execute store result storage temp map int 1 run scoreboard players get *var map
 function kah:doors/set with storage temp
@@ -22,8 +19,6 @@ function kah:doors/keyspawn with storage temp
 
 #роли
 execute as @a[team=kids] run function kah:roles/give_kids
-
-execute as @a[team=murder] run function kah:roles/give_killer
 
 
 #лифт
