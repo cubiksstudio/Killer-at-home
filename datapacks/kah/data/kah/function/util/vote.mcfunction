@@ -83,6 +83,7 @@ data modify entity @n[tag=infeMode] text set value [{"score":{"objective":"vote"
 data modify entity @n[tag=twooMode] text set value [{"score":{"objective":"vote","name":"*double"}}]
 data modify entity @n[tag=hideMode] text set value [{"score":{"objective":"vote","name":"*hide"}}]
 
+execute if score *vote timer matches 0 if score *mode vote matches 2 run function kah:util/game/after_vote
 execute if score *vote timer matches 0 if score *mode vote matches 2 run scoreboard players set *max vote -1
 execute if score *vote timer matches 0 if score *mode vote matches 2 if score *clasic vote > *max vote run scoreboard players set *var vote 1
 execute if score *vote timer matches 0 if score *mode vote matches 2 if score *clasic vote > *max vote run scoreboard players operation *max vote = *clasic vote
@@ -97,8 +98,8 @@ execute if score *vote timer matches 101 if score *mode vote matches 2 run score
 
 execute if entity @a[scores={ready=0}] if score *mode vote matches 3 run scoreboard players set *vote timer 101
 
-execute if score *vote timer matches -1 if score *var map matches 1 if score *mode vote matches 3 run function kah:cutscene/run/c1/run
 execute if score *vote timer matches -1 if score *var map matches 2 if score *mode vote matches 3 run function kah:start
+execute if score *vote timer matches -1 if score *var map matches 1 if score *mode vote matches 3 run function kah:cutscene/run/c1/run
 execute if score *vote timer matches -1 if score *mode vote matches 3 run scoreboard players set *mode vote 0
 
 execute at @n[tag=roleShow] as @a[distance=..35] if score *mode vote matches 3 run function kah:util/role_select

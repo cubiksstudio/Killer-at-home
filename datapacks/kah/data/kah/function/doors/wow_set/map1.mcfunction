@@ -10,17 +10,20 @@ summon minecraft:item_display -35.25 -36.9375 8.0 {item: {components: {"minecraf
 summon minecraft:item_display -11.0 -48.9375 14.0 {item: {components: {"minecraft:profile": {id: [I; -1736126546, -1040234236, -1582089113, 574389163], properties: [{name: "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmY2YmY4Y2I4NjcxYmI2NmEzYjJlMzU4ZjQ3Mjc4NDM3YzRjZmMxMjQ3YzMzNmU4MWNhOTRiOTI3NTE5ZDQ2NiJ9fX0="}]}}, count: 1, id: "minecraft:player_head"}, transformation: {left_rotation: [0.0f, 0.99862957f, -0.052335963f, 0.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.599999f, 0.5999991f, 0.5999979f], translation: [0.0f, 0.0f, 0.0f]},Tags:["lock"]}
 summon minecraft:item_display -25.0 -48.9375 7.0 {item: {components: {"minecraft:profile": {id: [I; -1736126546, -1040234236, -1582089113, 574389163], properties: [{name: "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmY2YmY4Y2I4NjcxYmI2NmEzYjJlMzU4ZjQ3Mjc4NDM3YzRjZmMxMjQ3YzMzNmU4MWNhOTRiOTI3NTE5ZDQ2NiJ9fX0="}]}}, count: 1, id: "minecraft:player_head"}, transformation: {left_rotation: [0.037007123f, -0.7061377f, 0.037007123f, 0.7061377f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.599999f, 0.59999883f, 0.5999976f], translation: [0.0f, 0.0f, 0.0f]},Tags:["lock"]}
 
-summon minecraft:interaction 11 -44.0 16.1 {width:2.5,height:2,data:{key:1},Tags:["door"]}
+summon minecraft:interaction 13 -44.0 16.1 {width:2.5,height:2,data:{key:1},Tags:["door"]}
 summon minecraft:interaction -8.0 -38 -12.1 {width:2.2,height:2,data:{key:2},Tags:["door"]}
 summon minecraft:interaction -47.5 -38.0 -21.0 {width:2.2,height:2,data:{key:3},Tags:["door"]}
-summon minecraft:interaction -47.5 -38.0 43.0 {width:2.2,height:2,data:{key:4},Tags:["door"]}
-summon minecraft:interaction -26.0 -38.0 56.5 {width:2.2,height:2,data:{key:5},Tags:["door"]}
-summon minecraft:interaction -22.0 -38.0 2.0 {width:2.2,height:2,data:{key:6},Tags:["door"]}
-summon minecraft:interaction -35.5 -38.0 8.5 {width:2.2,height:2,data:{key:7},Tags:["door"]}
-summon minecraft:interaction -11.0 -50.0 13.5 {width:2.2,height:2,data:{key:8},Tags:["door"]}
-summon minecraft:interaction -25.5 -50.0 7.0 {width:2.2,height:2,data:{key:9},Tags:["door"]}
-summon minecraft:interaction -0.5 -44.0 13.5 {width:2.2,height:2,data:{key:10},Tags:["door"]}
+summon minecraft:interaction -0.5 -44.0 13.5 {width:2.2,height:2,data:{key:4},Tags:["door"]}
+summon minecraft:interaction -47.5 -38.0 43.0 {width:2.2,height:2,data:{key:5},Tags:["door"]}
+summon minecraft:interaction -26.0 -38.0 56.5 {width:2.2,height:2,data:{key:6},Tags:["door"]}
+summon minecraft:interaction -22.0 -38.0 2.0 {width:2.2,height:2,data:{key:7},Tags:["door"]}
+summon minecraft:interaction -35.5 -38.0 8.5 {width:2.2,height:2,data:{key:8},Tags:["door"]}
+summon minecraft:interaction -11.0 -50.0 13.5 {width:2.2,height:2,data:{key:9},Tags:["door"]}
+summon minecraft:interaction -25.5 -50.0 7.0 {width:2.2,height:2,data:{key:10},Tags:["door"]}
 summon minecraft:interaction 32.0 -45.0 16.0 {width:2,height:3,data:{key:11},Tags:["door"]}
+summon minecraft:interaction 15.47 -45.00 23.29 {width:2,height:3,data:{key:18},Tags:["door"]}
+summon minecraft:interaction -53.2 -38.0 6.5 {width:2,height:3,data:{key:19},Tags:["door"]}
+summon minecraft:interaction -1.7 -38.0 -7.0 {width:2,height:3,data:{key:20},Tags:["door"]}
 
 fill 31 -43 15 31 -45 16 minecraft:iron_bars
 setblock -27 -50 -8 minecraft:iron_bars

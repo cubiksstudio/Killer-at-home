@@ -101,10 +101,8 @@ execute as @a[team=] run team join lobby
 execute as @a unless score @s debug matches -2147483648..2147483647 run scoreboard players set @s debug 0
 clear @a minecraft:glass_bottle
 
-execute as @e[tag=discord] on target run tellraw @a ""
-execute if score *var lang matches 1 as @e[tag=discord] on target run tellraw @a {"text":"Наш discord сервер! Нажми чтоб войти!","color":"green",click_event:{action:"open_url",url:"https://discord.gg/mw8WG4vwGb"}}
-execute if score *var lang matches 2 as @e[tag=discord] on target run tellraw @a {"text":"Our discord server! Click to join!","color":"green",click_event:{action:"open_url",url:"https://discord.gg/mw8WG4vwGb"}}
-execute as @e[tag=discord] on target run tellraw @a ""
+
+execute if score *var lang matches 1 as @e[tag=discord] on target run tellraw @a {"text":"\nНаш discord сервер! Нажми чтоб войти!\n","color":"green",click_event:{action:"open_url",url:"https://discord.gg/mw8WG4vwGb"}}
 execute as @e[tag=discord] run data remove entity @s interaction
 
 execute as @e[tag=Ru] on target run scoreboard players set *var lang 1
@@ -192,10 +190,10 @@ execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run kill @s
 
 
 execute unless entity @a[team=kids] if entity @a[team=murder] run scoreboard players set *var win 1
-#execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
+execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
 
 execute if entity @a[team=kids] unless entity @a[team=murder] run scoreboard players set *var win 2
-#execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
+execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
 
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run tp @a 73 -19 13 180 0
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run team join lobby
@@ -294,7 +292,6 @@ scoreboard players set *red plr 0
 execute as @a[scores={ready=1..}] run scoreboard players add *red plr 1
 
 execute if score *vote timer matches -1.. run function kah:util/vote
-execute if score *var vote matches 1.. run function kah:util/game/after_vote
 
 
 #----------
