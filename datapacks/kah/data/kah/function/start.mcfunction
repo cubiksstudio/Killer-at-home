@@ -13,8 +13,8 @@ scoreboard players set *game timer 12000
 scoreboard players set *var help 0
 
 execute store result storage temp map int 1 run scoreboard players get *var map
-function kah:doors/set with storage temp
-function kah:doors/keyspawn with storage temp
+function kah:maps/set with storage temp
+function kah:maps/keyspawn with storage temp
 
 
 #роли

@@ -39,7 +39,7 @@ execute positioned -47.5 -37.5 43.5 run function kah:doors/doorset {t:"spruce",f
 execute positioned -47.5 -37.5 42.5 run function kah:doors/doorset {t:"spruce",f:"east",h:"left"}
 execute positioned 12.5 -43.5 15.5 run function kah:doors/doorset {t:"spruce",f:"east",h:"left"}
 execute positioned 12.5 -43.5 16.5 run function kah:doors/doorset {t:"spruce",f:"east",h:"right"}
-execute positioned 15.5 -44.5 22.5 run function kah:doors/doorset {t:"spruce",f:"south",h:"right"}
+execute positioned 15.5 -44.5 22.5 run function kah:doors/doorset {t:"spruce",f:"north",h:"left"}
 execute positioned -26.5 -37.5 56.5 run function kah:doors/doorset {t:"spruce",f:"north",h:"left"}
 execute positioned -25.5 -37.5 56.5 run function kah:doors/doorset {t:"spruce",f:"north",h:"right"}
 execute positioned -16.5 -37.5 56.5 run function kah:doors/doorset {t:"spruce",f:"north",h:"left"}
