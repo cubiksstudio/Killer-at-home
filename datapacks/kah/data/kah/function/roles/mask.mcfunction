@@ -2,11 +2,11 @@ effect give @s minecraft:instant_health 1 10
 execute unless score @s timer matches 0.. run effect clear @s minecraft:slowness
 execute unless score @s timer matches 0.. run effect clear @s minecraft:nausea
 execute unless score @s timer matches 0.. run effect clear @s minecraft:blindness
+execute unless score @s timer matches 0.. run attribute @s minecraft:attack_knockback base set 1
 scoreboard players remove @s timer 1
 attribute @s minecraft:attack_damage base reset
 execute if entity @s[scores={mrole=2}] run attribute @s minecraft:movement_speed base set .138
 execute if entity @s[scores={mrole=4}] run attribute @s minecraft:movement_speed base set .131
-attribute @s minecraft:attack_knockback base set 1
 attribute @s minecraft:max_health base set 20
 
 

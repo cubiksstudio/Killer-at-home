@@ -61,69 +61,70 @@ execute as @e[tag=db] run data modify entity @s text set value 'Двойной'
 execute as @e[tag=dbd] run data modify entity @s text set value 'На карте два маньяка, вдвое сложнее и больше веселья'
 
 
-data modify storage lang you set value 'Ты '
-data modify storage lang ready set value {'text':'Готов','color':'#71e83a'}
-data modify storage lang notReady set value {'text':'Не готов','color':'#ad1136'}
-data modify storage lang role1 set value {'text':'Толстяк','color':'green'}
-data modify storage lang role2 set value {'text':'Живучий','color':'dark_purple'}
-data modify storage lang role3 set value {'text':'Новорождённый','color':'aqua'}
-data modify storage lang role4 set value {'text':'Неведимка','color':'gray'}
-data modify storage lang role5 set value {'text':'Мудрый','color':'red'}
-data modify storage lang role6 set value {'text':'Воришка','color':'yellow'}
-data modify storage lang mrole1 set value {'text':'Зельевар','color':'#630707'}
-data modify storage lang mrole2 set value {'text':'Ниндзя','color':'#351604'}
-data modify storage lang mrole3 set value {'text':'Мастер','color':'#313b35'}
-data modify storage lang mrole4 set value {'text':'Чарадей','color':'#0b5a3c'}
-data modify storage lang trap1 set value {'text':'Капкан','color':'gold','bold':true,'italic':false}
-data modify storage lang trap2 set value {text:'Скрытая ловушка',color:dark_purple,bold:true}
-data modify storage lang trap3 set value {text:'Мышеловка',color:yellow,bold:true}
-data modify storage lang shot set value {text:'Аметистовый заряд',color:'#e45fe9',bold:true}
-data modify storage lang posion1 set value {'text':'Зелье замедления','italic':false,'bold':true,'color':'#6633ff'}
-data modify storage lang posion2 set value {'text':'Зелье невидимости','italic':false,'color':'aqua','bold':true}
-data modify storage lang posion3 set value {'text':'Зелье ускорения','italic':false,'color':'yellow','bold':true}
-data modify storage lang trap1 set value {text:'Дымовая граната',color:gray,bold:true}
-data modify storage lang smoke1 set value {text:'Дымовая граната',color:gray,bold:true}
-data modify storage lang smoke2 set value {text:'Маленькая дымовая граната',color:'#d3d3d3',bold:true}
-data modify storage lang tp1 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
-data modify storage lang tp2 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
-data modify storage lang tp3 set value {text:'Жёлтый телепорт',color:yellow,bold:true,italic:true}
-data modify storage lang item1 set value {text:'Ракушка мудрости',color:white,bold:true,italic:false}
-data modify storage lang item2 set value {'bold':true,'color':'red','italic':false,'text':'Лечещая ягода'}
-data modify storage lang item3 set value {'bold':true,'color':'yellow','italic':false,'text':'Ускоряющие ягоды'}
-data modify storage lang item4 set value {'text':'Камень','color':'gray','bold':true}
-data modify storage lang item5 set value {'bold':true,'color':'#cc99ff','italic':false,'text':'Печенье невидимости'}
+data modify storage minecraft:lang you set value 'Ты '
+data modify storage minecraft:lang ready set value {'text':'Готов','color':'#71e83a'}
+data modify storage minecraft:lang notReady set value {'text':'Не готов','color':'#ad1136'}
+data modify storage minecraft:lang role1 set value {'text':'Толстяк','color':'green'}
+data modify storage minecraft:lang role2 set value {'text':'Живучий','color':'dark_purple'}
+data modify storage minecraft:lang role3 set value {'text':'Новорождённый','color':'aqua'}
+data modify storage minecraft:lang role4 set value {'text':'Неведимка','color':'gray'}
+data modify storage minecraft:lang role5 set value {'text':'Мудрый','color':'red'}
+data modify storage minecraft:lang role6 set value {'text':'Воришка','color':'yellow'}
+data modify storage minecraft:lang mrole1 set value {'text':'Зельевар','color':'#630707'}
+data modify storage minecraft:lang mrole2 set value {'text':'Ниндзя','color':'#351604'}
+data modify storage minecraft:lang mrole3 set value {'text':'Мастер','color':'#313b35'}
+data modify storage minecraft:lang mrole4 set value {'text':'Чарадей','color':'#0b5a3c'}
+data modify storage minecraft:lang trap1 set value {'text':'Капкан','color':'gold','bold':true,'italic':false}
+data modify storage minecraft:lang trap2 set value {text:'Скрытая ловушка',color:dark_purple,bold:true}
+data modify storage minecraft:lang trap3 set value {text:'Мышеловка',color:yellow,bold:true}
+data modify storage minecraft:lang shot set value {text:'Аметистовый заряд',color:'#e45fe9',bold:true}
+data modify storage minecraft:lang posion1 set value {'text':'Зелье замедления','italic':false,'bold':true,'color':'#6633ff'}
+data modify storage minecraft:lang posion2 set value {'text':'Зелье невидимости','italic':false,'color':'aqua','bold':true}
+data modify storage minecraft:lang posion3 set value {'text':'Зелье ускорения','italic':false,'color':'yellow','bold':true}
+data modify storage minecraft:lang trap1 set value {text:'Дымовая граната',color:gray,bold:true}
+data modify storage minecraft:lang smoke1 set value {text:'Дымовая граната',color:gray,bold:true}
+data modify storage minecraft:lang smoke2 set value {text:'Маленькая дымовая граната',color:'#d3d3d3',bold:true}
+data modify storage minecraft:lang tp1 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
+data modify storage minecraft:lang tp2 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
+data modify storage minecraft:lang tp3 set value {text:'Жёлтый телепорт',color:yellow,bold:true,italic:true}
 
-data modify storage lang keyFrom set value {text:'Ключ от '}
-data modify storage lang needKeyFrom set value 'Нужен ключ от '
-data modify storage lang key1 set value {'text':'входной двери','color':'#ce9325'}
-data modify storage lang key2 set value {'text':'гостевой комнаты','color':'#81a5c4'}
-data modify storage lang key3 set value {'text':'офиса','color':'#caa731'}
-data modify storage lang key4 set value {'text':'подвала','color':'#1b8824'}
-data modify storage lang key5 set value {'text':'библеотеки','color':'#b3121a'}
-data modify storage lang key6 set value {'text':'комнаты родителей','color':'#740000'}
-data modify storage lang key7 set value {'text':'кухни','color':'#bebebe'}
-data modify storage lang key8 set value {'text':'марозилки','color':'#50676d'}
-data modify storage lang key9 set value {'text':'гаража','color':'#4b4b4b'}
-data modify storage lang key10 set value {'text':'тех. комнаты','color':'#203033'}
-data modify storage lang key11 set value {'text':'ворот','color':'#1bd6bd'}
-data modify storage lang key12 set value {'text':'лаборатории','color':'#3558b9'}
-data modify storage lang key13 set value {'text':'крыши','color':'#9b9cc0'}
-data modify storage lang key14 set value {'text':'кладовой в лаборатории','color':'#2b3f75'}
-data modify storage lang key15 set value {'text':'сада','color':'#5bc21f'}
-data modify storage lang key16 set value {'text':'кладовой в саду','color':'#3e7e19'}
-data modify storage lang key17 set value {'text':'прихожей','color':'#d3df66'}
-data modify storage lang key18 set value {'text':'сарая','color':'#bfbd3f'}
-data modify storage lang key19 set value {'text':'кладовки','color':'#93e6d1'}
-data modify storage lang key20 set value {'text':'комната слуг','color':'#e197f0ff'}
-data modify storage lang openGate set value {'text':' открыл ворота! Направляйся к выходу!','color':'white'}
-data modify storage lang openGateTittle set value {'text':'Ворота открыты!','color':'cyan'} 
+data modify storage minecraft:lang keym set value {text:'Ракушка мудрости',color:white,bold:true,italic:false}
+data modify storage minecraft:lang keyh set value {'bold':true,'color':'red','italic':false,'text':'Лечещая ягода'}
+data modify storage minecraft:lang item3 set value {'bold':true,'color':'yellow','italic':false,'text':'Ускоряющие ягоды'}
+data modify storage minecraft:lang item4 set value {'text':'Камень','color':'gray','bold':true}
+data modify storage minecraft:lang item5 set value {'bold':true,'color':'#cc99ff','italic':false,'text':'Печенье невидимости'}
+
+data modify storage minecraft:lang keyFrom set value {text:'Ключ от '}
+data modify storage minecraft:lang needKeyFrom set value 'Нужен ключ от '
+data modify storage minecraft:lang key1 set value {'text':'входной двери','color':'#ce9325'}
+data modify storage minecraft:lang key2 set value {'text':'гостевой комнаты','color':'#81a5c4'}
+data modify storage minecraft:lang key3 set value {'text':'офиса','color':'#caa731'}
+data modify storage minecraft:lang key4 set value {'text':'подвала','color':'#1b8824'}
+data modify storage minecraft:lang key5 set value {'text':'библеотеки','color':'#b3121a'}
+data modify storage minecraft:lang key6 set value {'text':'комнаты родителей','color':'#740000'}
+data modify storage minecraft:lang key7 set value {'text':'кухни','color':'#bebebe'}
+data modify storage minecraft:lang key8 set value {'text':'марозилки','color':'#50676d'}
+data modify storage minecraft:lang key9 set value {'text':'гаража','color':'#4b4b4b'}
+data modify storage minecraft:lang key10 set value {'text':'тех. комнаты','color':'#203033'}
+data modify storage minecraft:lang key11 set value {'text':'ворот','color':'#1bd6bd'}
+data modify storage minecraft:lang key12 set value {'text':'лаборатории','color':'#3558b9'}
+data modify storage minecraft:lang key13 set value {'text':'крыши','color':'#9b9cc0'}
+data modify storage minecraft:lang key14 set value {'text':'кладовой в лаборатории','color':'#2b3f75'}
+data modify storage minecraft:lang key15 set value {'text':'сада','color':'#5bc21f'}
+data modify storage minecraft:lang key16 set value {'text':'кладовой в саду','color':'#3e7e19'}
+data modify storage minecraft:lang key17 set value {'text':'прихожей','color':'#d3df66'}
+data modify storage minecraft:lang key18 set value {'text':'сарая','color':'#bfbd3f'}
+data modify storage minecraft:lang key19 set value {'text':'кладовки','color':'#93e6d1'}
+data modify storage minecraft:lang key20 set value {'text':'комната слуг','color':'#e197f0'}
+data modify storage minecraft:lang openGate set value {'text':' открыл ворота! Направляйся к выходу!','color':'white'}
+data modify storage minecraft:lang openGateTittle set value {'text':'Ворота открыты!','color':'cyan'} 
 
 
 #                           Символов в строке 53      "-----------------------------------------------------"     \/ 45 cимволов
-data modify storage lang gameEnd set value {'text':       '                  Конец игры!                 ','color':'white',bold:true} 
-data modify storage lang opEnd set value {'text':     '        Оператор принудительно закончил игру!        ', 'color':'aqua'}
-data modify storage lang kidsWon set value {'text':   '                   Дети победили!                    ', 'color':'green'}
-data modify storage lang killerWon set value {'text': '                  Маньяк победил!                   ', 'color':'red'}
-data modify storage lang killerLeft set value {'text':'                Маньяк вышел из игры!                ', 'color':'aqua'}
-data modify storage lang timeOut set value {'text':   '            Время вышло! Маньяк победил!             ', 'color':'dark_purple'}
+data modify storage minecraft:lang gameEnd set value {'text':       '                  Конец игры!                 ','color':'white',bold:true} 
+data modify storage minecraft:lang opEnd set value {'text':     '        Оператор принудительно закончил игру!        ', 'color':'aqua'}
+data modify storage minecraft:lang kidsWon set value {'text':   '                   Дети победили!                    ', 'color':'green'}
+data modify storage minecraft:lang killerWon set value {'text': '                  Маньяк победил!                   ', 'color':'red'}
+data modify storage minecraft:lang killerLeft set value {'text':'                Маньяк вышел из игры!                ', 'color':'aqua'}
+data modify storage minecraft:lang timeOut set value {'text':   '            Время вышло! Маньяк победил!             ', 'color':'dark_purple'}
 

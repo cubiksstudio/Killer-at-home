@@ -1,25 +1,24 @@
-$execute at @e[limit=1,sort=random,tag=m$(map)key1] run function kah:doors/wow_set/summon_item {key:1,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key1",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key2] run function kah:doors/wow_set/summon_item {key:2,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key2",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key3] run function kah:doors/wow_set/summon_item {key:3,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key3",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key4] run function kah:doors/wow_set/summon_item {key:4,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key4",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key5] run function kah:doors/wow_set/summon_item {key:5,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key5",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key6] run function kah:doors/wow_set/summon_item {key:6,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key6",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key7] run function kah:doors/wow_set/summon_item {key:7,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key7",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key8] run function kah:doors/wow_set/summon_item {key:8,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key8",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key9] run function kah:doors/wow_set/summon_item {key:9,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key9",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key10] run function kah:doors/wow_set/summon_item {key:10,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key10",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key11] run function kah:doors/wow_set/summon_item {key:11,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key11",interpret:true}],item:"ominous_trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key12] run function kah:doors/wow_set/summon_item {key:12,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key12",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key13] run function kah:doors/wow_set/summon_item {key:13,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key13",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key14] run function kah:doors/wow_set/summon_item {key:14,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key14",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key15] run function kah:doors/wow_set/summon_item {key:15,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key15",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key16] run function kah:doors/wow_set/summon_item {key:16,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key16",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key17] run function kah:doors/wow_set/summon_item {key:17,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key17",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key17] run function kah:doors/wow_set/summon_item {key:17,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key17",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key18] run function kah:doors/wow_set/summon_item {key:18,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key18",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key19] run function kah:doors/wow_set/summon_item {key:19,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key19",interpret:true}],item:"trial_key",extra:""}
-$execute at @e[limit=1,sort=random,tag=m$(map)key20] run function kah:doors/wow_set/summon_item {key:20,name:[{storage:"lang",nbt:"keyFrom",interpret:true},{storage:"lang",nbt:"key20",interpret:true}],item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:1,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:2,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:3,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:4,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:5,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:6,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:7,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:8,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:9,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:10,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:11,item:"ominous_trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:12,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:13,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:14,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:15,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:16,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:17,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:18,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:19,item:"trial_key",extra:""}
+$function kah:doors/keys/summon {map:$(map),key:20,item:"trial_key",extra:""}
 
-$execute at @e[limit=7,sort=random,tag=m$(map)keyh] run function kah:doors/wow_set/summon_item {key:0,name:{storage:"lang",nbt:"item2",interpret:true},item:"minecraft:sweet_berries",extra:{max_stack_size:1,food:{nutrition:0,saturation:0,can_always_eat:true},consumable:{on_consume_effects:[{type:apply_effects,effects:[{amplifier:1,duration:1,id:"minecraft:instant_health",show_icon:true,show_particles:true}]}],consume_seconds:0.3}}}
+$function kah:doors/keys/summon {map:$(map),key:"h",item:"minecraft:sweet_berries",extra:'max_stack_size:1,food:{nutrition:0,saturation:0,can_always_eat:true},consumable:{on_consume_effects:[{type:apply_effects,effects:[{amplifier:1,duration:1,id:"minecraft:instant_health",show_icon:true,show_particles:true}]}],consume_seconds:0.3}}'}
 $execute at @e[limit=6,sort=random,tag=m$(map)keyc] run function kah:doors/wow_set/summon_item {key:0,name:{storage:"lang",nbt:"item5",interpret:true},item:"minecraft:cookie",extra:{max_stack_size:1,food:{nutrition:0,saturation:0,can_always_eat:true},consumable:{on_consume_effects:[{type:apply_effects,effects:[{amplifier:1,duration:140,id:"minecraft:invisibility",show_icon:true,show_particles:true}]}],consume_seconds:1.2}}}
 $execute as @a at @e[limit=2,sort=random,tag=m$(map)keyr] run function kah:doors/wow_set/summon_item {key:0,name:{storage:"lang",nbt:"item4",interpret:true},item:"minecraft:clay_ball",count:1,extra:{custom_data:{trash:1},max_stack_size:1}}

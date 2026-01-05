@@ -82,15 +82,11 @@ execute at @a[team=kids] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:p
 #лобби
 #----------
 
-execute as @e[tag=creator] run data remove entity @s interaction
-execute as @e[tag=tutorial] on target run tp @s -1.0 -60 24.0 90 0
-execute as @e[tag=tutorial] run data remove entity @s interaction
+
 
 spawnpoint @a 73 -19 13 180 0
-execute as @e[tag=exit,type=marker] on target run kill @s
-execute as @e[tag=exit,type=marker] run data remove entity @s interaction
 
-execute as @e[tag=reset] on target run function kah:tutorial/reset
+
 
 effect give @a[team=lobby] minecraft:instant_health 1 3
 effect give @a minecraft:saturation infinite 255 true
@@ -100,15 +96,6 @@ execute as @a[team=lobby,scores={debug=0}] run attribute @s movement_speed base 
 execute as @a[team=] run team join lobby
 execute as @a unless score @s debug matches -2147483648..2147483647 run scoreboard players set @s debug 0
 clear @a minecraft:glass_bottle
-
-
-execute if score *var lang matches 1 as @e[tag=discord] on target run tellraw @a {"text":"\nНаш discord сервер! Нажми чтоб войти!\n","color":"green",click_event:{action:"open_url",url:"https://discord.gg/mw8WG4vwGb"}}
-execute as @e[tag=discord] run data remove entity @s interaction
-
-execute as @e[tag=Ru] on target run scoreboard players set *var lang 1
-execute as @e[tag=Ru] run data remove entity @s interaction
-execute as @e[tag=En] on target run scoreboard players set *var lang 2
-execute as @e[tag=En] run data remove entity @s interaction
 
 
 #----------
@@ -241,8 +228,10 @@ execute if score *var start matches 0.. run scoreboard players remove *var start
 
 #таймер
 scoreboard players remove *game timer 1
+execute if score *game timer matches 3600 run data modify storage minecraft:temp color set value {text:"",color:red}
 execute if score *game timer matches 0.. run \
 title @a actionbar [ \
+{storage:"minecraft:temp",nbt:"color",interpret:true}, \
 {"score":{"objective":"timer","name":"*mgame"}} \
 ,":", \
 {"score":{"objective":"timer","name":"*sgame"}},{"score":{"objective":"timer","name":"*sgame2"}} \
@@ -267,11 +256,6 @@ scoreboard players operation *mgame timer /= *1200 timer
 execute at @e[type=minecraft:item_frame] if score *game timer matches 0..3600 run particle minecraft:scrape ~ ~ ~ 0.5 0.5 0.5 4 1 force @a[team=!murder]
 execute at @a[team=kids] if score *game timer matches 0..3600 run particle minecraft:scrape ~ ~ ~ 0.35 0.35 0.35 3 1 force @a[team=!kids]
 execute at @e[type=minecraft:item_frame,x=-8,y=-42,z=14,dx=-33,dy=-100,dz=27] run particle minecraft:scrape ~ ~ ~ 0.2 0.2 0.2 1 1 force @a[team=!murder]
-
-execute if score *var lang matches 1 as @e[type=minecraft:interaction,tag=doorLock] on target run title @s subtitle "Дверь не открываеться!"
-execute if score *var lang matches 2 as @e[type=minecraft:interaction,tag=doorLock] on target run title @s subtitle "The door didn't open!"
-execute as @e[type=minecraft:interaction,tag=doorLock] on target run title @s title " "
-execute as @e[tag=doorLock] run data remove entity @s interaction
 #clear @a minecraft:player_head[!minecraft:custom_data={Trap:1}]
 
 
@@ -284,7 +268,7 @@ execute as @e[tag=doorLock] run data remove entity @s interaction
 execute as @a[team=murder] if score *var map matches 1 if score *var start matches 0 run tp @s 11.5 -44 15.0
 execute as @a[team=murder] if score *var map matches 2 if score *var start matches 0 run tp @s -29.4 -36 190.0 90 0
 execute as @a[team=murder] if score *var start matches 0 run execute as @a[team=murder] run function kah:roles/give_killer
-execute as @e[tag=Start] on target run function kah:util/game/start
+
 
 scoreboard players set *max plr 0
 execute as @a run scoreboard players add *max plr 1
@@ -304,17 +288,9 @@ execute at @e[tag=tpY] run particle dust{color:[0.98,1.0,0.16],scale:0.8} ~ ~1.5
 
 
 #----------
-#лифт
-#----------
-execute as @e[tag=elDown] on target unless entity @s[team=murder] as @n[tag=elevator] run function kah:util/elevator/down
-execute as @e[tag=elUp] on target unless entity @s[team=murder] as @n[tag=elevator] run function kah:util/elevator/up
-
-
-#----------
 #util
 #----------
 
-execute as @e[tag=door,type=interaction] at @s on target as @n[tag=door,type=interaction] run function kah:doors/interect/use with entity @s data
 function kah:util/trigger
 execute as @e[type=minecraft:item] run data merge entity @s {Age:100}
 execute as @e[type=minecraft:item,nbt={PickupDelay:32767s}] run kill @s

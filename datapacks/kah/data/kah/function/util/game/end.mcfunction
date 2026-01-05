@@ -1,6 +1,7 @@
 scoreboard players set @a furmur 0
 scoreboard players set *game timer -1
 scoreboard players set *vote timer -1
+scoreboard players set *escape map 0
 kill @e[tag=smoke]
 kill @e[tag=lilsmoke]
 kill @e[tag=trap4]
@@ -9,6 +10,7 @@ team leave @a
 tp @a 73 -19 13 180 0
 kill @e[type=minecraft:item_frame,tag=!sky]
 kill @e[type=minecraft:item]
+kill @e[type=block_display,tag=doorGate]
 kill @e[type=minecraft:armor_stand,tag=Trap]
 kill @e[type=minecraft:item_display,tag=lock]
 clear @a

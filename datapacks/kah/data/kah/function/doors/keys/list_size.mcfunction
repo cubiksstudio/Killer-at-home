@@ -1,0 +1,1 @@
+$return run data get storage minecraft:keypos map$(map).key$(key).count

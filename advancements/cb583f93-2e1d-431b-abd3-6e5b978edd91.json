@@ -19,6 +19,7 @@
   },
   "minecraft:husbandry/balanced_diet": {
     "criteria": {
+      "apple": "2025-12-25 22:28:23 +0300",
       "cookie": "2025-08-05 18:47:53 +0300",
       "glow_berries": "2024-10-02 18:21:51 +0300",
       "sweet_berries": "2024-10-02 18:16:34 +0300"
@@ -1092,6 +1093,12 @@
   "minecraft:recipes/building_blocks/amethyst_block": {
     "criteria": {
       "has_amethyst_shard": "2025-12-19 22:10:08 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/misc/netherite_ingot_from_netherite_block": {
+    "criteria": {
+      "has_netherite_block": "2025-12-25 22:11:45 +0300"
     },
     "done": true
   },

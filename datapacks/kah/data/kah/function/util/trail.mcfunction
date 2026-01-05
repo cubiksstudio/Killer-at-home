@@ -1,1 +1,1 @@
-$particle trail{color:$(color),duration:$(duration),target:$(pos)} ~ ~ ~ 0.06 0.06 0.06 1 20 force $(entity)
+$particle trail{color:$(color),duration:$(duration),target:$(pos)} ~ ~ ~ 0.2 0.2 0.2 1 70 force $(entity)

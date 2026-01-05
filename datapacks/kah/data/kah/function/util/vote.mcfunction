@@ -1,14 +1,3 @@
-execute as @e[tag=mapri] on target run scoreboard players set @s map 69
-execute as @e[tag=map1i] on target run scoreboard players set @s map 1
-execute as @e[tag=map2i] on target run scoreboard players set @s map 2
-execute as @e[tag=map3i] on target run scoreboard players set @s map 3
-
-execute as @e[tag=mapri] run data remove entity @s interaction
-execute as @e[tag=map1i] run data remove entity @s interaction
-execute as @e[tag=map2i] run data remove entity @s interaction
-execute as @e[tag=map3i] run data remove entity @s interaction
-
-
 scoreboard players set *rand vote 0
 scoreboard players set *clas vote 0
 scoreboard players set *deth vote 0
@@ -52,18 +41,6 @@ execute if score *vote timer matches 201 if score *mode vote matches 1 run score
 
 
 
-
-
-
-execute as @e[tag=clasic] on target run scoreboard players set @s vote 1
-execute as @e[tag=Infect] on target run scoreboard players set @s vote 2
-execute as @e[tag=double] on target run scoreboard players set @s vote 3
-execute as @e[tag=hide] on target run scoreboard players set @s vote 4
-
-execute as @e[tag=clasic] run data remove entity @s interaction
-execute as @e[tag=Infect] run data remove entity @s interaction
-execute as @e[tag=double] run data remove entity @s interaction
-execute as @e[tag=hide] run data remove entity @s interaction
 
 
 scoreboard players set *clasic vote 0

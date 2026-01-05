@@ -1623,6 +1623,7 @@
   },
   "minecraft:husbandry/balanced_diet": {
     "criteria": {
+      "apple": "2025-12-25 22:29:44 +0300",
       "cookie": "2025-03-16 14:43:00 +0300",
       "glow_berries": "2024-09-12 20:31:05 +0300",
       "sweet_berries": "2024-09-12 21:00:26 +0300"
@@ -3296,6 +3297,12 @@
   "minecraft:recipes/building_blocks/waxed_copper_bars_from_honeycomb": {
     "criteria": {
       "has_copper_bars": "2025-12-17 20:15:31 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/crimson_planks": {
+    "criteria": {
+      "has_logs": "2026-01-05 10:23:34 +0300"
     },
     "done": true
   },
