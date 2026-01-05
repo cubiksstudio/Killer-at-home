@@ -28,4 +28,7 @@ execute as @n[type=item_display,tag=npcMarker,nbt={data:{id:7}}] unless entity @
 
 gamemode spectator @a
 
+execute store result storage temp map int 1 run scoreboard players get *var map
+function kah:maps/set with storage temp
+
 function kah:cutscene/camera/tp {c:1,w:1}
