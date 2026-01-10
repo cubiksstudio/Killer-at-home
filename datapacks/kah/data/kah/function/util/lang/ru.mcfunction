@@ -96,14 +96,14 @@ data modify storage minecraft:lang item5 set value {'bold':true,'color':'#cc99ff
 
 data modify storage minecraft:lang keyFrom set value {text:'Ключ от '}
 data modify storage minecraft:lang needKeyFrom set value 'Нужен ключ от '
-data modify storage minecraft:lang key1 set value {'text':'входной двери','color':'#ce9325'}
+data modify storage minecraft:lang key1 set value {'text':'входной двери','color':'#d67b5b'}
 data modify storage minecraft:lang key2 set value {'text':'гостевой комнаты','color':'#81a5c4'}
 data modify storage minecraft:lang key3 set value {'text':'офиса','color':'#caa731'}
 data modify storage minecraft:lang key4 set value {'text':'подвала','color':'#1b8824'}
 data modify storage minecraft:lang key5 set value {'text':'библеотеки','color':'#b3121a'}
 data modify storage minecraft:lang key6 set value {'text':'комнаты родителей','color':'#740000'}
 data modify storage minecraft:lang key7 set value {'text':'кухни','color':'#bebebe'}
-data modify storage minecraft:lang key8 set value {'text':'марозилки','color':'#50676d'}
+data modify storage minecraft:lang key8 set value {'text':'мoрозилки','color':'#50676d'}
 data modify storage minecraft:lang key9 set value {'text':'гаража','color':'#4b4b4b'}
 data modify storage minecraft:lang key10 set value {'text':'тех. комнаты','color':'#203033'}
 data modify storage minecraft:lang key11 set value {'text':'ворот','color':'#1bd6bd'}

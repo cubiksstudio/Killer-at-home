@@ -307,3 +307,5 @@ kill @e[type=pufferfish]
 
 
 execute at @e[tag=barrier] run particle minecraft:dust{color:[0.24,0.78,0.91],scale:0.6} ~ ~2 ~ 2 0.9 0.1 1 4 force
+
+function kah:util/sd
