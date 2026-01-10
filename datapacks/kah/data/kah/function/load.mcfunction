@@ -61,7 +61,6 @@ forceload add 9 57 -46 -29
 scoreboard objectives add op_mode trigger
 scoreboard objectives add furmur_dil trigger
 
-function kah:util/lang/debug
 
 
 #  key1  eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmY2YmY4Y2I4NjcxYmI2NmEzYjJlMzU4ZjQ3Mjc4NDM3YzRjZmMxMjQ3YzMzNmU4MWNhOTRiOTI3NTE5ZDQ2NiJ9fX0=

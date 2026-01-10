@@ -16,7 +16,7 @@ kill @e[type=minecraft:item_display,tag=lock]
 clear @a
 kill @e[type=minecraft:interaction,tag=door]
 team join lobby @a
-
+spawnpoint @a 73 -19 13 180 0
 
 
 

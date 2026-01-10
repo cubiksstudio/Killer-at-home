@@ -88,11 +88,12 @@ data modify storage minecraft:lang tp1 set value {text:'Синий телепо�
 data modify storage minecraft:lang tp2 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
 data modify storage minecraft:lang tp3 set value {text:'Жёлтый телепорт',color:yellow,bold:true,italic:true}
 
-data modify storage minecraft:lang keym set value {text:'Ракушка мудрости',color:white,bold:true,italic:false}
-data modify storage minecraft:lang keyh set value {'bold':true,'color':'red','italic':false,'text':'Лечещая ягода'}
+data modify storage minecraft:lang item1 set value {text:'Ракушка мудрости',color:white,bold:true,italic:false}
+data modify storage minecraft:lang item2 set value {'bold':true,'color':'red','italic':false,'text':'Лечещая ягода'}
 data modify storage minecraft:lang item3 set value {'bold':true,'color':'yellow','italic':false,'text':'Ускоряющие ягоды'}
 data modify storage minecraft:lang item4 set value {'text':'Камень','color':'gray','bold':true}
 data modify storage minecraft:lang item5 set value {'bold':true,'color':'#cc99ff','italic':false,'text':'Печенье невидимости'}
+data modify storage minecraft:lang item6 set value {'bold':true,'color':'#d75acd','italic':false,'text':'Игрушечный меч'}
 
 data modify storage minecraft:lang keyFrom set value {text:'Ключ от '}
 data modify storage minecraft:lang needKeyFrom set value 'Нужен ключ от '

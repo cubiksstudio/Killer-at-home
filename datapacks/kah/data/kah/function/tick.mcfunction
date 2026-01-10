@@ -84,7 +84,7 @@ execute at @a[team=kids] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:p
 
 
 
-spawnpoint @a 73 -19 13 180 0
+
 
 
 
@@ -151,20 +151,9 @@ execute as @a store result score @s hp2 run scoreboard players get @s hp
 scoreboard players remove @a tstart 1
 
 execute as @a[scores={block=1..}] run function kah:roles/util/attack_block
-
-#мёртвые
-execute as @a[scores={died=1}] if entity @a[team=murder] run team join died
-execute as @a[scores={died=1}] if entity @a[team=lobby] run team join lobby
-
-execute as @a[team=died] if score *var infect matches 1 run gamemode adventure @s
-execute as @a[team=died] if score *var infect matches 1 run give @s minecraft:stone_axe
-execute as @a[team=died] if score *var infect matches 1 if score *var infect matches 1 run team join murder @s
 execute at @e[tag=DiedOnly] as @a[distance=..5,team=!died] run kill @s
-execute as @a[scores={died=1},team=!murder] run teleport @s 73 -19 13 180 0
-execute as @a[scores={died=1},team=died] if score *var map matches 1 run teleport @s -21.0 -13.0 16.0 180 0
-execute as @a[scores={died=1},team=died] if score *var map matches 2 run tp @s -29.0 -13 225.0 180 0
-scoreboard players set @a[scores={died=1..}] died 0
 
+execute as @a[scores={died=1..}] run function kah:roles/death
 
 #----------
 #конец игры
@@ -177,16 +166,16 @@ execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run kill @s
 
 
 execute unless entity @a[team=kids] if entity @a[team=murder] run scoreboard players set *var win 1
-execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
+#execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
 
 execute if entity @a[team=kids] unless entity @a[team=murder] run scoreboard players set *var win 2
-execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
+#execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
 
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run tp @a 73 -19 13 180 0
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run team join lobby
 
 execute if score *game timer matches 0 run scoreboard players set *var win 3
-execute if score *game timer matches 0 run function kah:util/game/end
+#execute if score *game timer matches 0 run function kah:util/game/end
 
 
 #----------
