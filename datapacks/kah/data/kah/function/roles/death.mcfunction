@@ -1,5 +1,5 @@
 team join died
-execute if score *game timer matches ..-1 run team join lobby
+#execute if score *game timer matches ..-1 run team join lobby
 execute if entity @s[team=lobby] run return 1
 
 execute as @a[team=died] if score *var infect matches 1 run function kah:roles/util/infect

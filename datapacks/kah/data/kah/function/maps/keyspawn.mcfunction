@@ -19,9 +19,9 @@ $function kah:doors/keys/summon {map:$(map),key:18,item:"trial_key",extra:""}
 $function kah:doors/keys/summon {map:$(map),key:19,item:"trial_key",extra:""}
 $function kah:doors/keys/summon {map:$(map),key:20,item:"trial_key",extra:""}
 
-function kah:util/balance {plr:2}
+function kah:util/balance {def:4,plr:2,rand:6}
 $execute as @e[type=marker,tag=balance] run function kah:doors/keys/summon {map:$(map),key:"h",item:"minecraft:sweet_berries",extra:'max_stack_size:1,food:{nutrition:0,saturation:0,can_always_eat:true},consumable:{on_consume_effects:[{type:apply_effects,effects:[{amplifier:1,duration:1,id:"minecraft:instant_health",show_icon:true,show_particles:true}]}],consume_seconds:0.3}'}
-function kah:util/balance {plr:1}
+function kah:util/balance {def:3,plr:1,rand:3}
 $execute as @e[type=marker,tag=balance] run function kah:doors/keys/summon {map:$(map),key:"s",item:"minecraft:glow_berries",extra:'max_stack_size:1,food:{nutrition:0,saturation:0,can_always_eat:true},consumable:{on_consume_effects:[{type:apply_effects,effects:[{amplifier:2,duration:80,id:"minecraft:speed",show_icon:true,show_particles:true}]}],consume_seconds:0.6}'}
 $execute at @e[limit=6,sort=random,tag=m$(map)keyc] run function kah:doors/wow_set/summon_item {key:0,name:{storage:"lang",nbt:"item5",interpret:true},item:"minecraft:cookie",extra:{max_stack_size:1,food:{nutrition:0,saturation:0,can_always_eat:true},consumable:{on_consume_effects:[{type:apply_effects,effects:[{amplifier:1,duration:140,id:"minecraft:invisibility",show_icon:true,show_particles:true}]}],consume_seconds:1.2}}}
 $execute as @a at @e[limit=2,sort=random,tag=m$(map)keyr] run function kah:doors/wow_set/summon_item {key:0,name:{storage:"lang",nbt:"item4",interpret:true},item:"minecraft:clay_ball",count:1,extra:{custom_data:{trash:1},max_stack_size:1}}

@@ -1,42 +1,53 @@
 team join murder @s
-give @s minecraft:stone_axe[unbreakable={},use_cooldown={seconds:0.3}]
-effect give @a minecraft:instant_health 3 10
+function kah:roles/util/give_item {slot:"hotbar.0",type:"minecraft:stone_axe",amount:1, \
+name:{storage:"lang",nbt:"item7",interpret:true},data:'unbreakable={},use_cooldown={seconds:0.3}'}
+effect give @a minecraft:instant_health 1 10
 
 #1
-execute if entity @s[scores={mrole=1}] if score *var infect matches 0 run give @s minecraft:player_head[minecraft:custom_name={storage:"lang",nbt:"trap1",interpret:true},profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]},minecraft:custom_data={Trap:1}] 4
-execute if score *var infect matches 0 if entity @s[scores={mrole=1}] at @s as @a run give @p minecraft:player_head[minecraft:custom_name={storage:"lang",nbt:"trap1",interpret:true},profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]},minecraft:custom_data={Trap:1}] 2
+execute if entity @s[scores={mrole=1}] run function kah:roles/util/give_balanced_item {def:6,plr:2,rand:1,slot:"hotbar.5",type:"minecraft:player_head",name:{storage:"lang",nbt:"trap1",interpret:true}, \
+data:'profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]},minecraft:custom_data={Trap:1}'}
 
-execute if entity @s[scores={mrole=1}] if score *var infect matches 1 run give @s minecraft:player_head[minecraft:custom_name={storage:"lang",nbt:"trap1",interpret:true},profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]},minecraft:custom_data={Trap:1}] 8
 
-execute if entity @s[scores={mrole=1}] run give @s splash_potion[potion_contents={custom_color:6389753,custom_effects:[{id:nausea,duration:260,amplifier:1,show_particles:0b,show_icon:0b},{id:blindness,duration:200,amplifier:1,show_particles:0b,show_icon:0b},{id:slowness,duration:200,amplifier:1,show_particles:0b,show_icon:0b}]},custom_name={storage:"lang",nbt:"posion1",interpret:true},consumable={consume_seconds:0.5}] 7
-execute if entity @s[scores={mrole=1}] run give @s potion[potion_contents={custom_color:3847130,custom_effects:[{id:invisibility,duration:650,amplifier:1,show_particles:0b}]},custom_name={storage:"lang",nbt:"posion2",interpret:true},consumable={consume_seconds:0.5}] 5
-execute if entity @s[scores={mrole=1}] run give @s potion[potion_contents={custom_color:16701501,custom_effects:[{id:speed,duration:370,amplifier:2,show_particles:0b}]},custom_name={storage:"lang",nbt:"posion3",interpret:true},consumable={consume_seconds:0.5}] 5
+execute if entity @s[scores={mrole=1}] run function kah:roles/util/give_item {slot:"hotbar.2",type:"minecraft:splash_potion",amount:8, \
+name:{storage:"lang",nbt:"potion1",interpret:true},data:'potion_contents={custom_color:6389753,custom_effects:[{id:nausea,duration:260,amplifier:1,show_particles:0b,show_icon:0b},{id:blindness,duration:200,amplifier:1,show_particles:0b,show_icon:0b},{id:slowness,duration:200,amplifier:1,show_particles:0b,show_icon:0b}]},max_stack_size=99,custom_name=""'}
+execute if entity @s[scores={mrole=1}] run function kah:roles/util/give_item {slot:"hotbar.3",type:"minecraft:potion",amount:5, \
+name:{storage:"lang",nbt:"potion2",interpret:true},data:'potion_contents={custom_color:3847130,custom_effects:[{id:invisibility,duration:650,amplifier:1,show_particles:0b}]},consumable={consume_seconds:0.5},max_stack_size=99'}
+execute if entity @s[scores={mrole=1}] run function kah:roles/util/give_item {slot:"hotbar.4",type:"minecraft:potion",amount:5, \
+name:{storage:"lang",nbt:"potion3",interpret:true},data:'potion_contents={custom_color:16701501,custom_effects:[{id:speed,duration:370,amplifier:2,show_particles:0b}]},consumable={consume_seconds:0.5},max_stack_size=99'}
 
 
 #2
-execute if entity @s[scores={mrole=2}] run give @s minecraft:firework_star[custom_data={Trap:2},item_name={storage:"lang",nbt:"smoke1",interpret:true},max_stack_size=4] 4
-execute if entity @s[scores={mrole=2}] run give @s minecraft:bone_meal[custom_data={Trap:3},item_name={storage:"lang",nbt:"smoke2",interpret:true},max_stack_size=3] 3
-execute if entity @s[scores={mrole=2}] run give @s minecraft:prismarine_crystals[custom_data={Trap:4},item_name={storage:"lang",nbt:"trap2",interpret:true}] 3
+execute if entity @s[scores={mrole=2}] run function kah:roles/util/give_item {slot:"hotbar.2",type:"minecraft:firework_star",amount:4, \
+name:{storage:"lang",nbt:"smoke1",interpret:true},data:'custom_data={Trap:2},max_stack_size=99'}
+execute if entity @s[scores={mrole=2}] run function kah:roles/util/give_item {slot:"hotbar.3",type:"minecraft:bone_meal",amount:8, \
+name:{storage:"lang",nbt:"smoke2",interpret:true},data:'custom_data={Trap:3},max_stack_size=99'}
+
+execute if entity @s[scores={mrole=2}] run function kah:roles/util/give_balanced_item {def:8,plr:2,rand:1,slot:"hotbar.4",type:"minecraft:prismarine_crystals", \
+name:{storage:"lang",nbt:"trap2",interpret:true},data:'custom_data={Trap:4},max_stack_size=99'}
 
 
 #3
-execute if entity @s[scores={mrole=3}] if score *var infect matches 0 run give @s minecraft:player_head[minecraft:custom_name={storage:"lang",nbt:"trap1",interpret:true},profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]},minecraft:custom_data={Trap:1}] 9
+execute if entity @s[scores={mrole=3}] run function kah:roles/util/give_balanced_item {def:10,plr:2,rand:5,slot:"hotbar.2",type:"minecraft:player_head",name:{storage:"lang",nbt:"trap1",interpret:true}, \
+data:'profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]},minecraft:custom_data={Trap:1}'}
+execute if entity @s[scores={mrole=3}] run function kah:roles/util/give_balanced_item {def:5,plr:3,rand:10,slot:"hotbar.3",type:"minecraft:player_head",name:{storage:"lang",nbt:"trap3",interpret:true}, \
+data:'profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI2ZGUzZTY4Yzk3MTZiNGZjZTU4NjMwZGFhMTM4MmZhYTUwYWE4MzdkMDc2NGIzZGU3MGFlZjQ1YzM2MTk5NSJ9fX0="}]},minecraft:custom_data={Trap:5}'}
+execute if entity @s[scores={mrole=3}] run function kah:roles/util/give_balanced_item {def:15,plr:0,rand:18,slot:"hotbar.4",type:"minecraft:prismarine_crystals", \
+name:{storage:"lang",nbt:"trap2",interpret:true},data:'custom_data={Trap:4},max_stack_size=99'}
+execute if entity @s[scores={mrole=3}] run function kah:roles/util/give_balanced_item {def:3,plr:3,rand:8,slot:"hotbar.5",type:"minecraft:amethyst_shard", \
+name:{storage:"lang",nbt:"shot",interpret:true},data:'custom_data={fire:1},max_stack_size=99'}
 
-execute if score *var infect matches 0 if entity @s[scores={mrole=3}] at @s as @a run give @p minecraft:player_head[minecraft:custom_name={storage:"lang",nbt:"trap1",interpret:true},profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]},minecraft:custom_data={Trap:1}] 2
-
-execute if entity @s[scores={mrole=3}] if score *var infect matches 1 run give @s minecraft:player_head[minecraft:custom_name={storage:"lang",nbt:"trap1",interpret:true},profile={id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]},minecraft:custom_data={Trap:1}] 8
-
-execute if entity @s[scores={mrole=3}] run give @s minecraft:player_head[item_name={storage:"lang",nbt:"trap3",interpret:true},profile={id:[I;-128173621,-1805303365,-1158108743,-1279313879],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI2ZGUzZTY4Yzk3MTZiNGZjZTU4NjMwZGFhMTM4MmZhYTUwYWE4MzdkMDc2NGIzZGU3MGFlZjQ1YzM2MTk5NSJ9fX0="}]},custom_data={Trap:5}] 4
-execute if entity @s[scores={mrole=3}] at @s as @a run give @p minecraft:player_head[item_name={storage:"lang",nbt:"trap3",interpret:true},profile={id:[I;-128173621,-1805303365,-1158108743,-1279313879],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI2ZGUzZTY4Yzk3MTZiNGZjZTU4NjMwZGFhMTM4MmZhYTUwYWE4MzdkMDc2NGIzZGU3MGFlZjQ1YzM2MTk5NSJ9fX0="}]},custom_data={Trap:5}] 1
-
-execute if entity @s[scores={mrole=3}] run give @s minecraft:prismarine_crystals[custom_data={Trap:4},item_name={storage:"lang",nbt:"trap2",interpret:true}] 6
-execute if entity @s[scores={mrole=3}] at @s as @a run give @p minecraft:prismarine_crystals[custom_data={Trap:4},item_name={storage:"lang",nbt:"trap2",interpret:true}] 2
+execute if entity @s[scores={mrole=3}] run function kah:roles/util/give_item {slot:"hotbar.8",type:"minecraft:bubble_coral",amount:1, \
+name:{storage:"lang",nbt:"tp4",interpret:true},data:'consumable={animation:bow,consume_seconds:1.4,has_consume_particles:false,sound:"minecraft:ambient.soul_sand_valley.mood"},use_remainder={id:"minecraft:bubble_coral",components:{custom_data:{tp:4,tpj:1}}},custom_data={tp:4}'}
 
 #4
-execute if entity @s[scores={mrole=4}] run item replace entity @s container.4 with ender_pearl 6
-execute if entity @s[scores={mrole=4}] run item replace entity @s container.5 with amethyst_shard[custom_data={fire:1},item_name={storage:"lang",nbt:"shot",interpret:true}] 10
-execute if entity @s[scores={mrole=4}] at @s as @a run give @p amethyst_shard[custom_data={fire:1},item_name={storage:"lang",nbt:"shot",interpret:true}] 2
+execute if entity @s[scores={mrole=4}] run function kah:roles/util/give_balanced_item {def:4,plr:1,rand:1,slot:"hotbar.2",type:"minecraft:ender_pearl", \
+name:{storage:"lang",nbt:"item8",interpret:true},data:''}
+execute if entity @s[scores={mrole=4}] run function kah:roles/util/give_balanced_item {def:3,plr:3,rand:1s,slot:"hotbar.1",type:"minecraft:amethyst_shard", \
+name:{storage:"lang",nbt:"shot",interpret:true},data:'custom_data={fire:1},max_stack_size=99'}
 
-execute as @s[scores={mrole=4}] run give @s minecraft:tube_coral[consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.crimson_forest.mood"},use_remainder={id:"minecraft:tube_coral",components:{custom_data:{tp:1}}},item_name={storage:"lang",nbt:"tp1",interpret:true}]
-execute as @s[scores={mrole=4}] run give @s minecraft:fire_coral[consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.warped_forest.mood"},use_remainder={id:"minecraft:fire_coral",components:{custom_data:{tp:2}}},item_name={storage:"lang",nbt:"tp2",interpret:true}]
-execute as @s[scores={mrole=4}] run give @s minecraft:horn_coral_fan[consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.nether_wastes.mood"},use_remainder={id:"minecraft:horn_coral_fan",components:{custom_data:{tp:3}}},item_name={storage:"lang",nbt:"tp3",interpret:true}]
+execute if entity @s[scores={mrole=4}] run function kah:roles/util/give_item {slot:"hotbar.6",type:"minecraft:tube_coral",amount:1, \
+name:{storage:"lang",nbt:"tp1",interpret:true},data:'consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.crimson_forest.mood"},use_remainder={id:"minecraft:tube_coral",components:{custom_data:{tp:1,tpj:1}}},custom_data={tp:1}'}
+execute if entity @s[scores={mrole=4}] run function kah:roles/util/give_item {slot:"hotbar.7",type:"minecraft:fire_coral",amount:1, \
+name:{storage:"lang",nbt:"tp2",interpret:true},data:'consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.warped_forest.mood"},use_remainder={id:"minecraft:fire_coral",components:{custom_data:{tp:2,tpj:1}}},custom_data={tp:2}'}
+execute if entity @s[scores={mrole=4}] run function kah:roles/util/give_item {slot:"hotbar.8",type:"minecraft:horn_coral_fan",amount:1, \
+name:{storage:"lang",nbt:"tp3",interpret:true},data:'consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.nether_wastes.mood"},use_remainder={id:"minecraft:horn_coral_fan",components:{custom_data:{tp:3,tpj:1}}},custom_data={tp:3}'}

@@ -7,8 +7,10 @@
   },
   "minecraft:adventure/adventuring_time": {
     "criteria": {
+      "minecraft:beach": "2026-01-23 22:25:08 +0300",
       "minecraft:jungle": "2025-12-23 00:10:07 +0300",
       "minecraft:river": "2025-11-16 19:15:13 +0300",
+      "minecraft:old_growth_spruce_taiga": "2026-01-23 22:49:52 +0300",
       "minecraft:plains": "2025-11-16 19:15:17 +0300"
     },
     "done": false
@@ -306,6 +308,12 @@
   "minecraft:recipes/transportation/dark_oak_boat": {
     "criteria": {
       "in_water": "2025-12-19 22:21:10 +0300"
+    },
+    "done": true
+  },
+  "minecraft:recipes/building_blocks/sea_lantern": {
+    "criteria": {
+      "has_prismarine_crystals": "2026-01-23 17:38:17 +0300"
     },
     "done": true
   },

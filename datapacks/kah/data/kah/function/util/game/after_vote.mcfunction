@@ -12,3 +12,6 @@ execute if score *var vote matches 2 as @e[tag=Infect] on target run scoreboard 
 execute if score *var vote matches 3 as @e[tag=double] on target unless entity @a[scores={furmur=1}] run team join murder @r[team=!murder,sort=random]
 
 scoreboard players set *var vote 0
+
+scoreboard players set *kids stat 0
+execute as @a[team=kids] run scoreboard players add *kids stat 1

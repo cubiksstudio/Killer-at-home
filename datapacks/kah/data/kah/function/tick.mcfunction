@@ -14,7 +14,6 @@ execute as @e[type=item,nbt={OnGround:1b,Item:{components:{"minecraft:custom_dat
 execute as @e[tag=die] run function kah:traps/kill
 
 scoreboard players remove @a timer 1
-execute as @a[scores={timer=0}] run function kah:traps/clear
 
 execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:2}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/smokeset {tag:"smoke"}
 execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:3}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/smokeset {tag:"lilsmoke"}
@@ -56,11 +55,6 @@ execute as @e[tag=fire] run function kah:roles/ray
 execute as @a at @s run fill ~-3 ~-3 ~-3 ~3 ~3 ~3 air replace light[level=5]
 execute as @a[nbt={SelectedItem:{id:"minecraft:lantern"}}] at @s run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 light[level=5] replace air
 
-
-
-#----------
-#Предметы
-#----------
 kill @e[type=item,nbt={Item:{id:"minecraft:item_frame"}}]
 execute at @a[team=kids] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run data merge entity @s {Fixed:false}
 execute at @a[team=lobby] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run data merge entity @s {Fixed:false}
@@ -81,12 +75,6 @@ execute at @a[team=kids] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:p
 #----------
 #лобби
 #----------
-
-
-
-
-
-
 
 effect give @a[team=lobby] minecraft:instant_health 1 3
 effect give @a minecraft:saturation infinite 255 true
@@ -118,19 +106,7 @@ execute as @a[team=murder] run function kah:roles/mask
 execute as @a[x=14,y=-57,z=10,dx=-6,dy=-4,dz=11,team=murder] if score *var map matches 1 run tp @s 11.5 -44 15.0
 execute as @a[x=14,y=-57,z=10,dx=-6,dy=-4,dz=11,team=murder] if score *var map matches 2 run tp @s -29.4 -36 190.0 90 0
 
-
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:1}}}}] if score *var map matches 1 positioned as @n[tag=m1tpB] rotated as @s run tp @s ~ ~ ~ ~ ~
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:2}}}}] if score *var map matches 1 positioned as @n[tag=m1tpR] rotated as @s run tp @s ~ ~ ~ ~ ~
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:3}}}}] if score *var map matches 1 positioned as @n[tag=m1tpY] rotated as @s run tp @s ~ ~ ~ ~ ~
-
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:1}}}}] if score *var map matches 2 positioned as @n[tag=m2tpB] rotated as @s run tp @s ~ ~ ~ ~ ~
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:2}}}}] if score *var map matches 2 positioned as @n[tag=m2tpR] rotated as @s run tp @s ~ ~ ~ ~ ~
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:3}}}}] if score *var map matches 2 positioned as @n[tag=m2tpY] rotated as @s run tp @s ~ ~ ~ ~ ~
-
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:1}}}}] run item replace entity @s weapon.mainhand with minecraft:tube_coral[consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.crimson_forest.mood"},use_remainder={id:"minecraft:tube_coral",components:{custom_data:{tp:1}}},item_name={storage:"lang",nbt:"tp1",interpret:true}]
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:2}}}}] run item replace entity @s weapon.mainhand with minecraft:fire_coral[consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.warped_forest.mood"},use_remainder={id:"minecraft:fire_coral",components:{custom_data:{tp:2}}},item_name={storage:"lang",nbt:"tp2",interpret:true}]
-execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:3}}}}] run item replace entity @s weapon.mainhand with minecraft:horn_coral_fan[consumable={animation:bow,consume_seconds:2,has_consume_particles:false,sound:"minecraft:ambient.nether_wastes.mood"},use_remainder={id:"minecraft:horn_coral_fan",components:{custom_data:{tp:3}}},item_name={storage:"lang",nbt:"tp3",interpret:true}]
-
+execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tpj:1}}}}] run function kah:roles/util/teleport
 
 
 #Дети
@@ -166,16 +142,16 @@ execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run kill @s
 
 
 execute unless entity @a[team=kids] if entity @a[team=murder] run scoreboard players set *var win 1
-#execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
+execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
 
 execute if entity @a[team=kids] unless entity @a[team=murder] run scoreboard players set *var win 2
-#execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
+execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
 
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run tp @a 73 -19 13 180 0
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run team join lobby
 
 execute if score *game timer matches 0 run scoreboard players set *var win 3
-#execute if score *game timer matches 0 run function kah:util/game/end
+execute if score *game timer matches 0 run function kah:util/game/end
 
 
 #----------
@@ -271,9 +247,9 @@ execute if score *vote timer matches -1.. run function kah:util/vote
 #Телепорты
 #----------
 
-execute at @e[tag=tpB] run particle dust{color:[0.08,0.17,0.82],scale:0.8} ~ ~1.5 ~ 0.6 1 0.6 1 5 force @a[team=murder]
-execute at @e[tag=tpR] run particle dust{color:[0.84,0.14,0.14],scale:0.8} ~ ~1.5 ~ 0.6 1 0.6 1 5 force @a[team=murder]
-execute at @e[tag=tpY] run particle dust{color:[0.98,1.0,0.16],scale:0.8} ~ ~1.5 ~ 0.6 1 0.6 1 5 force @a[team=murder]
+execute at @e[tag=tpB] run particle dust{color:[0.08,0.17,0.82],scale:0.8} ~ ~1.5 ~ 0.6 1 0.6 1 5 force @a[team=murder,scores={mrole=3..4}]
+execute at @e[tag=tpR] run particle dust{color:[0.84,0.14,0.14],scale:0.8} ~ ~1.5 ~ 0.6 1 0.6 1 5 force @a[team=murder,scores={mrole=3..4}]
+execute at @e[tag=tpY] run particle dust{color:[0.98,1.0,0.16],scale:0.8} ~ ~1.5 ~ 0.6 1 0.6 1 5 force @a[team=murder,scores={mrole=3..4}]
 
 
 #----------

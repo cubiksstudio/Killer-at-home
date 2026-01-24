@@ -33,6 +33,7 @@ scoreboard objectives add tstart dummy
 scoreboard objectives add infect dummy
 scoreboard objectives add map dummy
 scoreboard objectives add elev dummy
+scoreboard objectives add stat dummy
 scoreboard objectives add op dummy
 scoreboard objectives add ready dummy
 scoreboard objectives add furmur dummy
@@ -49,6 +50,7 @@ scoreboard players set *20 timer 20
 scoreboard players set *60 timer 60
 scoreboard players set *10 timer 10
 scoreboard players set *1200 timer 1200
+scoreboard players set *0 air 0
 scoreboard players set *1 air 1
 scoreboard players set *2 air 2
 scoreboard players set 2 math 2
@@ -61,7 +63,7 @@ forceload add 9 57 -46 -29
 scoreboard objectives add op_mode trigger
 scoreboard objectives add furmur_dil trigger
 
-
+function kah:util/lang/ru
 
 #  key1  eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmY2YmY4Y2I4NjcxYmI2NmEzYjJlMzU4ZjQ3Mjc4NDM3YzRjZmMxMjQ3YzMzNmU4MWNhOTRiOTI3NTE5ZDQ2NiJ9fX0=
 #  key2  eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTU5YTBmMmJiNDViYTdkMGY3ZDIyNzAwOGM2ZmVkMjM1YWE0ODgzZWNlODE5NGVlMGI1NzM5NzlkY2M2ZjEwYyJ9fX0=

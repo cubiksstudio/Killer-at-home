@@ -10,6 +10,7 @@ team leave @a
 tp @a 73 -19 13 180 0
 kill @e[type=minecraft:item_frame,tag=!sky]
 kill @e[type=minecraft:item]
+function kah:traps/clear
 kill @e[type=block_display,tag=doorGate]
 kill @e[type=minecraft:armor_stand,tag=Trap]
 kill @e[type=minecraft:item_display,tag=lock]

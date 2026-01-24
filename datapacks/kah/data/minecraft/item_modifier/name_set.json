@@ -4,10 +4,9 @@
   "name": {
     "entity": "66f57f08-f38c-4c6c-a6a0-cddbc4ea8540",
     "nbt": "text",
-    "source": "entity",
-    "type": "nbt",
-    "interpret": true
+    "interpret": true,
+    "italic": false
   },
-  "target": "item_name",
+  "target": "custom_name",
   "conditions": []
 }

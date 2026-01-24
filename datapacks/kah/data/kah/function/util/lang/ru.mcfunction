@@ -29,7 +29,7 @@ execute as @e[tag=liv] run data modify entity @s text set value 'Живучий'
 execute as @e[tag=livd] run data modify entity @s text set value 'Постепенно лечит здоровье каждые 20 секунд'
 execute as @e[tag=soon] run data modify entity @s text set value 'Скоро'
 execute as @e[tag=soond] run data modify entity @s text set value 'Будет добавлен в следующей версии! Ждите обновлений!'
-execute as @e[tag=tuhi] run data modify entity @s text set value '            Привет!            Добро пожаловать в обучение! В игре существует всего 3 типа проходов'
+execute as @e[tag=tuhi] run data modify entity @s text set value '        Привет!        Добро пожаловать в обучение! В игре существует всего 3 типа проходов'
 execute as @e[tag=tudo] run data modify entity @s text set value 'Двери'
 execute as @e[tag=tupa] run data modify entity @s text set value 'Проходы'
 execute as @e[tag=tutu] run data modify entity @s text set value 'Туннели'
@@ -37,7 +37,7 @@ execute as @e[tag=tuex] run data modify entity @s text set value 'Выход'
 execute as @e[tag=ture] run data modify entity @s text set value 'Сбросить'
 execute as @e[tag=Gmenu] run data modify entity @s text set value 'Нажми на G(Быстрое действие) чтоб открыть быстрою админ панель!'
 execute as @e[tag=tuch] run data modify entity @s text set value 'Брось капкан на пол чтобы поставить его и поймать детей!'
-execute as @e[tag=tutr] run data modify entity @s text set value '     Это капкан!     Брось в него камень чтобы обезвредить его!'
+execute as @e[tag=tutr] run data modify entity @s text set value '   Это капкан!   Брось в него камень чтобы обезвредить его!'
 execute as @e[tag=tuit] run data modify entity @s text set value 'Чтобы подобрать предмет, наступи на него'
 execute as @e[tag=yd] run data modify entity @s text set value 'Ты мёртв!'
 execute as @e[tag=ydd] run data modify entity @s text set value 'Наблюдай за другими игроками'
@@ -78,22 +78,24 @@ data modify storage minecraft:lang trap1 set value {'text':'Капкан','color
 data modify storage minecraft:lang trap2 set value {text:'Скрытая ловушка',color:dark_purple,bold:true}
 data modify storage minecraft:lang trap3 set value {text:'Мышеловка',color:yellow,bold:true}
 data modify storage minecraft:lang shot set value {text:'Аметистовый заряд',color:'#e45fe9',bold:true}
-data modify storage minecraft:lang posion1 set value {'text':'Зелье замедления','italic':false,'bold':true,'color':'#6633ff'}
-data modify storage minecraft:lang posion2 set value {'text':'Зелье невидимости','italic':false,'color':'aqua','bold':true}
-data modify storage minecraft:lang posion3 set value {'text':'Зелье ускорения','italic':false,'color':'yellow','bold':true}
-data modify storage minecraft:lang trap1 set value {text:'Дымовая граната',color:gray,bold:true}
+data modify storage minecraft:lang potion1 set value {'text':'Зелье замедления','italic':false,'bold':true,'color':'#6633ff'}
+data modify storage minecraft:lang potion2 set value {'text':'Зелье невидимости','italic':false,'color':'aqua','bold':true}
+data modify storage minecraft:lang potion3 set value {'text':'Зелье ускорения','italic':false,'color':'yellow','bold':true}
 data modify storage minecraft:lang smoke1 set value {text:'Дымовая граната',color:gray,bold:true}
 data modify storage minecraft:lang smoke2 set value {text:'Маленькая дымовая граната',color:'#d3d3d3',bold:true}
 data modify storage minecraft:lang tp1 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
 data modify storage minecraft:lang tp2 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
 data modify storage minecraft:lang tp3 set value {text:'Жёлтый телепорт',color:yellow,bold:true,italic:true}
+data modify storage minecraft:lang tp4 set value {text:'Рандомный телепорт',color:light_purple,bold:true,italic:true}
 
 data modify storage minecraft:lang item1 set value {text:'Ракушка мудрости',color:white,bold:true,italic:false}
-data modify storage minecraft:lang item2 set value {'bold':true,'color':'red','italic':false,'text':'Лечещая ягода'}
-data modify storage minecraft:lang item3 set value {'bold':true,'color':'yellow','italic':false,'text':'Ускоряющие ягоды'}
+data modify storage minecraft:lang item2 set value {'text':'Лечещая ягода','bold':true,'color':'red','italic':false}
+data modify storage minecraft:lang item3 set value {'text':'Ускоряющие ягоды','bold':true,'color':'yellow','italic':false}
 data modify storage minecraft:lang item4 set value {'text':'Камень','color':'gray','bold':true}
-data modify storage minecraft:lang item5 set value {'bold':true,'color':'#cc99ff','italic':false,'text':'Печенье невидимости'}
-data modify storage minecraft:lang item6 set value {'bold':true,'color':'#d75acd','italic':false,'text':'Игрушечный меч'}
+data modify storage minecraft:lang item5 set value {'text':'Печенье невидимости','bold':true,'color':'#cc99ff','italic':false}
+data modify storage minecraft:lang item6 set value {'text':'Игрушечный меч','bold':true,'color':'#d75acd','italic':false}
+data modify storage minecraft:lang item7 set value {'text':'Топор','bold':true,'color':'#5e5e5e','italic':false}
+data modify storage minecraft:lang item8 set value {'text':'Жемчуг края','bold':true,'color':'#258474','italic':false}
 
 data modify storage minecraft:lang keyFrom set value {text:'Ключ от '}
 data modify storage minecraft:lang needKeyFrom set value 'Нужен ключ от '
@@ -121,11 +123,11 @@ data modify storage minecraft:lang openGate set value {'text':' открыл в�
 data modify storage minecraft:lang openGateTittle set value {'text':'Ворота открыты!','color':'cyan'} 
 
 
-#                           Символов в строке 53      "-----------------------------------------------------"     \/ 45 cимволов
-data modify storage minecraft:lang gameEnd set value {'text':       '                  Конец игры!                 ','color':'white',bold:true} 
-data modify storage minecraft:lang opEnd set value {'text':     '        Оператор принудительно закончил игру!        ', 'color':'aqua'}
-data modify storage minecraft:lang kidsWon set value {'text':   '                   Дети победили!                    ', 'color':'green'}
-data modify storage minecraft:lang killerWon set value {'text': '                  Маньяк победил!                   ', 'color':'red'}
-data modify storage minecraft:lang killerLeft set value {'text':'                Маньяк вышел из игры!                ', 'color':'aqua'}
-data modify storage minecraft:lang timeOut set value {'text':   '            Время вышло! Маньяк победил!             ', 'color':'dark_purple'}
+#                 Символов в строке 53    "-----------------------------------------------------"   \/ 45 cимволов
+data modify storage minecraft:lang gameEnd set value {'text':   '#|  == ',extra:[{text:'Конец игры',bold:true}]}
+data modify storage minecraft:lang opEnd set value {'text':   '#|  === ',extra:[{text:'Оператор закончил игру', 'color':'aqua'}]}
+data modify storage minecraft:lang kidsWon set value {'text':   '#|  === ',extra:[{text:'Дети победили', 'color':'green'}]}
+data modify storage minecraft:lang killerWon set value {'text':   '#|  === ',extra:[{text:'Маньяк победил', 'color':'red'}]}
+data modify storage minecraft:lang killerLeft set value {'text':   '#|  === ',extra:[{text:'Маньяк вышел из игры', 'color':'aqua'}]}
+data modify storage minecraft:lang timeOut set value {'text':   '#|  === ',extra:[{text:'Время закончилось', 'color':'dark_purple'}]}
 

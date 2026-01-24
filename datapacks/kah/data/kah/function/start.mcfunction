@@ -9,7 +9,7 @@ clear @a
 scoreboard players set @a furmur 0
 scoreboard players set *var win 1
 scoreboard players set @a air 600
-scoreboard players set *game timer 12000
+scoreboard players set *game timer 15600
 scoreboard players set *var help 0
 
 execute store result storage temp map int 1 run scoreboard players get *var map
