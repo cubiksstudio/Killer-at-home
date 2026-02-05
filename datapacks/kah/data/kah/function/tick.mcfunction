@@ -2,134 +2,122 @@
 #кап каны
 #----------
 
-execute if score *var lang matches 1 as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:1}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/trap_set {tag:"Trap",item:{item_name:{storage:"lang",nbt:"trap1",interpret:true},"minecraft:custom_data":{Trap:1},profile:{id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]}}}
-execute as @a[team=kids] if items entity @s container.* minecraft:player_head[minecraft:custom_data={Trap:1}] run function kah:traps/trap1
-execute as @a[team=kids] if items entity @s container.* minecraft:player_head[minecraft:custom_data={Trap:5}] run function kah:traps/trap5
-
-execute at @e[type=minecraft:armor_stand,tag=Trap] as @a[distance=..1.1,team=kids] run function kah:traps/trap1
-execute as @e[tag=Trap] unless items entity @s armor.head minecraft:player_head run kill @s
-execute as @e[tag=trap5] unless items entity @s armor.head minecraft:player_head run kill @s
-
-execute as @e[type=item,nbt={OnGround:1b,Item:{components:{"minecraft:custom_data":{trash:1}}}}] at @s as @e[tag=Trap,distance=..1.3,limit=5] run data modify entity @s Tags append value die
-execute as @e[tag=die] run function kah:traps/kill
-
-scoreboard players remove @a timer 1
-
+#place
+execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:1}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/trap_set {tag:"Trap",item:{item_name:{storage:"lang",nbt:"trap1",interpret:true},"minecraft:custom_data":{Trap:1},profile:{id:[I;-1902695932,353127420,-1260894393,-414268005],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODVhOGJlNGIzNjY2ZWVmMjAxOTljODRkNTllZmM3Yzc3MWY0ZTNmMjkwZjk2ODhmYjEyYTk3ZjY1Y2RkNjRjNyJ9fX0="}]}}}
 execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:2}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/smokeset {tag:"smoke"}
 execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:3}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/smokeset {tag:"lilsmoke"}
-
-execute at @e[tag=smoke] run particle minecraft:campfire_signal_smoke ~ ~ ~ 2.1 1.3 2.1 0.01 20 force @a[team=kids]
-execute at @e[tag=smoke] if score *smoke timer matches 0 run particle minecraft:campfire_cosy_smoke ~ ~ ~ 2.3 1.3 2.3 0 4 force @a[team=murder]
-execute at @e[tag=smoke] as @a[team=murder,distance=..5.2] run effect give @s invisibility 1 1 true
-
-execute at @e[tag=lilsmoke] if score *smoke timer matches 0 run particle minecraft:dust{color:[0.87,0.87,0.87],scale:0.6} ~ ~ ~ 0.6 0.8 0.6 0 1 force @a[team=kids]
-execute at @e[tag=lilsmoke] run particle minecraft:dust{color:[0.87,0.87,0.87],scale:0.6} ~ ~ ~ 0.6 0.8 0.6 0 1 force @a[team=murder]
-execute at @e[tag=lilsmoke] as @a[team=murder,scores={mrole=2},distance=..2.2] run effect give @s invisibility 1 1 true
-
-scoreboard players remove *smoke timer 1
-execute if score *smoke timer matches -1 run scoreboard players set *smoke timer 7
-
-
 execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:4}}}}] at @s unless entity @e[tag=noCap,distance=..2] positioned ~ ~-1.5 ~ run function kah:traps/smokeset {tag:"trap4"}
+execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:5}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/trap_set {item:{item_name:{storage:"lang",nbt:"trap5",interpret:true},"minecraft:custom_data":{Trap:5},"minecraft:profile":{id:[I;-128173621,-1805303365,-1158108743,-1279313879],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI2ZGUzZTY4Yzk3MTZiNGZjZTU4NjMwZGFhMTM4MmZhYTUwYWE4MzdkMDc2NGIzZGU3MGFlZjQ1YzM2MTk5NSJ9fX0="}]}},tag:"trap5"}
 
-execute at @e[type=minecraft:marker,tag=trap4] as @a[distance=..1.4,team=kids] run function kah:traps/trap4
+#pickup
+execute as @a[predicate=kah:trap_pick_up] run function kah:traps/pickup
+
+#stone
+execute as @e[type=item,nbt={OnGround:1b,Item:{components:{"minecraft:custom_data":{trash:1}}}}] at @s as @e[predicate=kah:breakable_trap,limit=5] run function kah:traps/kill
+
+#display
+execute at @e[type=minecraft:marker,tag=smoke] run function kah:traps/display/smoke
+execute at @e[type=minecraft:marker,tag=lilsmoke] run function kah:traps/display/lilsmoke
 execute at @e[type=minecraft:marker,tag=trap4] run particle dust{color:[0.73,0.05,0.25],scale:0.6} ~ ~ ~ 0.2 0.2 0.2 0 3 force @a[team=murder]
 
-execute if score *var lang matches 1 as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:5}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/trap_set {item:{item_name:{storage:"lang",nbt:"trap3",interpret:true},"minecraft:custom_data":{Trap:5},"minecraft:profile":{id:[I;-128173621,-1805303365,-1158108743,-1279313879],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI2ZGUzZTY4Yzk3MTZiNGZjZTU4NjMwZGFhMTM4MmZhYTUwYWE4MzdkMDc2NGIzZGU3MGFlZjQ1YzM2MTk5NSJ9fX0="}]}},tag:"trap5"}
-
+#trigger
+execute at @e[type=minecraft:armor_stand,tag=Trap] as @a[distance=..1.1,team=kids] run function kah:traps/trap1
+execute at @e[type=minecraft:marker,tag=trap4] as @a[distance=..1.4,team=kids] run function kah:traps/trap4
 execute at @e[type=minecraft:armor_stand,tag=trap5] positioned ~ ~0.16 ~ as @a[distance=..0.8,team=kids] run function kah:traps/trap5
 
-execute as @e[type=item,nbt={Item:{count:1,components:{"minecraft:custom_data":{fire:1}}}}] at @s run summon marker ~ ~ ~ {Tags:["newfire"]}
-execute as @e[tag=newfire,type=marker] at @s positioned as @p[team=murder] rotated as @p[team=murder] run tp @s ~ ~1.43 ~ ~ ~ 
-tag @e[tag=newfire] add fire
-tag @e[tag=newfire] remove newfire
-kill @e[type=item,nbt={Item:{count:1,components:{"minecraft:custom_data":{fire:1}}}}]
+#fire
+execute as @e[type=item,nbt={Item:{count:1,components:{"minecraft:custom_data":{fire:1}}}}] at @s run function kah:traps/fire
 execute as @e[tag=fire] run function kah:roles/ray
 
+#timers
+scoreboard players remove @a timer 1
+scoreboard players remove *smoke timer 1
+execute if score *smoke timer matches -1 run scoreboard players set *smoke timer 7
+execute if score *var timer matches 0 run scoreboard players set *var timer 400
+scoreboard players remove *var timer 1
+scoreboard players remove @a tstart 1
 
 
 #----------
 #Предметы
 #----------
 
-execute as @a at @s run fill ~-3 ~-3 ~-3 ~3 ~3 ~3 air replace light[level=5]
-execute as @a[nbt={SelectedItem:{id:"minecraft:lantern"}}] at @s run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 light[level=5] replace air
+#фонарь
+execute as @a at @s run fill ~-3 ~-3 ~-3 ~3 ~3 ~3 air replace light[level=5] strict
+execute as @a[nbt={SelectedItem:{id:"minecraft:lantern"}}] at @s run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 light[level=5] replace air strict
 
+#подобор предметов
 kill @e[type=item,nbt={Item:{id:"minecraft:item_frame"}}]
-execute at @a[team=kids] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run data merge entity @s {Fixed:false}
-execute at @a[team=lobby] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run data merge entity @s {Fixed:false}
-execute at @a[team=kids] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run damage @s 100 minecraft:player_attack
-execute at @a[team=lobby] as @e[type=minecraft:item_frame,distance=..1.5,tag=!sky] run damage @s 100 minecraft:player_attack
+execute at @a[predicate=kah:lobby_or_kids] as @e[type=minecraft:item_frame,distance=..1.5] run function kah:util/item_pick_up
 
-execute at @a[team=murder] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:trial_key"}}] run data merge entity @s {PickupDelay:4}
-execute at @a[team=murder] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:ominous_trial_key"}}] run data merge entity @s {PickupDelay:4}
-execute at @a[team=murder] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:clay_ball"}}] run data merge entity @s {PickupDelay:4}
-execute at @a[team=murder] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:sweet_berries"}}] run data merge entity @s {PickupDelay:4}
-execute at @a[team=murder] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:glow_berries"}}] run data merge entity @s {PickupDelay:4}
-execute at @a[team=murder] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:cookie"}}] run data merge entity @s {PickupDelay:4}
-execute at @a[team=kids] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:stone_axe"}}] run data merge entity @s {PickupDelay:4}
-execute at @a[team=kids] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:player_head"}}] run data merge entity @s {PickupDelay:4}
-execute at @a[team=kids] as @e[type=item,distance=..5,nbt={Item:{id:"minecraft:potion"}}] run data merge entity @s {PickupDelay:4}
+#блок подбора
+execute at @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{team:1}}}}] as @p if entity @s[team=murder] run data merge entity @s {PickupDelay:4}
+execute at @e[type=item,nbt={Item:{components:{"minecraft:custom_data":{team:2}}}}] as @p if entity @s[team=kids] run data merge entity @s {PickupDelay:4}
 
-
-#----------
-#лобби
-#----------
-
-effect give @a[team=lobby] minecraft:instant_health 1 3
-effect give @a minecraft:saturation infinite 255 true
-execute as @a[team=lobby,scores={debug=0}] run attribute @s minecraft:scale base reset
-execute as @a[team=lobby,scores={debug=0}] run attribute @s minecraft:max_health base set 20
-execute as @a[team=lobby,scores={debug=0}] run attribute @s movement_speed base reset
-execute as @a[team=] run team join lobby
-execute as @a unless score @s debug matches -2147483648..2147483647 run scoreboard players set @s debug 0
-clear @a minecraft:glass_bottle
 
 
 #----------
 #роли
 #----------
 
+#эфекты
+effect give @a minecraft:saturation infinite 255 true
+effect give @a[team=lobby] minecraft:instant_health 1 3
+
+#атрибуты
+execute as @a[team=lobby,scores={debug=0}] run attribute @s minecraft:scale base reset
+execute as @a[team=lobby,scores={debug=0}] run attribute @s minecraft:max_health base set 20
+execute as @a[team=lobby,scores={debug=0}] run attribute @s movement_speed base reset
+execute as @a[team=lobby] run attribute @s minecraft:sneaking_speed base reset
+execute as @a[team=lobby] run attribute @s minecraft:movement_speed base reset
+execute as @a[team=kids] run attribute @s minecraft:attack_damage base set 0
+execute as @a[team=kids] run attribute @s minecraft:attack_knockback base set 0
+execute as @a[team=kids] run attribute @s minecraft:sneaking_speed base set 0.7
+
 #gamemode
 execute as @a[team=murder,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
 execute as @a[team=lobby,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
 execute as @a[team=kids,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
 execute as @a[team=died,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode spectator
-execute as @a[team=kids] run attribute @s minecraft:sneaking_speed base set 0.7
-execute as @a[team=lobby] run attribute @s minecraft:sneaking_speed base reset
-execute as @a[team=lobby] run attribute @s minecraft:movement_speed base reset
+
+#вход в команду
+execute as @a[team=] run team join lobby
+#score set
+execute as @a unless score @s debug matches -2147483648..2147483647 run scoreboard players set @s debug 0
+
+#очистка инвентаря
+clear @a minecraft:glass_bottle
 clear @a minecraft:stick
+
 
 #Маньяк
 execute as @a[team=murder] run function kah:roles/mask
-
-execute as @a[x=14,y=-57,z=10,dx=-6,dy=-4,dz=11,team=murder] if score *var map matches 1 run tp @s 11.5 -44 15.0
-execute as @a[x=14,y=-57,z=10,dx=-6,dy=-4,dz=11,team=murder] if score *var map matches 2 run tp @s -29.4 -36 190.0 90 0
-
 execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tpj:1}}}}] run function kah:roles/util/teleport
 
 
 #Дети
-execute if score *var lang matches 1 as @a[scores={air=..200}] run title @s subtitle "Тебе становиться плохо!"
-execute if score *var lang matches 2 as @a[scores={air=..200}] run title @s subtitle "You're starting to feel sick!"
-execute as @a[scores={air=..200}] run title @s title ""
 execute as @a[scores={role=1},team=kids] run function kah:util/update_hp with entity @s
-
 execute as @a[scores={role=2}] if score *var timer matches 1 run effect give @s minecraft:regeneration 1 2 true
-execute if score *var timer matches 0 run scoreboard players set *var timer 400
-scoreboard players remove *var timer 1
-execute as @a[team=kids] run attribute @s minecraft:attack_damage base set 0
 
 execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s tstart matches ..0 run effect give @s minecraft:invisibility 12 1 false
 execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s tstart matches ..0 run effect give @s minecraft:speed 5 1 true
 execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s tstart matches ..0 run scoreboard players set @s tstart 600
 execute as @a store result score @s hp2 run scoreboard players get @s hp
-scoreboard players remove @a tstart 1
+
 
 execute as @a[scores={block=1..}] run function kah:roles/util/attack_block
-execute at @e[tag=DiedOnly] as @a[distance=..5,team=!died] run kill @s
 
+#Dead
+execute at @e[tag=DiedOnly] as @a[distance=..5,team=!died] run kill @s
 execute as @a[scores={died=1..}] run function kah:roles/death
+
+
+#воздух
+execute if score *var lang matches 1 as @a[scores={air=..200}] run title @s subtitle "Тебе становиться плохо!"
+execute if score *var lang matches 2 as @a[scores={air=..200}] run title @s subtitle "You're starting to feel sick!"
+execute as @a[scores={air=..200}] run title @s title ""
+
+
 
 #----------
 #конец игры
@@ -188,9 +176,6 @@ execute as @a[scores={air=0}] run scoreboard players set @s air 100
 
 
 
-#Скорборды
-execute if score *var start matches 0.. run scoreboard players remove *var start 1
-
 #таймер
 scoreboard players remove *game timer 1
 execute if score *game timer matches 3600 run data modify storage minecraft:temp color set value {text:"",color:red}
@@ -230,9 +215,9 @@ execute at @e[type=minecraft:item_frame,x=-8,y=-42,z=14,dx=-33,dy=-100,dz=27] ru
 #----------
 
 #стандартный
-execute as @a[team=murder] if score *var map matches 1 if score *var start matches 0 run tp @s 11.5 -44 15.0
-execute as @a[team=murder] if score *var map matches 2 if score *var start matches 0 run tp @s -29.4 -36 190.0 90 0
-execute as @a[team=murder] if score *var start matches 0 run execute as @a[team=murder] run function kah:roles/give_killer
+execute as @a[team=murder] if score *var map matches 1 if score *game timer matches 15000 run tp @s 11.5 -44 15.0
+execute as @a[team=murder] if score *var map matches 2 if score *game timer matches 15000 run tp @s -29.4 -36 190.0 90 0
+execute as @a[team=murder] if score *game timer matches 15000 run execute as @a[team=murder] run function kah:roles/give_killer
 
 
 scoreboard players set *max plr 0
