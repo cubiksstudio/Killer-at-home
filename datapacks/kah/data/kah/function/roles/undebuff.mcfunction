@@ -1,0 +1,3 @@
+attribute @s minecraft:jump_strength base reset
+attribute @s minecraft:sneaking_speed base set .112
+execute if entity @s[scores={role=3}] run attribute @s minecraft:movement_speed base set .143

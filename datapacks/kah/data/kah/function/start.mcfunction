@@ -12,7 +12,7 @@ scoreboard players set *var win 1
 scoreboard players set @a air 600
 scoreboard players set *game timer 15600
 
-execute store result storage temp map int 1 run scoreboard players get *var map
+
 function kah:maps/set with storage temp
 function kah:maps/keyspawn with storage temp
 

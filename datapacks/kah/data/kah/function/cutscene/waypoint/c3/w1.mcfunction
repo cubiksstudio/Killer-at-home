@@ -1,0 +1,1 @@
+function kah:cutscene/camera/goto {c:3,w:2,speed:0.04,facing:"facing entity @n[tag=coolText1]"}

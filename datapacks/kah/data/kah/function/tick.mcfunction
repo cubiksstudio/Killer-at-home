@@ -10,7 +10,7 @@ execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:cu
 execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:custom_data":{Trap:5}}}}] at @s unless entity @e[tag=noCap,distance=..2] run function kah:traps/trap_set {item:{item_name:{storage:"lang",nbt:"trap5",interpret:true},"minecraft:custom_data":{Trap:5},"minecraft:profile":{id:[I;-128173621,-1805303365,-1158108743,-1279313879],properties:[{name:"textures",value:"eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYTI2ZGUzZTY4Yzk3MTZiNGZjZTU4NjMwZGFhMTM4MmZhYTUwYWE4MzdkMDc2NGIzZGU3MGFlZjQ1YzM2MTk5NSJ9fX0="}]}},tag:"trap5"}
 
 #pickup
-execute as @a[predicate=kah:trap_pick_up] run function kah:traps/pickup
+execute as @a[team=kids,nbt={SelectedItem:{id:"minecraft:player_head"}}] run function kah:traps/pickup
 
 #stone
 execute as @e[type=item,nbt={OnGround:1b,Item:{components:{"minecraft:custom_data":{trash:1}}}}] at @s as @e[predicate=kah:breakable_trap,limit=5] run function kah:traps/kill
@@ -28,6 +28,8 @@ execute at @e[type=minecraft:armor_stand,tag=trap5] positioned ~ ~0.16 ~ as @a[d
 #fire
 execute as @e[type=item,nbt={Item:{count:1,components:{"minecraft:custom_data":{fire:1}}}}] at @s run function kah:traps/fire
 execute as @e[tag=fire] run function kah:roles/ray
+
+execute as @a[scores={timer=..0}] run function kah:traps/clear
 
 #timers
 scoreboard players remove @a timer 1
@@ -113,8 +115,8 @@ execute as @a[scores={died=1..}] run function kah:roles/death
 
 
 #воздух
-execute if score *var lang matches 1 as @a[scores={air=..200}] run title @s subtitle "Тебе становиться плохо!"
-execute if score *var lang matches 2 as @a[scores={air=..200}] run title @s subtitle "You're starting to feel sick!"
+execute if score *var lang matches 1 as @a[scores={air=100}] run title @s subtitle "Тебе становиться плохо!"
+execute if score *var lang matches 2 as @a[scores={air=100}] run title @s subtitle "You're starting to feel sick!"
 execute as @a[scores={air=..200}] run title @s title ""
 
 
@@ -123,17 +125,13 @@ execute as @a[scores={air=..200}] run title @s title ""
 #конец игры
 #----------
 
-execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run scoreboard players set *var win 0
-execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run clear @s
-execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run kill @s
+execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run function kah:util/exit
 
 
+execute unless entity @a[team=kids] if entity @a[team=murder] if score *game timer matches 1.. run function kah:util/game/end
 
-execute unless entity @a[team=kids] if entity @a[team=murder] run scoreboard players set *var win 1
-execute unless entity @a[team=kids] if entity @a[team=murder] run function kah:util/game/end
-
-execute if entity @a[team=kids] unless entity @a[team=murder] run scoreboard players set *var win 2
-execute if entity @a[team=kids] unless entity @a[team=murder] run function kah:util/game/end
+execute if entity @a[team=kids] unless entity @a[team=murder] if score *game timer matches 1.. run scoreboard players set *var win 2
+execute if entity @a[team=kids] unless entity @a[team=murder] if score *game timer matches 1.. run function kah:util/game/end
 
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run tp @a 73 -19 13 180 0
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run team join lobby
@@ -142,9 +140,9 @@ execute if score *game timer matches 0 run scoreboard players set *var win 3
 execute if score *game timer matches 0 run function kah:util/game/end
 
 
-#----------
-#барьер
-#----------
+#----------                                                            !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#барьер                         Требует переработки                    !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+#----------                                                            !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 execute as @a[team=!died,x=-140,y=-5,z=-140,dx=196,dy=1000,dz=1000,scores={debug=..0}] at @s run teleport @s 73 -19 13 180 0
 execute as @a[x=-140,y=0,z=-140,dx=196,dy=1,dz=250,scores={debug=..0}] at @s run tp ~ ~-2 ~
@@ -186,27 +184,25 @@ title @a actionbar [ \
 ,":", \
 {"score":{"objective":"timer","name":"*sgame"}},{"score":{"objective":"timer","name":"*sgame2"}} \
 ]
-scoreboard players operation *sgame timer = *game timer
-scoreboard players add *sgame timer 20
-scoreboard players operation *sgame timer /= *20 timer
-scoreboard players operation *sgame timer %= *60 timer
+scoreboard players operation *pgame timer = *game timer
+scoreboard players add *pgame timer 20
+
+scoreboard players operation *mgame timer = *pgame timer
+scoreboard players operation *mgame timer /= *1200 timer
+
+scoreboard players operation *pgame timer /= *20 timer
+scoreboard players operation *pgame timer %= *60 timer
+
+scoreboard players operation *sgame timer = *pgame timer
 scoreboard players operation *sgame timer /= *10 timer
 
-scoreboard players operation *sgame2 timer = *game timer
-scoreboard players add *sgame2 timer 20
-scoreboard players operation *sgame2 timer /= *20 timer
-scoreboard players operation *sgame2 timer %= *60 timer
+scoreboard players operation *sgame2 timer = *pgame timer
 scoreboard players operation *sgame2 timer %= *10 timer
-
-scoreboard players operation *mgame timer = *game timer
-scoreboard players add *mgame timer 20
-scoreboard players operation *mgame timer /= *1200 timer
 
 #Другое
 execute at @e[type=minecraft:item_frame] if score *game timer matches 0..3600 run particle minecraft:scrape ~ ~ ~ 0.5 0.5 0.5 4 1 force @a[team=!murder]
-execute at @a[team=kids] if score *game timer matches 0..3600 run particle minecraft:scrape ~ ~ ~ 0.35 0.35 0.35 3 1 force @a[team=!kids]
+execute at @a[team=kids] if score *game timer matches 0..3600 run particle minecraft:scrape ~ ~ ~ 0.35 0.35 0.35 2 1 force @a[team=!kids]
 execute at @e[type=minecraft:item_frame,x=-8,y=-42,z=14,dx=-33,dy=-100,dz=27] run particle minecraft:scrape ~ ~ ~ 0.2 0.2 0.2 1 1 force @a[team=!murder]
-#clear @a minecraft:player_head[!minecraft:custom_data={Trap:1}]
 
 
 
@@ -215,9 +211,7 @@ execute at @e[type=minecraft:item_frame,x=-8,y=-42,z=14,dx=-33,dy=-100,dz=27] ru
 #----------
 
 #стандартный
-execute as @a[team=murder] if score *var map matches 1 if score *game timer matches 15000 run tp @s 11.5 -44 15.0
-execute as @a[team=murder] if score *var map matches 2 if score *game timer matches 15000 run tp @s -29.4 -36 190.0 90 0
-execute as @a[team=murder] if score *game timer matches 15000 run execute as @a[team=murder] run function kah:roles/give_killer
+execute as @a[team=murder] if score *game timer matches 15000 run function kah:roles/killer_tp
 
 
 scoreboard players set *max plr 0
@@ -247,15 +241,13 @@ execute as @e[type=minecraft:item,nbt={PickupDelay:32767s}] run kill @s
 particle minecraft:effect -1.204 -50.2 0.205 0.2 0.7 0.2 0.5 1 normal
 
 
-execute at @e[type=pufferfish] run summon minecraft:block_display ~ ~0.3 ~ {block_state: {Name: "minecraft:dead_bush"}, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.75f, 0.75f, 0.75f], translation: [-0.375f, -0.375f, -0.375f]}}
-execute at @e[type=pufferfish] run summon minecraft:interaction ~ ~ ~ {width:1.02,height:0.6}
-kill @e[type=pufferfish]
+#execute at @e[type=pufferfish] run summon minecraft:block_display ~ ~0.3 ~ {block_state: {Name: "minecraft:dead_bush"}, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.75f, 0.75f, 0.75f], translation: [-0.375f, -0.375f, -0.375f]}}
+#execute at @e[type=pufferfish] run summon minecraft:interaction ~ ~ ~ {width:1.02,height:0.6}
+#kill @e[type=pufferfish]
 
 #execute at @e[type=bat] run summon minecraft:block_display ~ ~0.3 ~ {block_state: {Name: "minecraft:dead_bush"}, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.9f, 0.9f, 0.9f], translation: [-0.375f, -0.375f, -0.375f]}}
 #execute at @e[type=bat] run setblock ~ ~ ~ minecraft:acacia_leaves[persistent=true]
 #kill @e[type=bat]
 
 
-execute at @e[tag=barrier] run particle minecraft:dust{color:[0.24,0.78,0.91],scale:0.6} ~ ~2 ~ 2 0.9 0.1 1 4 force
-
-function kah:util/sd
+#execute at @e[tag=barrier] run particle minecraft:dust{color:[0.24,0.78,0.91],scale:0.6} ~ ~2 ~ 2 0.9 0.1 1 4 force

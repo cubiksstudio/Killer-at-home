@@ -44,6 +44,5 @@ execute if score *vote timer matches 0.. if score *mode vote matches 1..2 run ti
 execute if score *vote timer matches 0 run function kah:util/vote0
 
 execute if entity @a[scores={ready=0}] if score *mode vote matches 3 run scoreboard players set *vote timer 101
-execute if score *vote timer matches -1 if score *var map matches 2 if score *mode vote matches 3 run function kah:start
-execute if score *vote timer matches -1 if score *var map matches 1 if score *mode vote matches 3 run function kah:cutscene/run/c1/run
+execute if score *vote timer matches -1 if score *mode vote matches 3 run function kah:cutscene/map_cutscene with storage temp
 execute if score *vote timer matches -1 if score *mode vote matches 3 run scoreboard players set *mode vote 0

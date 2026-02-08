@@ -64,6 +64,7 @@ execute as @e[tag=dbd] run data modify entity @s text set value 'На карте
 data modify storage minecraft:lang you set value 'Ты '
 data modify storage minecraft:lang ready set value {'text':'Готов','color':'#71e83a'}
 data modify storage minecraft:lang notReady set value {'text':'Не готов','color':'#ad1136'}
+
 data modify storage minecraft:lang role1 set value {'text':'Толстяк','color':'green'}
 data modify storage minecraft:lang role2 set value {'text':'Живучий','color':'dark_purple'}
 data modify storage minecraft:lang role3 set value {'text':'Новорождённый','color':'aqua'}
@@ -74,15 +75,17 @@ data modify storage minecraft:lang mrole1 set value {'text':'Зельевар','
 data modify storage minecraft:lang mrole2 set value {'text':'Ниндзя','color':'#351604'}
 data modify storage minecraft:lang mrole3 set value {'text':'Мастер','color':'#313b35'}
 data modify storage minecraft:lang mrole4 set value {'text':'Чарадей','color':'#0b5a3c'}
+
 data modify storage minecraft:lang trap1 set value {'text':'Капкан','color':'gold','bold':true,'italic':false}
 data modify storage minecraft:lang trap2 set value {text:'Скрытая ловушка',color:dark_purple,bold:true}
 data modify storage minecraft:lang trap3 set value {text:'Мышеловка',color:yellow,bold:true}
+data modify storage minecraft:lang smoke1 set value {text:'Дымовая граната',color:gray,bold:true}
+data modify storage minecraft:lang smoke2 set value {text:'Маленькая дымовая граната',color:'#d3d3d3',bold:true}
 data modify storage minecraft:lang shot set value {text:'Аметистовый заряд',color:'#e45fe9',bold:true}
+
 data modify storage minecraft:lang potion1 set value {'text':'Зелье замедления','italic':false,'bold':true,'color':'#6633ff'}
 data modify storage minecraft:lang potion2 set value {'text':'Зелье невидимости','italic':false,'color':'aqua','bold':true}
 data modify storage minecraft:lang potion3 set value {'text':'Зелье ускорения','italic':false,'color':'yellow','bold':true}
-data modify storage minecraft:lang smoke1 set value {text:'Дымовая граната',color:gray,bold:true}
-data modify storage minecraft:lang smoke2 set value {text:'Маленькая дымовая граната',color:'#d3d3d3',bold:true}
 data modify storage minecraft:lang tp1 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
 data modify storage minecraft:lang tp2 set value {text:'Синий телепорт',color:blue,bold:true,italic:true}
 data modify storage minecraft:lang tp3 set value {text:'Жёлтый телепорт',color:yellow,bold:true,italic:true}
@@ -96,6 +99,14 @@ data modify storage minecraft:lang item5 set value {'text':'Печенье не�
 data modify storage minecraft:lang item6 set value {'text':'Игрушечный меч','bold':true,'color':'#d75acd','italic':false}
 data modify storage minecraft:lang item7 set value {'text':'Топор','bold':true,'color':'#5e5e5e','italic':false}
 data modify storage minecraft:lang item8 set value {'text':'Жемчуг края','bold':true,'color':'#258474','italic':false}
+
+data modify storage minecraft:lang map1 set value {'text':'Классикческий дом','color':'#602C16'}
+data modify storage minecraft:lang map2 set value {'text':'Мёртвый особняк','color':'#a8bdb9'}
+
+data modify storage minecraft:lang gamemode1 set value {'text':'Класика','color':'#875017'}
+data modify storage minecraft:lang gamemode2 set value {'text':'Заражение','color':'#707414'}
+data modify storage minecraft:lang gamemode3 set value {'text':'Двойной','color':'#401111'}
+data modify storage minecraft:lang gamemode4 set value {'text':'Прятки','color':'#4A1966'}
 
 data modify storage minecraft:lang keyFrom set value {text:'Ключ от '}
 data modify storage minecraft:lang needKeyFrom set value 'Нужен ключ от '
@@ -131,3 +142,10 @@ data modify storage minecraft:lang killerWon set value {'text':   '#|  === ',ext
 data modify storage minecraft:lang killerLeft set value {'text':   '#|  === ',extra:[{text:'Маньяк вышел из игры', 'color':'aqua'}]}
 data modify storage minecraft:lang timeOut set value {'text':   '#|  === ',extra:[{text:'Время закончилось', 'color':'dark_purple'}]}
 
+data modify storage minecraft:lang CDKillerWon set value {'text':'',extra:[{text:'Маньяк', 'color':'dark_red'},"\nпобедил!"]}
+data modify storage minecraft:lang CDKidsWon set value {'text':'',extra:[{text:'Дети', 'color':'green'},"\nпобедил!"]}
+
+
+data modify storage minecraft:lang settings set value ["#| ======= ",{text:"Настройки",color:"#D86F1B"}," ======="]
+data modify storage minecraft:lang stats set value ["#|  ====== ",{text:"Статистика",color:"gold"}," ======"]
+data modify storage minecraft:lang gameSettMenu set value {text:"Настройки игры",color:"#303262",hover_event:{action:show_text,value:{text:"Настрой игрового процеса. Для использователя требуется OP статус!"}},click_event:{action:run_command,command:"function kah:settings/main"}}

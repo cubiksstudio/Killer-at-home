@@ -1,25 +1,14 @@
-scoreboard players set @a furmur 0
+scoreboard players set postGame timer 15600
+scoreboard players operation *postGame timer -= *game timer
+
 scoreboard players set *game timer -1
 scoreboard players set *vote timer -1
 scoreboard players set *escape map 0
-kill @e[tag=smoke]
-kill @e[tag=lilsmoke]
-kill @e[tag=trap4]
-kill @e[tag=trap5]
-team leave @a
-tp @a 73 -19 13 180 0
-kill @e[type=minecraft:item_frame,tag=!sky]
-kill @e[type=minecraft:item]
-function kah:traps/clear
-kill @e[type=block_display,tag=doorGate]
-kill @e[type=minecraft:armor_stand,tag=Trap]
-kill @e[type=minecraft:item_display,tag=lock]
-clear @a
-kill @e[type=minecraft:interaction,tag=door]
-team join lobby @a
-spawnpoint @a 73 -19 13 180 0
 
-
+scoreboard players set *kids plr 0
+execute as @a[team=kids] run scoreboard players add *kids plr 1
+scoreboard players set *murder plr 0
+execute as @a[team=murder] run scoreboard players add *murder plr 1
 
 execute if score *var win matches 0 run data modify storage temp reason set from storage lang kidsWon
 execute if score *var win matches 1 run data modify storage temp reason set from storage lang killerWon
@@ -27,13 +16,16 @@ execute if score *var win matches 2 run data modify storage temp reason set from
 execute if score *var win matches 3 run data modify storage temp reason set from storage lang timeOut
 execute if score *var win matches -1 run data modify storage temp reason set from storage lang opEnd
 
+function kah:util/map_name with storage temp
+execute as @e[tag=finCD0,type=text_display] run data modify entity @s text set value {storage:"minecraft:lang",nbt:"CDKillerWon",interpret:true}
+execute as @e[tag=finCD0,type=text_display] if score *var win matches 0 run data modify entity @s text set value {storage:"minecraft:lang",nbt:"CDKidsWon",interpret:true}
+execute as @e[tag=finCD1,type=text_display] run data modify entity @s text set value {storage:"minecraft:temp",nbt:"mapName",interpret:true}
+execute as @e[tag=finCD2,type=text_display] run data modify entity @s text set value {storage:"minecraft:temp",nbt:"gamemode",interpret:true}
+execute as @e[tag=finCD3,type=text_display] run data modify entity @s text set value ["",{score:{objective:"plr",name:"*kids"},color:"green"},"/",{score:{objective:"plr",name:"*max"},color:"green"}," | ",{score:{objective:"plr",name:"*murder"},color:"dark_red"}]
 
+execute if score *var win matches 1 run data modify storage temp cutType set value "killer"
+execute if score *var win matches 3 run data modify storage temp cutType set value "killer"
+execute if score *var win matches 0 run data modify storage temp cutType set value "kids"
 
-
-
-tellraw @a ""
-tellraw @a {"storage":"lang","nbt":"gameEnd","interpret":true}
-tellraw @a {"storage":"temp","nbt":"reason","interpret":true}
-tellraw @a {text:"-----------------------------------------------------",color:gray}
-tellraw @a {text:" "}
-tellraw @a ""
+execute if score *var win matches 0..1 run function kah:cutscene/map_cutscene with storage temp
+execute if score *var win matches 3 run function kah:cutscene/map_cutscene with storage temp

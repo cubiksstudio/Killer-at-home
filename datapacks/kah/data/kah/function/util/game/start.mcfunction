@@ -10,5 +10,8 @@ scoreboard players set *map vote 69
 scoreboard players set *game timer -1
 data modify storage minecraft:temp color set value {text:"",color:white}
 
+execute store result storage temp map int 1 run scoreboard players get *var map
+data modify storage temp cutType set value "start"
+
 execute as @a run tp @s 67.5 -26 -16.5 90 0
 execute as @e[tag=Start] run data remove entity @s interaction
