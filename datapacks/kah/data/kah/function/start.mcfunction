@@ -10,7 +10,7 @@ tp @a[team=murder] 106.5 -20.0 -40.0 180 0
 scoreboard players set @a furmur 0
 scoreboard players set *var win 1
 scoreboard players set @a air 600
-scoreboard players set *game timer 15600
+scoreboard players operation *game timer = *maxGame timer
 
 
 function kah:maps/set with storage temp

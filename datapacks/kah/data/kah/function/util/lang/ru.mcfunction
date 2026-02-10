@@ -146,6 +146,18 @@ data modify storage minecraft:lang CDKillerWon set value {'text':'',extra:[{text
 data modify storage minecraft:lang CDKidsWon set value {'text':'',extra:[{text:'Дети', 'color':'green'},"\nпобедил!"]}
 
 
-data modify storage minecraft:lang settings set value ["#| ======= ",{text:"Настройки",color:"#D86F1B"}," ======="]
-data modify storage minecraft:lang stats set value ["#|  ====== ",{text:"Статистика",color:"gold"}," ======"]
-data modify storage minecraft:lang gameSettMenu set value {text:"Настройки игры",color:"#303262",hover_event:{action:show_text,value:{text:"Настрой игрового процеса. Для использователя требуется OP статус!"}},click_event:{action:run_command,command:"function kah:settings/main"}}
+data modify storage minecraft:lang settings set value ["#| ======= ",{text:"Настройки",color:"#D86F1B",bold:true}," ======="]
+data modify storage minecraft:lang stats set value ["#|  ====== ",{text:"Статистика",color:"gold",bold:true}," ======"]
+data modify storage minecraft:lang gameSettMenu set value {text:"Настройки игры",color:"#303262",hover_event:{action:show_text,value:{text:"Настрой игрового процеса. Для использователя требуется OP статус!"}}}
+data modify storage minecraft:lang adminSettMenu set value {text:"Админ панель",color:"#94E568",hover_event:{action:show_text,value:{text:"Быстрые настройки. Для использователя требуется OP статус!"}}}
+data modify storage minecraft:lang localSettMenu set value {text:"Локальные настройки",color:"#FFCC3D",hover_event:{action:show_text,value:{text:"Настрой, влияющие толькно на вашу игру."}}}
+data modify storage minecraft:lang opNeeded set value {text:"Для использования этих настроек нужен OP статус. Нажмите на этот текст, чтоб выдать себе OP статус.",color:"red"}
+
+data modify storage minecraft:lang STyes set value {text:"Да",color:"green"}
+data modify storage minecraft:lang STno set value {text:"Нет",color:"red"}
+
+data modify storage minecraft:lang gameSettLogo set value ["#| ==== ",{text:"Настройки игры",color:"#303262",bold:true}," ===="]
+
+data modify storage minecraft:lang STtimerButton set value {text:"Время игры",color:"#82B270",hover_event:{action:show_text,value:{text:"Изменяет длительность игры."}}}
+data modify storage minecraft:lang STovertimeButton set value {text:"Время овертайма",color:"#76233F",hover_event:{action:show_text,value:{text:"Изменяет длительность овертайма, при котором начинают подсвечиваться ключи и игроки."}}}
+data modify storage minecraft:lang STkeepKeysButton set value {text:"Сохронять ключи",color:"#AE438C",hover_event:{action:show_text,value:{text:"Определяет, остаются ли ключи в инвенторе игрока после использования."}}}

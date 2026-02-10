@@ -176,7 +176,7 @@ execute as @a[scores={air=0}] run scoreboard players set @s air 100
 
 #таймер
 scoreboard players remove *game timer 1
-execute if score *game timer matches 3600 run data modify storage minecraft:temp color set value {text:"",color:red}
+execute if score *game timer <= *overtime timer run data modify storage minecraft:temp color set value {text:"",color:red}
 execute if score *game timer matches 0.. run \
 title @a actionbar [ \
 {storage:"minecraft:temp",nbt:"color",interpret:true}, \
@@ -200,8 +200,8 @@ scoreboard players operation *sgame2 timer = *pgame timer
 scoreboard players operation *sgame2 timer %= *10 timer
 
 #Другое
-execute at @e[type=minecraft:item_frame] if score *game timer matches 0..3600 run particle minecraft:scrape ~ ~ ~ 0.5 0.5 0.5 4 1 force @a[team=!murder]
-execute at @a[team=kids] if score *game timer matches 0..3600 run particle minecraft:scrape ~ ~ ~ 0.35 0.35 0.35 2 1 force @a[team=!kids]
+execute at @e[type=minecraft:item_frame] if score *game timer <= *overtime timer run particle minecraft:scrape ~ ~ ~ 0.5 0.5 0.5 4 1 force @a[team=!murder]
+execute at @a[team=kids] if score *game timer <= *overtime timer run particle minecraft:scrape ~ ~ ~ 0.35 0.35 0.35 2 1 force @a[team=!kids]
 execute at @e[type=minecraft:item_frame,x=-8,y=-42,z=14,dx=-33,dy=-100,dz=27] run particle minecraft:scrape ~ ~ ~ 0.2 0.2 0.2 1 1 force @a[team=!murder]
 
 
@@ -235,7 +235,8 @@ execute at @e[tag=tpY] run particle dust{color:[0.98,1.0,0.16],scale:0.8} ~ ~1.5
 #util
 #----------
 
-function kah:util/trigger
+scoreboard players enable StepaJopa_ settings
+execute as @a[scores={settings=1..}] run function kah:settings/trigger
 execute as @e[type=minecraft:item] run data merge entity @s {Age:100}
 execute as @e[type=minecraft:item,nbt={PickupDelay:32767s}] run kill @s
 particle minecraft:effect -1.204 -50.2 0.205 0.2 0.7 0.2 0.5 1 normal

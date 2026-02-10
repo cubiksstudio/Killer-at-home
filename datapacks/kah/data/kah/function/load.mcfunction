@@ -20,6 +20,7 @@ team modify murder nametagVisibility hideForOtherTeams
 team modify kids nametagVisibility hideForOtherTeams
 
 
+scoreboard objectives add settings trigger
 scoreboard objectives add math dummy
 scoreboard objectives add air dummy
 scoreboard objectives add died deathCount
@@ -59,6 +60,8 @@ execute unless score *var lang matches 1.. run scoreboard players set *var lang 
 forceload add -12 171 -45 204
 forceload add 9 57 -46 -29
 
+
+function kah:settings/reset
 
 scoreboard objectives add op_mode trigger
 scoreboard objectives add furmur_dil trigger

@@ -1,4 +1,4 @@
-scoreboard players set postGame timer 15600
+scoreboard players operation postGame timer = *maxGame timer
 scoreboard players operation *postGame timer -= *game timer
 
 scoreboard players set *game timer -1
