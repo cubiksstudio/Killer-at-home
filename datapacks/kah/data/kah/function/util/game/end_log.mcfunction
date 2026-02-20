@@ -38,10 +38,10 @@ scoreboard players operation *sgame timer /= *10 timer
 scoreboard players operation *sgame2 timer = *pgame timer
 scoreboard players operation *sgame2 timer %= *10 timer
 
-
+tellraw @s "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
 tellraw @a ""
 tellraw @a {storage:"lang",nbt:"gameEnd",interpret:true}
-tellraw @a {storage:"lang",nbt:"killerWon",interpret:true}
+tellraw @a {storage:"temp",nbt:"reason",interpret:true}
 tellraw @a "#| -------------------------"
 tellraw @a {storage:"lang",nbt:"stat",interpret:true}
 tellraw @a "#| -------------------------"

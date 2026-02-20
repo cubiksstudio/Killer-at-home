@@ -35,7 +35,7 @@ execute as @e[tag=tupa] run data modify entity @s text set value 'Проходы
 execute as @e[tag=tutu] run data modify entity @s text set value 'Туннели'
 execute as @e[tag=tuex] run data modify entity @s text set value 'Выход'
 execute as @e[tag=ture] run data modify entity @s text set value 'Сбросить'
-execute as @e[tag=Gmenu] run data modify entity @s text set value 'Нажми на G(Быстрое действие) чтоб открыть быстрою админ панель!'
+execute as @e[tag=Gmenu] run data modify entity @s text set value 'Нажмите, чтоб открыть настройки!'
 execute as @e[tag=tuch] run data modify entity @s text set value 'Брось капкан на пол чтобы поставить его и поймать детей!'
 execute as @e[tag=tutr] run data modify entity @s text set value '   Это капкан!   Брось в него камень чтобы обезвредить его!'
 execute as @e[tag=tuit] run data modify entity @s text set value 'Чтобы подобрать предмет, наступи на него'
@@ -136,11 +136,11 @@ data modify storage minecraft:lang openGateTittle set value {'text':'Ворот�
 
 #                 Символов в строке 53    "-----------------------------------------------------"   \/ 45 cимволов
 data modify storage minecraft:lang gameEnd set value {'text':   '#|  == ',extra:[{text:'Конец игры',bold:true}]}
-data modify storage minecraft:lang opEnd set value {'text':   '#|  === ',extra:[{text:'Оператор закончил игру', 'color':'aqua'}]}
-data modify storage minecraft:lang kidsWon set value {'text':   '#|  === ',extra:[{text:'Дети победили', 'color':'green'}]}
-data modify storage minecraft:lang killerWon set value {'text':   '#|  === ',extra:[{text:'Маньяк победил', 'color':'red'}]}
-data modify storage minecraft:lang killerLeft set value {'text':   '#|  === ',extra:[{text:'Маньяк вышел из игры', 'color':'aqua'}]}
-data modify storage minecraft:lang timeOut set value {'text':   '#|  === ',extra:[{text:'Время закончилось', 'color':'dark_purple'}]}
+data modify storage minecraft:lang opEnd set value {'text':   '#|  == ',extra:[{text:'Оператор закончил игру', 'color':'aqua'}]}
+data modify storage minecraft:lang kidsWon set value {'text':   '#|  == ',extra:[{text:'Дети победили', 'color':'green'}]}
+data modify storage minecraft:lang killerWon set value {'text':   '#|  == ',extra:[{text:'Маньяк победил', 'color':'red'}]}
+data modify storage minecraft:lang killerLeft set value {'text':   '#|  == ',extra:[{text:'Маньяк вышел из игры', 'color':'aqua'}]}
+data modify storage minecraft:lang timeOut set value {'text':   '#|  == ',extra:[{text:'Время закончилось', 'color':'dark_purple'}]}
 
 data modify storage minecraft:lang CDKillerWon set value {'text':'',extra:[{text:'Маньяк', 'color':'dark_red'},"\nпобедил!"]}
 data modify storage minecraft:lang CDKidsWon set value {'text':'',extra:[{text:'Дети', 'color':'green'},"\nпобедил!"]}
@@ -157,7 +157,14 @@ data modify storage minecraft:lang STyes set value {text:"Да",color:"green"}
 data modify storage minecraft:lang STno set value {text:"Нет",color:"red"}
 
 data modify storage minecraft:lang gameSettLogo set value ["#| ==== ",{text:"Настройки игры",color:"#303262",bold:true}," ===="]
+data modify storage minecraft:lang gameSettLogo set value ["#| ===== ",{text:"Админ панэль",color:"#1A88FA",bold:true}," ====="]
 
 data modify storage minecraft:lang STtimerButton set value {text:"Время игры",color:"#82B270",hover_event:{action:show_text,value:{text:"Изменяет длительность игры."}}}
-data modify storage minecraft:lang STovertimeButton set value {text:"Время овертайма",color:"#76233F",hover_event:{action:show_text,value:{text:"Изменяет длительность овертайма, при котором начинают подсвечиваться ключи и игроки."}}}
+data modify storage minecraft:lang STovertimeButton set value {text:"Время овертайма",color:"#76233F",hover_event:{action:show_text,value:{text:"Изменяет длительность овертайма, при котором\n начинают подсвечиваться ключи и игроки."}}}
+data modify storage minecraft:lang STkeepKeysButton set value {text:"Сохронять ключи",color:"#AE438C",hover_event:{action:show_text,value:{text:"Определяет, остаются ли ключи в инвенторе\n игрока после использования."}}}
+data modify storage minecraft:lang STstartButton set value {text:"Кнопка старт",color:"#FBC219",hover_event:{action:show_text,value:{text:"Определяет, можно ли начать игру из лобби через кнопку.\n Возможность начать иигру через Админ меню отсаётся не изменёной."}}}
+data modify storage minecraft:lang STitemsButton set value {text:"Дополнительные предметы",color:"#229241",hover_event:{action:show_text,value:{text:"Будут ли появляться дополнительные предметы на карте.\n Не влияет на роли."}}}
 data modify storage minecraft:lang STkeepKeysButton set value {text:"Сохронять ключи",color:"#AE438C",hover_event:{action:show_text,value:{text:"Определяет, остаются ли ключи в инвенторе игрока после использования."}}}
+
+data modify storage minecraft:lang STendgameButton set value {text:"Закончить игру",color:"#D73739"}
+data modify storage minecraft:lang STstartgameButton set value {text:"Начать игру",color:"#219041"}

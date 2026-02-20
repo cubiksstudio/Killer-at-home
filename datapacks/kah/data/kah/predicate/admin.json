@@ -1,0 +1,22 @@
+{
+  "condition": "minecraft:entity_properties",
+  "entity": "this",
+  "predicate": {
+    "type": "minecraft:player",
+    "type_specific": {
+      "type": "minecraft:player",
+      "stats": [],
+      "input": {
+        "forward": false,
+        "backward": false,
+        "left": true,
+        "right": true,
+        "jump": false,
+        "sneak": true
+      }
+    },
+    "flags": {
+      "is_on_ground": true
+    }
+  }
+}

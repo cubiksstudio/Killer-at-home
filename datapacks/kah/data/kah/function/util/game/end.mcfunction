@@ -29,3 +29,5 @@ execute if score *var win matches 0 run data modify storage temp cutType set val
 
 execute if score *var win matches 0..1 run function kah:cutscene/map_cutscene with storage temp
 execute if score *var win matches 3 run function kah:cutscene/map_cutscene with storage temp
+execute if score *var win matches -1 run function kah:util/game/end_log
+execute if score *var win matches 2 run function kah:util/game/end_log
