@@ -13,7 +13,7 @@ kill @e[type=minecraft:interaction,tag=door]
 team join lobby @a
 clear @a
 function kah:traps/clear
-spawnpoint @a 73 -19 13 180 0
+spawnpoint @a 73 -19 13 180
 tp @a 73 -19 13 180 0
 
 
