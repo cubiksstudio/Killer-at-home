@@ -16,5 +16,9 @@ tellraw @s ["#| == ",{storage:"lang",nbt:"STitemsButton",interpret:true,click_ev
 tellraw @s "#| == "
 tellraw @s ["#| == ",{storage:"lang",nbt:"STstartButton",interpret:true,click_event:{action:run_command,command:"trigger settings set 7"}}," : ",{storage:"settings",nbt:"Start",interpret:true}]
 tellraw @s "#| == "
+tellraw @s ["#| == ",{storage:"lang",nbt:"STlangButton",interpret:true,click_event:{action:run_command,command:"trigger settings set 9"}}]
+tellraw @s "#| == "
+tellraw @s ["#| == ",{storage:"lang",nbt:"STbackButton",interpret:true,click_event:{action:run_command,command:"trigger settings set 9999"}}]
+tellraw @s "#| == "
 tellraw @s "#|---------------------------"
 tellraw @s ""

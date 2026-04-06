@@ -1,4 +1,4 @@
-execute at @n[tag=roleShow] as @a[distance=..35] if score *mode vote matches 3 run function kah:util/role_select
+
 #Сброс
 scoreboard players set *rand vote 0
 scoreboard players set *clas vote 0

@@ -10,8 +10,8 @@ execute if score *var vote matches 2 run data modify storage temp gamemode set v
 execute if score *var vote matches 3 run data modify storage temp gamemode set value {storage:"minecraft:lang",nbt:"gamemode3",interpret:true}
 execute if score *var vote matches 4 run data modify storage temp gamemode set value {storage:"minecraft:lang",nbt:"gamemode4",interpret:true}
 
-execute if score *var vote matches 2 as @e[tag=Infect] on target run scoreboard players set *var infect 1
-execute if score *var vote matches 3 as @e[tag=double] on target unless entity @a[scores={furmur=1}] run team join murder @r[team=!murder,sort=random]
+execute if score *var vote matches 2 run scoreboard players set *var infect 1
+execute if score *var vote matches 3 unless entity @a[scores={furmur=1}] run team join murder @r[team=!murder,sort=random]
 
 scoreboard players set *var vote 0
 

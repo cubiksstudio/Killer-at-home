@@ -95,7 +95,7 @@ clear @a minecraft:stick
 #Маньяк
 execute as @a[team=murder] run function kah:roles/mask
 execute as @a[nbt={SelectedItem:{components:{"minecraft:custom_data":{tpj:1}}}}] run function kah:roles/util/teleport
-
+execute at @n[tag=roleShow] as @a[distance=..35] run function kah:util/role_select
 
 #Дети
 execute as @a[scores={role=1},team=kids] run function kah:util/update_hp with entity @s
@@ -106,13 +106,12 @@ execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s
 execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s tstart matches ..0 run scoreboard players set @s tstart 600
 execute as @a store result score @s hp2 run scoreboard players get @s hp
 
-
 execute as @a[scores={block=1..}] run function kah:roles/util/attack_block
 
 #Dead
 execute at @e[tag=DiedOnly] as @a[distance=..5,team=!died] run kill @s
 execute as @a[scores={died=1..}] run function kah:roles/death
-
+execute as @a[scores={infect=1,ready=1}] run function kah:roles/killer_tp
 
 #воздух
 execute if score *var lang matches 1 as @a[scores={air=100}] run title @s subtitle "Тебе становиться плохо!"

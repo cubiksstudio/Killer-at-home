@@ -8,7 +8,7 @@ execute if score *start help matches 1 as @n[type=interaction,tag=Start] on targ
 execute as @n[type=interaction,tag=elDown] on target unless entity @s[team=murder] as @n[tag=elevator] run function kah:util/elevator/down
 execute as @n[type=interaction,tag=elUp] on target unless entity @s[team=murder] as @n[tag=elevator] run function kah:util/elevator/up
 execute as @n[type=interaction,tag=door] at @s on target as @n[tag=door,type=interaction] run function kah:doors/interect/use with entity @s data
-
+execute as @n[type=interaction,tag=settings] at @s on target run function kah:settings/main
 
 execute as @e[tag=mapri] on target run scoreboard players set @s map 69
 execute as @e[tag=map1i] on target run scoreboard players set @s map 1

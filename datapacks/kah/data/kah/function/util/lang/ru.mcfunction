@@ -7,23 +7,23 @@ execute as @e[tag=tyk] run data modify entity @s text set value 'Ты ребён
 execute as @e[tag=tkd] run data modify entity @s text set value 'Сбеги из дома до того как маньяк убьёт тебя, находя ключи и прячась!'
 execute as @e[tag=fat] run data modify entity @s text set value 'Толстяк'
 execute as @e[tag=fatd] run data modify entity @s text set value 'Ты получаешь дополнительные ряды сердец, но они не бесконечны'
-execute as @e[tag=invst] run data modify entity @s text set value 'Неведимка'
+execute as @e[tag=invst] run data modify entity @s text set value 'Невидимка'
 execute as @e[tag=invsd] run data modify entity @s text set value 'При получение урона ты становишься невидимым'
 execute as @e[tag=run] run data modify entity @s text set value 'Воришка'
 execute as @e[tag=rund] run data modify entity @s text set value 'Ты получаешь несколько предметов на старте'
 execute as @e[tag=newb] run data modify entity @s text set value 'Новорождённый'
 execute as @e[tag=newbd] run data modify entity @s text set value 'Ты получаешь бесконечную скорость, но...'
 execute as @e[tag=murd] run data modify entity @s text set value 'Мудрый'
-execute as @e[tag=murdd] run data modify entity @s text set value 'Ты получаешь мудрую ракушку, которвя спасёт тебя в трудный момент'
+execute as @e[tag=murdd] run data modify entity @s text set value 'Ты получаешь мудрую ракушку, которя спасёт тебя в трудный момент'
 execute as @e[tag=liv] run data modify entity @s text set value 'Живучий'
 execute as @e[tag=livd] run data modify entity @s text set value 'Постепенно лечит здоровье каждые 20 секунд'
 execute as @e[tag=pois] run data modify entity @s text set value 'Зельевар'
-execute as @e[tag=poisd] run data modify entity @s text set value 'У тебя есть много зельий и несколько стандартных кап канов'
+execute as @e[tag=poisd] run data modify entity @s text set value 'У тебя есть много зелий и несколько стандартных кап канов'
 execute as @e[tag=nin] run data modify entity @s text set value 'Ниндзя'
 execute as @e[tag=nind] run data modify entity @s text set value 'У тебя есть дымовые гранаты, в которых ты можешь спрятаться'
 execute as @e[tag=mast] run data modify entity @s text set value 'Мастер'
 execute as @e[tag=mastd] run data modify entity @s text set value 'У тебя есть много разных кап канов, на любой вкус и цвет'
-execute as @e[tag=mag] run data modify entity @s text set value 'Чарадей'
+execute as @e[tag=mag] run data modify entity @s text set value 'Чародей'
 execute as @e[tag=magd] run data modify entity @s text set value 'У тебя есть способность телепортироваться'
 execute as @e[tag=liv] run data modify entity @s text set value 'Живучий'
 execute as @e[tag=livd] run data modify entity @s text set value 'Постепенно лечит здоровье каждые 20 секунд'
@@ -46,12 +46,12 @@ tp @e[tag=dis] 77.9375 -17.6875 7.9375
 
 execute as @e[tag=randomt] run data modify entity @s text set value 'Случайная карта'
 execute as @e[tag=randomd] run data modify entity @s text set value 'Не можешь выбрать карту? Пусть рандом выберет её за тебя!'
-execute as @e[tag=map1] run data modify entity @s text set value 'Классикческий дом'
-execute as @e[tag=map1d] run data modify entity @s text set value 'Просторная карта без осбеностей: большие коридоры, просторные комнаты, два этажа'
+execute as @e[tag=map1] run data modify entity @s text set value 'Классический дом'
+execute as @e[tag=map1d] run data modify entity @s text set value 'Просторная карта без особенностей: большие коридоры, просторные комнаты, два этажа'
 execute as @e[tag=map2] run data modify entity @s text set value 'Мёртвый особняк'
 execute as @e[tag=map2d] run data modify entity @s text set value 'Мёртвый особняк'
 
-execute as @e[tag=clasict] run data modify entity @s text set value 'Класика'
+execute as @e[tag=clasict] run data modify entity @s text set value 'Классика'
 execute as @e[tag=clasicd] run data modify entity @s text set value 'Самый обычный режим без дополнительных усложнений'
 execute as @e[tag=Infectt] run data modify entity @s text set value 'Заражение'
 execute as @e[tag=Infectd] run data modify entity @s text set value 'Маньяков становиться всё больше и больше! Попробуй выжить'
@@ -68,13 +68,13 @@ data modify storage minecraft:lang notReady set value {'text':'Не готов',
 data modify storage minecraft:lang role1 set value {'text':'Толстяк','color':'green'}
 data modify storage minecraft:lang role2 set value {'text':'Живучий','color':'dark_purple'}
 data modify storage minecraft:lang role3 set value {'text':'Новорождённый','color':'aqua'}
-data modify storage minecraft:lang role4 set value {'text':'Неведимка','color':'gray'}
+data modify storage minecraft:lang role4 set value {'text':'Невидимка','color':'gray'}
 data modify storage minecraft:lang role5 set value {'text':'Мудрый','color':'red'}
 data modify storage minecraft:lang role6 set value {'text':'Воришка','color':'yellow'}
 data modify storage minecraft:lang mrole1 set value {'text':'Зельевар','color':'#630707'}
 data modify storage minecraft:lang mrole2 set value {'text':'Ниндзя','color':'#351604'}
 data modify storage minecraft:lang mrole3 set value {'text':'Мастер','color':'#313b35'}
-data modify storage minecraft:lang mrole4 set value {'text':'Чарадей','color':'#0b5a3c'}
+data modify storage minecraft:lang mrole4 set value {'text':'Чародей','color':'#0b5a3c'}
 
 data modify storage minecraft:lang trap1 set value {'text':'Капкан','color':'gold','bold':true,'italic':false}
 data modify storage minecraft:lang trap2 set value {text:'Скрытая ловушка',color:dark_purple,bold:true}
@@ -157,14 +157,22 @@ data modify storage minecraft:lang STyes set value {text:"Да",color:"green"}
 data modify storage minecraft:lang STno set value {text:"Нет",color:"red"}
 
 data modify storage minecraft:lang gameSettLogo set value ["#| ==== ",{text:"Настройки игры",color:"#303262",bold:true}," ===="]
-data modify storage minecraft:lang gameSettLogo set value ["#| ===== ",{text:"Админ панэль",color:"#1A88FA",bold:true}," ====="]
+data modify storage minecraft:lang adminSettLogo set value ["#| ===== ",{text:"Админ панэль",color:"#1A88FA",bold:true}," ====="]
+data modify storage minecraft:lang langLogo set value ["#| ===== ",{text:"Выберите язык",color:"#E37B0F",bold:true}," ====="]
 
 data modify storage minecraft:lang STtimerButton set value {text:"Время игры",color:"#82B270",hover_event:{action:show_text,value:{text:"Изменяет длительность игры."}}}
 data modify storage minecraft:lang STovertimeButton set value {text:"Время овертайма",color:"#76233F",hover_event:{action:show_text,value:{text:"Изменяет длительность овертайма, при котором\n начинают подсвечиваться ключи и игроки."}}}
 data modify storage minecraft:lang STkeepKeysButton set value {text:"Сохронять ключи",color:"#AE438C",hover_event:{action:show_text,value:{text:"Определяет, остаются ли ключи в инвенторе\n игрока после использования."}}}
 data modify storage minecraft:lang STstartButton set value {text:"Кнопка старт",color:"#FBC219",hover_event:{action:show_text,value:{text:"Определяет, можно ли начать игру из лобби через кнопку.\n Возможность начать иигру через Админ меню отсаётся не изменёной."}}}
-data modify storage minecraft:lang STitemsButton set value {text:"Дополнительные предметы",color:"#229241",hover_event:{action:show_text,value:{text:"Будут ли появляться дополнительные предметы на карте.\n Не влияет на роли."}}}
 data modify storage minecraft:lang STkeepKeysButton set value {text:"Сохронять ключи",color:"#AE438C",hover_event:{action:show_text,value:{text:"Определяет, остаются ли ключи в инвенторе игрока после использования."}}}
+data modify storage minecraft:lang STitemsButton set value {text:"Дополнительные предметы",color:"#229241",hover_event:{action:show_text,value:{text:"Будут ли появляться дополнительные предметы на карте.\n Не влияет на роли."}}}
+data modify storage minecraft:lang STlangButton set value {text:"Язык",color:"#C1C7CD",hover_event:{action:show_text,value:{text:"Язык игры."}}}
+
 
 data modify storage minecraft:lang STendgameButton set value {text:"Закончить игру",color:"#D73739"}
 data modify storage minecraft:lang STstartgameButton set value {text:"Начать игру",color:"#219041"}
+data modify storage minecraft:lang STkillerButton set value {text:"Выбрать маньяка",color:"#E30000"}
+data modify storage minecraft:lang STmapButton set value {text:"Запретить карту",color:"#A03B17"}
+data modify storage minecraft:lang STmodeButton set value {text:"Запретить режим",color:"#A4EC79"}
+
+data modify storage minecraft:lang STbackButton set value {text:"Назад",color:"#ED5757"}

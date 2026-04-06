@@ -10,5 +10,7 @@ tellraw @s ["#| == ",{storage:"lang",nbt:"STendgameButton",interpret:true,click_
 tellraw @s "#| == "
 tellraw @s ["#| == ",{storage:"lang",nbt:"STstartgameButton",interpret:true,click_event:{action:run_command,command:"trigger settings set 102"}}]
 tellraw @s "#| == "
+tellraw @s ["#| == ",{storage:"lang",nbt:"STbackButton",interpret:true,click_event:{action:run_command,command:"trigger settings set 9999"}}]
+tellraw @s "#| == "
 tellraw @s "#|---------------------------"
 tellraw @s ""
