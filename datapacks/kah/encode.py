@@ -7,6 +7,6 @@ y = json.loads(z)["properties"][0]["value"]
 a = json.loads(base64.b64decode(y.encode("utf-8")).decode("utf-8"))
 b = '{"textures":{"SKIN":{"url":"'+a["textures"]["SKIN"]["url"]+"\"}}}"
 print("\n\n\n\n")
-#print(base64.b64encode(b.encode("utf-8")).decode("utf-8"))
-print(a["textures"]["SKIN"]["url"])
+print(base64.b64encode(b.encode("utf-8")).decode("utf-8"))
+#print(a["textures"]["SKIN"]["url"])
 print("\n\n\n\n")
