@@ -1,0 +1,11 @@
+{
+    "name": "kah",
+    "require": [
+        "bolt"
+    ],
+    "data_pack": {
+        "load": ["develop"]
+    },
+    "pipeline": ["mecha"],
+    "output": "."
+}
