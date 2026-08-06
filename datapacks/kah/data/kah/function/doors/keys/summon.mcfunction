@@ -3,7 +3,7 @@ $data modify storage temp key set value '$(key)'
 $data modify storage temp extra set value '$(extra)'
 $data modify storage temp item set value '$(item)'
 $data modify storage temp name set value '$(name)'
-$execute unless data storage minecraft:keypos map$(map).key$(key) run return 1
+$execute unless data storage minecraft:itempos map$(map).key$(key) run return 1
 
 execute store result storage temp id int 1 run function kah:doors/keys/list_size with storage temp
 execute store result storage temp id int 1 run function kah:doors/keys/random with storage temp

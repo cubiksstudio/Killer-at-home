@@ -46,16 +46,16 @@ scoreboard objectives add plr dummy
 scoreboard objectives add debug dummy
 scoreboard objectives add block minecraft.custom:minecraft.damage_blocked_by_shield
 
-scoreboard players set *var2 tstart 20
-scoreboard players set *20 timer 20
-scoreboard players set *60 timer 60
-scoreboard players set *10 timer 10
-scoreboard players set *1200 timer 1200
-scoreboard players set *0 air 0
-scoreboard players set *1 air 1
-scoreboard players set *2 air 2
+scoreboard players set var2 tstart 20
+scoreboard players set 20 timer 20
+scoreboard players set 60 timer 60
+scoreboard players set 10 timer 10
+scoreboard players set 1200 timer 1200
+scoreboard players set 0 air 0
+scoreboard players set 1 air 1
+scoreboard players set 2 air 2
 scoreboard players set 2 math 2
-execute unless score *var lang matches 1.. run scoreboard players set *var lang 2
+execute unless score var lang matches 1.. run scoreboard players set var lang 2
 
 forceload add -12 171 -45 204
 forceload add 9 57 -46 -29

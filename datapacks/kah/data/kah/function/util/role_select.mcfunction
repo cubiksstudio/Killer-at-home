@@ -31,9 +31,9 @@ execute if entity @s[scores={mrole=4},team=murder] run data modify storage temp 
 execute if score @s ready matches 0 run data modify storage temp ready set from storage lang notReady
 execute if score @s ready matches 1 run data modify storage temp ready set from storage lang ready
 
-execute if score *vote timer matches ..100 run data modify storage temp ready set value {score:{name:"*tvote",objective:"timer"},color:"#3eafcf"}
+execute if score vote timer matches ..100 run data modify storage temp ready set value {score:{name:"tvote",objective:"timer"},color:"#3eafcf"}
 
 title @s actionbar [{text:"",color:"#d68b5f"},{storage:"temp",nbt:"role",bold:true,interpret:true},{text:" | ",bold:true},{storage:"minecraft:temp",nbt:"ready",bold:true,interpret:true}, \
     {text:" | ",bold:true}, \
-    {score:{name:"*red",objective:"plr"},color:"#71e83a",bold:true},{text:"/",bold:true,color:"#ffffff"}, {score:{name:"*max",objective:"plr"},color:"#ad1136",bold:true} \
+    {score:{name:"red",objective:"plr"},color:"#71e83a",bold:true},{text:"/",bold:true,color:"#ffffff"}, {score:{name:"max",objective:"plr"},color:"#ad1136",bold:true} \
     ]

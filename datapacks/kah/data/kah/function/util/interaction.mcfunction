@@ -4,7 +4,7 @@ execute as @n[type=interaction,tag=reset] on target run function kah:tutorial/re
 execute as @n[type=interaction,tag=discord] on target run tellraw @a {"text":"\nНаш discord сервер! Нажми чтоб войти!\n","color":"green",click_event:{action:"open_url",url:"https://discord.gg/mw8WG4vwGb"}}
 execute as @n[type=minecraft:interaction,tag=doorLock] on target run title @s subtitle "Дверь не открываеться!"
 execute as @n[type=minecraft:interaction,tag=doorLock] on target run title @s title " "
-execute if score *start help matches 1 as @n[type=interaction,tag=Start] on target run function kah:util/game/start
+execute if score start help matches 1 as @n[type=interaction,tag=Start] on target run function kah:util/game/start
 execute as @n[type=interaction,tag=elDown] on target unless entity @s[team=murder] as @n[tag=elevator] run function kah:util/elevator/down
 execute as @n[type=interaction,tag=elUp] on target unless entity @s[team=murder] as @n[tag=elevator] run function kah:util/elevator/up
 execute as @n[type=interaction,tag=door] at @s on target as @n[tag=door,type=interaction] run function kah:doors/interect/use with entity @s data

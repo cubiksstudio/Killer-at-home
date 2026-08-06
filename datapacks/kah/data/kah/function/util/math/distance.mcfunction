@@ -11,9 +11,9 @@ scoreboard players operation x1 math -= x2 math
 scoreboard players operation y1 math -= y2 math
 scoreboard players operation z1 math -= z2 math
 
-scoreboard players operation x1 math *= x1 math
-scoreboard players operation y1 math *= y1 math
-scoreboard players operation z1 math *= z1 math
+scoreboard players operation x1 math = x1 math
+scoreboard players operation y1 math = y1 math
+scoreboard players operation z1 math = z1 math
 
 scoreboard players operation x1 math += y1 math
 scoreboard players operation x1 math += z1 math

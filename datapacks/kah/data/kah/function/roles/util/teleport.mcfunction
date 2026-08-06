@@ -1,5 +1,5 @@
 data modify storage minecraft:temp c set value ""
-execute store result storage minecraft:temp m int 1 run scoreboard players get *var map
+execute store result storage minecraft:temp m int 1 run scoreboard players get var map
 execute as @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:1}}}}] run data modify storage minecraft:temp c set value "B"
 execute as @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:2}}}}] run data modify storage minecraft:temp c set value "R"
 execute as @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{tp:3}}}}] run data modify storage minecraft:temp c set value "Y"

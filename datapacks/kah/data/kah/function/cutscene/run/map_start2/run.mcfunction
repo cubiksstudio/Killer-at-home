@@ -1,4 +1,4 @@
-scoreboard players set *cutscene start 1
+scoreboard players set cutscene start 1
 function kah:cutscene/npc/clear
 tag @a remove selected
 

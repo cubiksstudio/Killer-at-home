@@ -33,10 +33,10 @@ execute as @a[scores={timer=..0}] run function kah:traps/clear
 
 #timers
 scoreboard players remove @a timer 1
-scoreboard players remove *smoke timer 1
-execute if score *smoke timer matches -1 run scoreboard players set *smoke timer 7
-execute if score *var timer matches 0 run scoreboard players set *var timer 400
-scoreboard players remove *var timer 1
+scoreboard players remove smoke timer 1
+execute if score smoke timer matches -1 run scoreboard players set smoke timer 7
+execute if score var timer matches 0 run scoreboard players set var timer 400
+scoreboard players remove var timer 1
 scoreboard players remove @a tstart 1
 
 
@@ -77,10 +77,10 @@ execute as @a[team=kids] run attribute @s minecraft:attack_knockback base set 0
 execute as @a[team=kids] run attribute @s minecraft:sneaking_speed base set 0.7
 
 #gamemode
-execute as @a[team=murder,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
-execute as @a[team=lobby,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
-execute as @a[team=kids,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode adventure @s
-execute as @a[team=died,scores={debug=..0}] unless score *cutscene start matches 1 run gamemode spectator
+execute as @a[team=murder,scores={debug=..0}] unless score cutscene start matches 1 run gamemode adventure @s
+execute as @a[team=lobby,scores={debug=..0}] unless score cutscene start matches 1 run gamemode adventure @s
+execute as @a[team=kids,scores={debug=..0}] unless score cutscene start matches 1 run gamemode adventure @s
+execute as @a[team=died,scores={debug=..0}] unless score cutscene start matches 1 run gamemode spectator
 
 #вход в команду
 execute as @a[team=] run team join lobby
@@ -99,7 +99,7 @@ execute at @n[tag=roleShow] as @a[distance=..35] run function kah:util/role_sele
 
 #Дети
 execute as @a[scores={role=1},team=kids] run function kah:util/update_hp with entity @s
-execute as @a[scores={role=2}] if score *var timer matches 1 run effect give @s minecraft:regeneration 1 2 true
+execute as @a[scores={role=2}] if score var timer matches 1 run effect give @s minecraft:regeneration 1 2 true
 
 execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s tstart matches ..0 run effect give @s minecraft:invisibility 12 1 false
 execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s tstart matches ..0 run effect give @s minecraft:speed 5 1 true
@@ -114,8 +114,8 @@ execute as @a[scores={died=1..}] run function kah:roles/death
 execute as @a[scores={infect=1,ready=1}] run function kah:roles/killer_tp
 
 #воздух
-execute if score *var lang matches 1 as @a[scores={air=100}] run title @s subtitle "Тебе становиться плохо!"
-execute if score *var lang matches 2 as @a[scores={air=100}] run title @s subtitle "You're starting to feel sick!"
+execute if score var lang matches 1 as @a[scores={air=100}] run title @s subtitle "Тебе становиться плохо!"
+execute if score var lang matches 2 as @a[scores={air=100}] run title @s subtitle "You're starting to feel sick!"
 execute as @a[scores={air=..200}] run title @s title ""
 
 
@@ -127,16 +127,16 @@ execute as @a[scores={air=..200}] run title @s title ""
 execute at @e[tag=exit,type=marker] as @a[distance=..3,team=kids] run function kah:util/exit
 
 
-execute unless entity @a[team=kids] if entity @a[team=murder] if score *game timer matches 1.. run function kah:util/game/end
+execute unless entity @a[team=kids] if entity @a[team=murder] if score game timer matches 1.. run function kah:util/game/end
 
-execute if entity @a[team=kids] unless entity @a[team=murder] if score *game timer matches 1.. run scoreboard players set *var win 2
-execute if entity @a[team=kids] unless entity @a[team=murder] if score *game timer matches 1.. run function kah:util/game/end
+execute if entity @a[team=kids] unless entity @a[team=murder] if score game timer matches 1.. run scoreboard players set var win 2
+execute if entity @a[team=kids] unless entity @a[team=murder] if score game timer matches 1.. run function kah:util/game/end
 
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run tp @a 73 -19 13 180 0
 execute as @a[team=died] unless entity @a[team=kids] unless entity @a[team=murder] run team join lobby
 
-execute if score *game timer matches 0 run scoreboard players set *var win 3
-execute if score *game timer matches 0 run function kah:util/game/end
+execute if score game timer matches 0 run scoreboard players set var win 3
+execute if score game timer matches 0 run function kah:util/game/end
 
 
 #----------                                                            !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -174,33 +174,33 @@ execute as @a[scores={air=0}] run scoreboard players set @s air 100
 
 
 #таймер
-scoreboard players remove *game timer 1
-execute if score *game timer <= *overtime timer run data modify storage minecraft:temp color set value {text:"",color:red}
-execute if score *game timer matches 0.. run \
+scoreboard players remove game timer 1
+execute if score game timer <= overtime timer run data modify storage minecraft:temp color set value {text:"",color:red}
+execute if score game timer matches 0.. run \
 title @a actionbar [ \
 {storage:"minecraft:temp",nbt:"color",interpret:true}, \
-{"score":{"objective":"timer","name":"*mgame"}} \
+{"score":{"objective":"timer","name":"mgame"}} \
 ,":", \
-{"score":{"objective":"timer","name":"*sgame"}},{"score":{"objective":"timer","name":"*sgame2"}} \
+{"score":{"objective":"timer","name":"sgame"}},{"score":{"objective":"timer","name":"sgame2"}} \
 ]
-scoreboard players operation *pgame timer = *game timer
-scoreboard players add *pgame timer 20
+scoreboard players operation pgame timer = game timer
+scoreboard players add pgame timer 20
 
-scoreboard players operation *mgame timer = *pgame timer
-scoreboard players operation *mgame timer /= *1200 timer
+scoreboard players operation mgame timer = pgame timer
+scoreboard players operation mgame timer /= 1200 timer
 
-scoreboard players operation *pgame timer /= *20 timer
-scoreboard players operation *pgame timer %= *60 timer
+scoreboard players operation pgame timer /= 20 timer
+scoreboard players operation pgame timer %= 60 timer
 
-scoreboard players operation *sgame timer = *pgame timer
-scoreboard players operation *sgame timer /= *10 timer
+scoreboard players operation sgame timer = pgame timer
+scoreboard players operation sgame timer /= 10 timer
 
-scoreboard players operation *sgame2 timer = *pgame timer
-scoreboard players operation *sgame2 timer %= *10 timer
+scoreboard players operation sgame2 timer = pgame timer
+scoreboard players operation sgame2 timer %= 10 timer
 
 #Другое
-execute at @e[type=minecraft:item_frame] if score *game timer <= *overtime timer run particle minecraft:scrape ~ ~ ~ 0.5 0.5 0.5 4 1 force @a[team=!murder]
-execute at @a[team=kids] if score *game timer <= *overtime timer run particle minecraft:scrape ~ ~ ~ 0.35 0.35 0.35 2 1 force @a[team=!kids]
+execute at @e[type=minecraft:item_frame] if score game timer <= overtime timer run particle minecraft:scrape ~ ~ ~ 0.5 0.5 0.5 4 1 force @a[team=!murder]
+execute at @a[team=kids] if score game timer <= overtime timer run particle minecraft:scrape ~ ~ ~ 0.35 0.35 0.35 2 1 force @a[team=!kids]
 execute at @e[type=minecraft:item_frame,x=-8,y=-42,z=14,dx=-33,dy=-100,dz=27] run particle minecraft:scrape ~ ~ ~ 0.2 0.2 0.2 1 1 force @a[team=!murder]
 
 
@@ -210,15 +210,15 @@ execute at @e[type=minecraft:item_frame,x=-8,y=-42,z=14,dx=-33,dy=-100,dz=27] ru
 #----------
 
 #стандартный
-execute as @a[team=murder] if score *game timer matches 15000 run function kah:roles/killer_tp
+execute as @a[team=murder] if score game timer matches 15000 run function kah:roles/killer_tp
 
 
-scoreboard players set *max plr 0
-execute as @a run scoreboard players add *max plr 1
-scoreboard players set *red plr 0
-execute as @a[scores={ready=1..}] run scoreboard players add *red plr 1
+scoreboard players set max plr 0
+execute as @a run scoreboard players add max plr 1
+scoreboard players set red plr 0
+execute as @a[scores={ready=1..}] run scoreboard players add red plr 1
 
-execute if score *vote timer matches -1.. run function kah:util/vote
+execute if score vote timer matches -1.. run function kah:util/vote
 
 
 #----------
@@ -234,12 +234,12 @@ execute at @e[tag=tpY] run particle dust{color:[0.98,1.0,0.16],scale:0.8} ~ ~1.5
 #util
 #----------
 
-scoreboard players enable StepaJopa_ settings
+scoreboard players enable @a settings
 execute as @a[scores={settings=1..}] run function kah:settings/trigger
+execute as @a[predicate=kah:admin,scores={op=1..}] run function kah:settings/admin/menu
 execute as @e[type=minecraft:item] run data merge entity @s {Age:100}
 execute as @e[type=minecraft:item,nbt={PickupDelay:32767s}] run kill @s
-particle minecraft:effect -1.204 -50.2 0.205 0.2 0.7 0.2 0.5 1 normal
-
+execute as @e[type=minecraft:mannequin,tag=npc] run rotate @s facing entity @p
 
 #execute at @e[type=pufferfish] run summon minecraft:block_display ~ ~0.3 ~ {block_state: {Name: "minecraft:dead_bush"}, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.75f, 0.75f, 0.75f], translation: [-0.375f, -0.375f, -0.375f]}}
 #execute at @e[type=pufferfish] run summon minecraft:interaction ~ ~ ~ {width:1.02,height:0.6}
@@ -250,4 +250,4 @@ particle minecraft:effect -1.204 -50.2 0.205 0.2 0.7 0.2 0.5 1 normal
 #kill @e[type=bat]
 
 
-#execute at @e[tag=barrier] run particle minecraft:dust{color:[0.24,0.78,0.91],scale:0.6} ~ ~2 ~ 2 0.9 0.1 1 4 force
+execute at @e[tag=barrier] run particle minecraft:dust{color:[0.24,0.78,0.91],scale:0.6} ~ ~2 ~ 2 0.9 0.1 1 4 force

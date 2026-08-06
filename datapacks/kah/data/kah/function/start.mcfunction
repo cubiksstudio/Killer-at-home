@@ -1,16 +1,16 @@
-execute if score *game timer matches 0.. run return fail
+execute if score game timer matches 0.. run return fail
 gamemode adventure @a
 clear @a
 
 execute as @a[team=kids] run attribute @s minecraft:scale base set 0.65
-execute if score *var map matches 1 run tp @a[team=kids] -14 -38 41
-execute if score *var map matches 2 run tp @a[team=kids] -44.5 -24 198.5
+execute if score var map matches 1 run tp @a[team=kids] -14 -38 41
+execute if score var map matches 2 run tp @a[team=kids] -44.5 -24 198.5
 tp @a[team=murder] 106.5 -20.0 -40.0 180 0
 
 scoreboard players set @a furmur 0
-scoreboard players set *var win 1
+scoreboard players set var win 1
 scoreboard players set @a air 600
-scoreboard players operation *game timer = *maxGame timer
+scoreboard players operation game timer = maxGame timer
 
 
 function kah:maps/set with storage temp

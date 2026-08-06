@@ -158,18 +158,18 @@ data modify storage minecraft:lang gameSettLogo set value ["#| ==== ",{text:"Н�
 data modify storage minecraft:lang adminSettLogo set value ["#| ===== ",{text:"Админ панэль",color:"#1A88FA",bold:true}," ====="]
 data modify storage minecraft:lang langLogo set value ["#| ===== ",{text:"Выберите язык",color:"#E37B0F",bold:true}," ====="]
 
-data modify storage minecraft:lang STtimerButton set value {text:"Время игры",color:"#82B270",hover_event:{action:show_text,value:{text:"Изменяет длительность игры."}}}
-data modify storage minecraft:lang STovertimeButton set value {text:"Время овертайма",color:"#76233F",hover_event:{action:show_text,value:{text:"Изменяет длительность овертайма, при котором\n начинают подсвечиваться ключи и игроки."}}}
-data modify storage minecraft:lang STkeepKeysButton set value {text:"Сохронять ключи",color:"#AE438C",hover_event:{action:show_text,value:{text:"Определяет, остаются ли ключи в инвенторе\n игрока после использования."}}}
-data modify storage minecraft:lang STstartButton set value {text:"Кнопка старт",color:"#FBC219",hover_event:{action:show_text,value:{text:"Определяет, можно ли начать игру из лобби через кнопку.\n Возможность начать игру через Админ меню остаётся не изменёной."}}}
-data modify storage minecraft:lang STitemsButton set value {text:"Дополнительные предметы",color:"#229241",hover_event:{action:show_text,value:{text:"Будут ли появляться дополнительные предметы на карте.\n Не влияет на роли."}}}
-data modify storage minecraft:lang STlangButton set value {text:"Язык",color:"#C1C7CD",hover_event:{action:show_text,value:{text:"Язык игры."}}}
+data modify storage minecraft:lang STtimerButton set value {text:"Время игры",hover_event:{action:show_text,value:{text:"Изменяет длительность игры."}}}
+data modify storage minecraft:lang STovertimeButton set value {text:"Время овертайма",hover_event:{action:show_text,value:{text:"Изменяет длительность овертайма, при котором\n начинают подсвечиваться ключи и игроки."}}}
+data modify storage minecraft:lang STkeepKeysButton set value {text:"Сохронять ключи",hover_event:{action:show_text,value:{text:"Определяет, остаются ли ключи в инвенторе\n игрока после использования."}}}
+data modify storage minecraft:lang STstartButton set value {text:"Кнопка старт",hover_event:{action:show_text,value:{text:"Определяет, можно ли начать игру из лобби через кнопку.\n Возможность начать игру через Админ меню остаётся не изменёной."}}}
+data modify storage minecraft:lang STitemsButton set value {text:"Дополнительные предметы",hover_event:{action:show_text,value:{text:"Будут ли появляться дополнительные предметы на карте.\n Не влияет на роли."}}}
+data modify storage minecraft:lang STlangButton set value {text:"Язык",hover_event:{action:show_text,value:{text:"Язык игры."}}}
 
 
-data modify storage minecraft:lang STendgameButton set value {text:"Закончить игру",color:"#D73739"}
-data modify storage minecraft:lang STstartgameButton set value {text:"Начать игру",color:"#219041"}
-data modify storage minecraft:lang STkillerButton set value {text:"Выбрать маньяка",color:"#E30000"}
-data modify storage minecraft:lang STmapButton set value {text:"Запретить карту",color:"#A03B17"}
-data modify storage minecraft:lang STmodeButton set value {text:"Запретить режим",color:"#A4EC79"}
+data modify storage minecraft:lang STendgameButton set value {text:"Закончить игру"}
+data modify storage minecraft:lang STstartgameButton set value {text:"Начать игру"}
+data modify storage minecraft:lang STkillerButton set value {text:"Выбрать маньяка"}
+data modify storage minecraft:lang STmapButton set value {text:"Запретить карту"}
+data modify storage minecraft:lang STmodeButton set value {text:"Запретить режим"}
 
 data modify storage minecraft:lang STbackButton set value {text:"Назад",color:"#ED5757"}

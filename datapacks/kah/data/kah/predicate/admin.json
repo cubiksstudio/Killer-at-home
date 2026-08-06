@@ -5,18 +5,15 @@
     "type": "minecraft:player",
     "type_specific": {
       "type": "minecraft:player",
-      "stats": [],
       "input": {
-        "forward": false,
+        "forward": true,
         "backward": false,
-        "left": true,
+        "left": false,
         "right": true,
-        "jump": false,
-        "sneak": true
+        "jump": true,
+        "sneak": true,
+        "sprint": true
       }
-    },
-    "flags": {
-      "is_on_ground": true
     }
   }
 }

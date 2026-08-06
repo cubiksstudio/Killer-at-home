@@ -23,20 +23,20 @@ execute as @e[tag=finCD2,type=text_display] run data modify entity @s text set v
 execute as @e[tag=finCD3,type=text_display] run data modify entity @s text set value ""
 
 
-scoreboard players operation *pgame timer = *postGame timer
-scoreboard players add *pgame timer 20
+scoreboard players operation pgame timer = postGame timer
+scoreboard players add pgame timer 20
 
-scoreboard players operation *mgame timer = *pgame timer
-scoreboard players operation *mgame timer /= *1200 timer
+scoreboard players operation mgame timer = pgame timer
+scoreboard players operation mgame timer /= 1200 timer
 
-scoreboard players operation *pgame timer /= *20 timer
-scoreboard players operation *pgame timer %= *60 timer
+scoreboard players operation pgame timer /= 20 timer
+scoreboard players operation pgame timer %= 60 timer
 
-scoreboard players operation *sgame timer = *pgame timer
-scoreboard players operation *sgame timer /= *10 timer
+scoreboard players operation sgame timer = pgame timer
+scoreboard players operation sgame timer /= 10 timer
 
-scoreboard players operation *sgame2 timer = *pgame timer
-scoreboard players operation *sgame2 timer %= *10 timer
+scoreboard players operation sgame2 timer = pgame timer
+scoreboard players operation sgame2 timer %= 10 timer
 
 tellraw @s "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
 tellraw @a ""
@@ -45,8 +45,8 @@ tellraw @a {storage:"temp",nbt:"reason",interpret:true}
 tellraw @a "#| -------------------------"
 tellraw @a {storage:"lang",nbt:"stat",interpret:true}
 tellraw @a "#| -------------------------"
-tellraw @a ["#| == Игроки: ",{score:{objective:"plr",name:"*kids"},color:"green"},"/",{score:{objective:"plr",name:"*max"},color:"green"}," | ",{score:{objective:"plr",name:"*murder"},color:"dark_red"}]
-tellraw @a ["#| == Длительность: ",{score:{objective:"timer",name:"*mgame"}},":",{score:{objective:"timer",name:"*sgame"}},{score:{objective:"timer",name:"*sgame2"}}]
+tellraw @a ["#| == Игроки: ",{score:{objective:"plr",name:"kids"},color:"green"},"/",{score:{objective:"plr",name:"max"},color:"green"}," | ",{score:{objective:"plr",name:"murder"},color:"dark_red"}]
+tellraw @a ["#| == Длительность: ",{score:{objective:"timer",name:"mgame"}},":",{score:{objective:"timer",name:"sgame"}},{score:{objective:"timer",name:"sgame2"}}]
 tellraw @a ["#| == Карта: ",{storage:"minecraft:temp",nbt:"mapName",interpret:true}]
 tellraw @a ["#| == Режим: ",{storage:"minecraft:temp",nbt:"gamemode",interpret:true}]
 tellraw @a ""
