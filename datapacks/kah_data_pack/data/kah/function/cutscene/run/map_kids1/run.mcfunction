@@ -1,4 +1,3 @@
-scoreboard players set cutscene start 1
 function kah:cutscene/npc/clear
 tag @a remove selected
 execute as @r[team=kids, tag=!selected] run function kah:cutscene/npc/set_name

@@ -8,6 +8,7 @@ execute if score @s settings matches 6 run function kah:settings/game/keys
 execute if score @s settings matches 7 run function kah:settings/game/start
 execute if score @s settings matches 8 run function kah:settings/game/items
 execute if score @s settings matches 9 run function kah:settings/game/lang
+execute if score @s settings matches 10 run function kah:settings/game/change_vote
 execute if score @s settings matches 101 run function kah:settings/admin/end
 execute if score @s settings matches 1001 run function kah:lang/ru
 execute if score @s settings matches 1002 run function kah:lang/debug

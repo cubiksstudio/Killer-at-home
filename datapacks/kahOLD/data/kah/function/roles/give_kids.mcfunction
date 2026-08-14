@@ -1,10 +1,10 @@
 attribute @s minecraft:movement_speed base set .122
 attribute @s minecraft:sneaking_speed base set .112
 execute if entity @s[scores={role=1}] run attribute @s minecraft:max_health base set 60
-execute if entity @s[scores={role=2}] run attribute @s minecraft:max_health base set 24
-execute if entity @s[scores={role=3}] run attribute @s minecraft:max_health base set 3
-execute if entity @s[scores={role=3}] run attribute @s minecraft:movement_speed base set .143
-execute if entity @s[scores={role=3}] run attribute @s minecraft:scale base set 0.5
+execute if entity @s[scores={role=2}] run 
+execute if entity @s[scores={role=3}] run 
+execute if entity @s[scores={role=3}] run 
+execute if entity @s[scores={role=3}] run 
 effect give @a instant_health 1 10 true
 
 

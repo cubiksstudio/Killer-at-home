@@ -1,1 +1,0 @@
-$data modify storage minecraft:temp Pos set from storage minecraft:keypos map$(map).key$(key).list[$(id)]

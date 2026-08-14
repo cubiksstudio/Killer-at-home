@@ -1,1 +1,0 @@
-$execute positioned as @n[tag=m$(m)tp$(c)] rotated as @s run tp @s ~ ~ ~ ~ ~

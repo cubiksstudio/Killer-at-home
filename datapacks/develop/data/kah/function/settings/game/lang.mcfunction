@@ -10,7 +10,7 @@ tellraw @s ["#| == ",{text:"Русский",click_event:{action:run_command,comm
 tellraw @s "#| == "
 tellraw @s ["#| == ",{text:"Debug",click_event:{action:run_command,command:"trigger settings set 1002"}}]
 tellraw @s "#| == "
-tellraw @s ["#| == ",{storage:"lang",nbt:"STbackButton",interpret:true,click_event:{action:run_command,command:"trigger settings set 1"}}]
+tellraw @s ["#| == ",{storage:"lang",nbt:"STbackButton",interpret:true,click_event:{action:run_command,command:"trigger settings set 1"},color:"#bf3fca"}]
 tellraw @s "#| == "
 tellraw @s "#|---------------------------"
 tellraw @s ""

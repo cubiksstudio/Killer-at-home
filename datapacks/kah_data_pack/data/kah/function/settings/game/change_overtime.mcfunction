@@ -1,21 +1,12 @@
 function kah:settings/op_check
-execute if score overtime timer matches 0 run data modify storage settings OverTime set value "10:00"
-execute if score overtime timer matches 0 run scoreboard players set overtime timer 12001
-execute if score overtime timer matches 12000 run data modify storage settings OverTime set value "8:00"
-execute if score overtime timer matches 12000 run scoreboard players set overtime timer 9601
-execute if score overtime timer matches 9600 run data modify storage settings OverTime set value "6:00"
-execute if score overtime timer matches 9600 run scoreboard players set overtime timer 7201
-execute if score overtime timer matches 7200 run data modify storage settings OverTime set value "5:00"
-execute if score overtime timer matches 7200 run scoreboard players set overtime timer 6001
-execute if score overtime timer matches 6000 run data modify storage settings OverTime set value "4:00"
-execute if score overtime timer matches 6000 run scoreboard players set overtime timer 4801
-execute if score overtime timer matches 4800 run data modify storage settings OverTime set value {text: "3:00", color: "yellow"}
-execute if score overtime timer matches 4800 run scoreboard players set overtime timer 3601
-execute if score overtime timer matches 3600 run data modify storage settings OverTime set value "2:00"
-execute if score overtime timer matches 3600 run scoreboard players set overtime timer 2401
-execute if score overtime timer matches 2400 run data modify storage settings OverTime set value "1:00"
-execute if score overtime timer matches 2400 run scoreboard players set overtime timer 1201
-execute if score overtime timer matches 1200 run data modify storage settings OverTime set value {text: "0:00", color: "red"}
-execute if score overtime timer matches 1200 run scoreboard players set overtime timer 1
-scoreboard players remove overtime timer 1
+execute if score overtime st matches 0 run function kah:settings/game/change_overtime/nested_execute_0
+execute if score overtime st matches 600 run function kah:settings/game/change_overtime/nested_execute_1
+execute if score overtime st matches 480 run function kah:settings/game/change_overtime/nested_execute_2
+execute if score overtime st matches 360 run function kah:settings/game/change_overtime/nested_execute_3
+execute if score overtime st matches 300 run function kah:settings/game/change_overtime/nested_execute_4
+execute if score overtime st matches 240 run function kah:settings/game/change_overtime/nested_execute_5
+execute if score overtime st matches 180 run function kah:settings/game/change_overtime/nested_execute_6
+execute if score overtime st matches 120 run function kah:settings/game/change_overtime/nested_execute_7
+execute if score overtime st matches 60 run function kah:settings/game/change_overtime/nested_execute_8
+scoreboard players remove overtime st 1
 function kah:settings/game/menu

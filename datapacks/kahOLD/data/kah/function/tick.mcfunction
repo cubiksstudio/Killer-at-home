@@ -13,7 +13,6 @@ execute as @e[type=item,nbt={OnGround:1b,Item:{count:1,components:{"minecraft:cu
 execute as @a[team=kids,nbt={SelectedItem:{id:"minecraft:player_head"}}] run function kah:traps/pickup
 
 #stone
-execute as @e[type=item,nbt={OnGround:1b,Item:{components:{"minecraft:custom_data":{trash:1}}}}] at @s as @e[predicate=kah:breakable_trap,limit=5] run function kah:traps/kill
 
 #display
 execute at @e[type=minecraft:marker,tag=smoke] run function kah:traps/display/smoke
@@ -106,7 +105,6 @@ execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s
 execute as @a[scores={role=4},team=kids] unless score @s hp = @s hp2 if score @s tstart matches ..0 run scoreboard players set @s tstart 600
 execute as @a store result score @s hp2 run scoreboard players get @s hp
 
-execute as @a[scores={block=1..}] run function kah:roles/util/attack_block
 
 #Dead
 execute at @e[tag=DiedOnly] as @a[distance=..5,team=!died] run kill @s
@@ -245,9 +243,6 @@ execute as @e[type=minecraft:mannequin,tag=npc] run rotate @s facing entity @p
 #execute at @e[type=pufferfish] run summon minecraft:interaction ~ ~ ~ {width:1.02,height:0.6}
 #kill @e[type=pufferfish]
 
-#execute at @e[type=bat] run summon minecraft:block_display ~ ~0.3 ~ {block_state: {Name: "minecraft:dead_bush"}, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.9f, 0.9f, 0.9f], translation: [-0.375f, -0.375f, -0.375f]}}
-#execute at @e[type=bat] run setblock ~ ~ ~ minecraft:acacia_leaves[persistent=true]
-#kill @e[type=bat]
 
 
-execute at @e[tag=barrier] run particle minecraft:dust{color:[0.24,0.78,0.91],scale:0.6} ~ ~2 ~ 2 0.9 0.1 1 4 force
+

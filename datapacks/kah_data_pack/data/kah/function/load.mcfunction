@@ -16,13 +16,14 @@ team modify kids friendlyFire false
 team modify kids nametagVisibility hideForOtherTeams
 team add murder
 team modify murder color red
-team modify murder prefix "\u1f5e1"
+team modify murder prefix "\U0001f5e1"
 team modify murder collisionRule never
 team modify murder friendlyFire false
 team modify murder seeFriendlyInvisibles true
 team modify murder nametagVisibility hideForOtherTeams
 scoreboard objectives add main dummy
 scoreboard objectives add round dummy
+scoreboard objectives add air dummy
 scoreboard objectives add op dummy
 scoreboard objectives add furmur dummy
 scoreboard objectives add st dummy
@@ -31,10 +32,20 @@ scoreboard objectives add hp2 dummy
 scoreboard objectives add vote dummy
 scoreboard objectives add mrole dummy
 scoreboard objectives add krole dummy
+scoreboard objectives add playerData dummy
 scoreboard objectives add settings trigger
 scoreboard objectives add st dummy
+scoreboard objectives add ready dummy
 scoreboard objectives add block minecraft.custom:minecraft.damage_blocked_by_shield
+scoreboard objectives add tp minecraft.used:minecraft.carrot_on_a_stick
+scoreboard objectives add tpLast dummy
+scoreboard objectives add died deathCount
 stopwatch create vote
-scoreboard players set stage main 0
+stopwatch create game
+stopwatch create smoke
+stopwatch create heal
+scoreboard players set 10 main 60
+scoreboard players set 10 main 10
+scoreboard players set playerData main 2
 function kah:lang/ru
 function kah:settings/reset

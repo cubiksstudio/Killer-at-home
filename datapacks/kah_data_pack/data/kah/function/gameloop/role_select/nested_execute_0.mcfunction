@@ -1,2 +1,10 @@
-team join murder @r
-execute if score gamemode main matches 4 run team join murder @r
+execute if block ~ ~-0.2 ~ minecraft:lime_wool run scoreboard players set @s krole 1
+execute if block ~ ~-0.2 ~ minecraft:purple_wool run scoreboard players set @s krole 2
+execute if block ~ ~-0.2 ~ minecraft:light_blue_wool run scoreboard players set @s krole 3
+execute if block ~ ~-0.2 ~ minecraft:light_gray_wool run scoreboard players set @s krole 4
+execute if block ~ ~-0.2 ~ minecraft:red_wool run scoreboard players set @s krole 5
+execute if block ~ ~-0.2 ~ minecraft:yellow_wool run scoreboard players set @s krole 6
+execute if block ~ ~-0.2 ~ minecraft:nether_wart_block run scoreboard players set @s mrole 1
+execute if block ~ ~-0.2 ~ minecraft:ancient_debris run scoreboard players set @s mrole 2
+execute if block ~ ~-0.2 ~ minecraft:blackstone run scoreboard players set @s mrole 3
+execute if block ~ ~-0.2 ~ minecraft:warped_wart_block run scoreboard players set @s mrole 4

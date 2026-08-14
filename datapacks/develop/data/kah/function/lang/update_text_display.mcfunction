@@ -35,18 +35,18 @@ execute as @e[tag=mag] run data modify entity @s text set value {storage:"lang",
 execute as @e[tag=magd] run data modify entity @s text set value {storage:"lang",nbt:"mrole4Description",interpret:true}
 
 
-execute as @e[tag=map0Title] run data modify entity @s text set value {storage:"lang",nbt:"map0",interpret:true}
-execute as @e[tag=map0Description] run data modify entity @s text set value {storage:"lang",nbt:"map0Description",interpret:true}
-execute as @e[tag=map1Title] run data modify entity @s text set value {storage:"lang",nbt:"map1",interpret:true}
-execute as @e[tag=map1Description] run data modify entity @s text set value {storage:"lang",nbt:"map1Description",interpret:true}
-execute as @e[tag=map2Title] run data modify entity @s text set value {storage:"lang",nbt:"map2",interpret:true}
-execute as @e[tag=map2Description] run data modify entity @s text set value {storage:"lang",nbt:"map2Description",interpret:true}
+execute as @e[tag=map0Title] run data modify entity @s text set value {storage:"lang",nbt:"map0",interpret:true,color:"#dfc695"}
+execute as @e[tag=map0Description] run data modify entity @s text set value {storage:"lang",nbt:"map0Description",interpret:true,color:"#dfc695"}
+execute as @e[tag=map1Title] run data modify entity @s text set value {storage:"lang",nbt:"map1",interpret:true,color:"#dfc695"}
+execute as @e[tag=map1Description] run data modify entity @s text set value {storage:"lang",nbt:"map1Description",interpret:true,color:"#dfc695"}
+execute as @e[tag=map2Title] run data modify entity @s text set value {storage:"lang",nbt:"map2",interpret:true,color:"#dfc695"}
+execute as @e[tag=map2Description] run data modify entity @s text set value {storage:"lang",nbt:"map2Description",interpret:true,color:"#dfc695"}
 
-execute as @e[tag=gm0Title] run data modify entity @s text set value {storage:"lang",nbt:"gamemode1",interpret:true}
-execute as @e[tag=gm0Description] run data modify entity @s text set value {storage:"lang",nbt:"gamemode1Description",interpret:true}
-execute as @e[tag=gm1Title] run data modify entity @s text set value {storage:"lang",nbt:"gamemode2",interpret:true}
-execute as @e[tag=gm1Description] run data modify entity @s text set value {storage:"lang",nbt:"gamemode2Description",interpret:true}
-execute as @e[tag=gm2Title] run data modify entity @s text set value {storage:"lang",nbt:"gamemode3",interpret:true}
-execute as @e[tag=gm2Description] run data modify entity @s text set value {storage:"lang",nbt:"gamemode3Description",interpret:true}
-execute as @e[tag=gm3Title] run data modify entity @s text set value {storage:"lang",nbt:"gamemode4",interpret:true}
-execute as @e[tag=gm3Description] run data modify entity @s text set value {storage:"lang",nbt:"gamemode4Description",interpret:true}
+execute as @e[tag=gm0Title] run data modify entity @s text set value {storage:"lang",nbt:"gamemode1",interpret:true,color:"#dfc695"}
+execute as @e[tag=gm0Description] run data modify entity @s text set value {storage:"lang",nbt:"gamemode1Description",interpret:true,color:"#dfc695"}
+execute as @e[tag=gm1Title] run data modify entity @s text set value {storage:"lang",nbt:"gamemode2",interpret:true,color:"#dfc695"}
+execute as @e[tag=gm1Description] run data modify entity @s text set value {storage:"lang",nbt:"gamemode2Description",interpret:true,color:"#dfc695"}
+execute as @e[tag=gm2Title] run data modify entity @s text set value {storage:"lang",nbt:"gamemode3",interpret:true,color:"#dfc695"}
+execute as @e[tag=gm2Description] run data modify entity @s text set value {storage:"lang",nbt:"gamemode3Description",interpret:true,color:"#dfc695"}
+execute as @e[tag=gm3Title] run data modify entity @s text set value {storage:"lang",nbt:"gamemode4",interpret:true,color:"#dfc695"}
+execute as @e[tag=gm3Description] run data modify entity @s text set value {storage:"lang",nbt:"gamemode4Description",interpret:true,color:"#dfc695"}

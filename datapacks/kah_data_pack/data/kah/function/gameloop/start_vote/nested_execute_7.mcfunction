@@ -8,4 +8,6 @@ execute if score vote5 main > voteMax main run function kah:gameloop/start_vote/
 execute if score vote6 main > voteMax main run function kah:gameloop/start_vote/nested_execute_5
 execute if score vote7 main > voteMax main run function kah:gameloop/start_vote/nested_execute_6
 scoreboard players operation gamemode main = vote main
-function kah:gameloop/role_select
+function kah:gameloop/role_select_start
+effect clear @a minecraft:invisibility
+execute as @e[type=minecraft:text_display, tag=gamemodeVote] run data modify entity @s[type=minecraft:text_display] see_through set value false

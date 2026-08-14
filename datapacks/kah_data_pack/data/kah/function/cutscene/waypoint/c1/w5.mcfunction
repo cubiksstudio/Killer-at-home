@@ -1,3 +1,2 @@
-scoreboard players set cutscene start 0
 function kah:cutscene/npc/clear
-function kah:start
+function kah:gameloop/start

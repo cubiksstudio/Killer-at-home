@@ -1,23 +1,29 @@
 function kah:settings/op_check
 
-execute if score maxGame timer matches 9600 run data modify storage settings MaxTime set value "20:00"
-execute if score maxGame timer matches 9600 run scoreboard players set maxGame timer 24001
+execute if score maxGame st matches 480:
+    data modify storage settings MaxTime set value "20:00 "
+    scoreboard players set maxGame st 1201
 
-execute if score maxGame timer matches 24000 run data modify storage settings MaxTime set value "17:00"
-execute if score maxGame timer matches 24000 run scoreboard players set maxGame timer 20401
+execute if score maxGame st matches 1200:
+    data modify storage settings MaxTime set value "17:00 "
+    scoreboard players set maxGame st 1021
 
-execute if score maxGame timer matches 20400 run data modify storage settings MaxTime set value "15:00"
-execute if score maxGame timer matches 20400 run scoreboard players set maxGame timer 18001
+execute if score maxGame st matches 1020:
+    data modify storage settings MaxTime set value "15:00 "
+    scoreboard players set maxGame st 901
 
-execute if score maxGame timer matches 18000 run data modify storage settings MaxTime set value {text:"13:00",color:yellow}
-execute if score maxGame timer matches 18000 run scoreboard players set maxGame timer 15601
+execute if score maxGame st matches 900:
+    data modify storage settings MaxTime set value {text:"13:00 ",color:yellow}
+    scoreboard players set maxGame st 781
 
-execute if score maxGame timer matches 15600 run data modify storage settings MaxTime set value "10:00"
-execute if score maxGame timer matches 15600 run scoreboard players set maxGame timer 12001
+execute if score maxGame st matches 780:
+    data modify storage settings MaxTime set value "10:00 "
+    scoreboard players set maxGame st 601
 
-execute if score maxGame timer matches 12000 run data modify storage settings MaxTime set value "8:00"
-execute if score maxGame timer matches 12000 run scoreboard players set maxGame timer 9601
+execute if score maxGame st matches 600:
+    data modify storage settings MaxTime set value "8:00  "
+    scoreboard players set maxGame st 481
 
 
-scoreboard players remove maxGame timer 1
+scoreboard players remove maxGame st 1
 function kah:settings/game/menu
