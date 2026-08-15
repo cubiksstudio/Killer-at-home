@@ -57,7 +57,7 @@ as @a:
         effect give @s minecraft:invisibility 5 1 false
         effect give @s minecraft:unluck 30 0 true
     scoreboard players operation @s hp2 = @s hp
-    if entity @s[team=kids,scores={krole=2}] if stopwatch heal 20.. run effect give @s minecraft:regeneration 1 2 true
+    if entity @s[team=kids,scores={krole=2}] if stopwatch heal 19.. run effect give @s minecraft:regeneration 1 1 true
     #block
     if entity @s[scores={block=1..}] run function kah:util/attack_block
     #lamp

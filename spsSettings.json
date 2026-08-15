@@ -1,9 +1,15 @@
 {
-  "gameType": "SPECTATOR",
+  "gameType": "ADVENTURE",
   "difficulty": "EASY",
   "difficultyLocked": false,
   "cheats": true,
   "invited": [
+    "b614cb51-0d85-4c41-94c8-e4c14272314a",
+    "baf5137e-bc8a-4a76-a314-95683fb0ab9e",
+    "2d92b5cf-d158-4b15-894a-f78d9e66e8a7",
+    "e6e090df-0700-4f1c-8f4f-fab4b3453164",
+    "c0f0be56-d879-49a3-8db7-840250e6e0f2",
+    "21a9cd0a-9a42-45d5-81db-6f95fac4f3a0",
     "075d2278-83b3-47b6-a5f9-d88ba98ebed3"
   ],
   "shareResourcePack": false,

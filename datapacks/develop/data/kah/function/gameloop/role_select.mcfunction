@@ -59,6 +59,7 @@ if entity @s[team=murder]:
 
 
 effect give @a instant_health 1 10 true
+effect clear invisibility
     
 
 if score players main = maxPlayers main:
