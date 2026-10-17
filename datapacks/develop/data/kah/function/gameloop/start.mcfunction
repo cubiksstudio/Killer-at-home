@@ -1,4 +1,5 @@
 scoreboard players set stage main 5
+scoreboard players set escape main 0
 scoreboard players operation maxTime main = maxGame st
 
 tp @a[team=murder] 106 -20 -41

@@ -24,7 +24,7 @@ as @a:
 
     #team stuff
     if entity @s[team=murder]:
-        effect give @s minecraft:instant_health 1 10
+        effect give @s minecraft:instant_health 1 10 true
         if entity @s[predicate=!kah:unluck]:
             effect clear @s minecraft:slowness
             effect clear @s minecraft:nausea
@@ -50,6 +50,7 @@ as @a:
         attribute @s minecraft:sneaking_speed base reset
         attribute @s minecraft:movement_speed base reset
         attribute @s minecraft:jump_strength base reset
+        effect give MorisReal minecraft:instant_health 1 10 true
 
     if score @s died matches 1.. run function kah:util/player/died
     #invisible guy role
@@ -65,15 +66,18 @@ as @a:
     if entity @s[nbt={SelectedItem:{id:"minecraft:lantern"}}] at @s run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 light[level=5] replace air strict
 
     #воздух
-    if entity @a[scores={air=0..}] at @s if block ~ ~-2 ~ minecraft:furnace run scoreboard players remove @s air 2
-    if entity @a[x=-35,y=-45,z=188,dx=8,dy=6,dz=143] run scoreboard players remove @s air 2
-    if entity @a[scores={air=..599}] run scoreboard players add @s air 1
-    if entity @a[scores={air=0}]:
+    if entity @s[scores={air=0..}] at @s if block ~ ~-2 ~ minecraft:furnace run scoreboard players remove @s air 3
+    if entity @s[x=-35,y=-45,z=188,dx=8,dy=6,dz=143] run scoreboard players remove @s air 3
+    if entity @s[scores={air=..599}] run scoreboard players add @s air 2
+    if entity @s[scores={air=0}]:
         effect give @s minecraft:instant_damage
         scoreboard players set @s air 200
-    if entity @a[scores={air=200}]:
+    if entity @s[scores={air=200}]:
         title @s subtitle "Тебе становиться плохо!"
         title @s title ""
+
+    #Выход
+    at @s[team=kids] if entity @e[tag=exit,type=marker,distance=..3] run function kah:util/player/exit
 
 effect give @a minecraft:saturation 10 1 true
 

@@ -1,1 +1,0 @@
-$scoreboard players set $(furmur) furmur 1

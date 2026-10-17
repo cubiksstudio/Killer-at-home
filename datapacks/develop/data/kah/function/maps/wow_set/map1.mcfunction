@@ -15,7 +15,7 @@ summon minecraft:item_display -0.25 -43.0 13.0 {item: {components: {"minecraft:p
 #door7
 summon minecraft:item_display -22.0 -36.9375 2.0 {item: {components: {"minecraft:profile": {id: [I; -1736126546, -1040234236, -1582089113, 574389163], properties: [{name: "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmE1NmZhYjA3ZWU5NGU0NjIxNGUxMzg4NDI0ZTA5NjU1NmFkM2QxMGM2YzFjYjUyMzEzMzc0MmZhNTgyNDE1NSJ9fX0="}]}}, count: 1, id: "minecraft:player_head"}, transformation: {left_rotation: [0.0f, 0.99862957f, -0.05233597f, 0.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.59999925f, 0.5999997f, 0.59999925f], translation: [0.0f, 0.0f, 0.0f]},Tags:["lock"]}
 #door8
-summon minecraft:item_display -35.4375 -38 8.6875 {item: {components: {"minecraft:profile": {id: [I; -1736126546, -1040234236, -1582089113, 574389163], properties: [{name: "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDBlYzY0MjUzOGYxMjQ0MGMyY2FkMTljY2NjNzA5ZGEyNDYyNzU2YTVmY2ZjNjk4ZmU3MDJkNjJhM2Y3Y2Q1ZSJ9fX0="}]}}, count: 1, id: "minecraft:player_head"}, transformation: {left_rotation: [0.05233597f, 0.0f, 0.0f, 0.99862957f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.59999925f, 0.5999997f, 0.59999925f], translation: [0.0f, 0.0f, 0.0f]},Tags:["lock"]}
+summon minecraft:item_display -35.25 -37.0 8.0 {item: {components: {"minecraft:profile": {id: [I; -1736126546, -1040234236, -1582089113, 574389163], properties: [{name: "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDBlYzY0MjUzOGYxMjQ0MGMyY2FkMTljY2NjNzA5ZGEyNDYyNzU2YTVmY2ZjNjk4ZmU3MDJkNjJhM2Y3Y2Q1ZSJ9fX0="}]}}, count: 1, id: "minecraft:player_head"}, transformation: {left_rotation: [0.05233597f, 0.0f, 0.0f, 0.99862957f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.59999925f, 0.5999997f, 0.59999925f], translation: [0.0f, 0.0f, 0.0f]},Tags:["lock"]}
 #door9
 summon minecraft:item_display -11.0 -48.9375 14.0 {item: {components: {"minecraft:profile": {id: [I; -1736126546, -1040234236, -1582089113, 574389163], properties: [{name: "textures", value: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDY2ZWZmM2Q1YjdhYjEwMjE1MzFjMmFjNDU2NmJlYTVlMWZlOTg0ODdmNzgxZDRmMWVmMzdmYjYzN2Y4ODJiOCJ9fX0="}]}}, count: 1, id: "minecraft:player_head"}, transformation: {left_rotation: [0.0f, 0.99862957f, -0.052335963f, 0.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [0.599999f, 0.5999991f, 0.5999979f], translation: [0.0f, 0.0f, 0.0f]},Tags:["lock"]}
 #door10
@@ -34,7 +34,7 @@ summon minecraft:interaction -0.5 -44.0 13.6875 {width:1.5,height:2,data:{key:4}
 summon minecraft:interaction -47.0 -38.0 43.0 {width:2.2,height:2,data:{key:5},Tags:["door"]}
 summon minecraft:interaction -26.0 -38.0 56.0 {width:2.2,height:2,data:{key:6},Tags:["door"]}
 summon minecraft:interaction -22.0 -38.0 1.0 {width:2.2,height:2,data:{key:7},Tags:["door"]}
-summon minecraft:interaction -35.0 -38.0 8.5 {width:1.5,height:2,data:{key:8},Tags:["door"]}
+summon minecraft:interaction -35.4375 -38.0 8.6875 {width:1.5,height:2,data:{key:8},Tags:["door"]}
 summon minecraft:interaction -11.0 -50.0 13.0 {width:2.2,height:2,data:{key:9},Tags:["door"]}
 summon minecraft:interaction -26.0 -50.0 7.0 {width:2.2,height:2,data:{key:10},Tags:["door"]}
 summon minecraft:interaction 32.0 -45.0 16.0 {width:2.2,height:3,data:{key:11},Tags:["door"]}

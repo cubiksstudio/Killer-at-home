@@ -1,1 +1,0 @@
-$data modify storage temp mapName set value {storage:"minecraft:lang",nbt:"map$(map)",interpret:true}

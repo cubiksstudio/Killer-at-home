@@ -75,7 +75,7 @@ storageLang = {
     "key16" : {text:"кладовой в саду",color:"#3e7e19"},
     "key17" : {text:"прихожей",color:"#d3df66"},
     "key18" : {text:"сарая",color:"#bfbd3f"},
-    "key19" : {text:"кладовки",color:"#93e6d1"},
+    "key19" : {text:"кладовой",color:"#93e6d1"},
     "key20" : {text:"комнаты слуг",color:"#e197f0"},
 
     "openGate" : "открыл ворота! Направляйся к выходу!",
@@ -125,6 +125,7 @@ storageLang = {
     "STmapButton" : "Запретить карту",
     "STmodeButton" : "Запретить режим",
     "STbackButton" : "Назад",
+    "itemLimit" : "Я не могу унести больше предметов",
 }
 
 
