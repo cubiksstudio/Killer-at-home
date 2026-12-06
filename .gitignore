@@ -18,3 +18,7 @@ dimensions/minecraft/overworld/data/silk-persistence/
 dimensions/minecraft/the_nether/
 dimensions/minecraft/the_end/
 session.lock
+/voxy
+/players
+dimensions/minecraft/overworld/data/minecraft/raids.dat
+level.dat_old
