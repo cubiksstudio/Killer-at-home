@@ -17,3 +17,4 @@ players/
 dimensions/minecraft/overworld/data/silk-persistence/
 dimensions/minecraft/the_nether/
 dimensions/minecraft/the_end/
+session.lock

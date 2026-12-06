@@ -40,6 +40,7 @@ scoreboard objectives add block minecraft.custom:minecraft.damage_blocked_by_shi
 scoreboard objectives add tp minecraft.used:minecraft.carrot_on_a_stick
 scoreboard objectives add tpLast dummy
 scoreboard objectives add died deathCount
+scoreboard objectives add hide dummy
 stopwatch create vote
 stopwatch create game
 stopwatch create smoke

@@ -24,11 +24,14 @@ as @a:
 
     #team stuff
     if entity @s[team=murder]:
+        clear @s minecraft:glass_bottle
+        if entity @s[tag=newMurder] run function kah:gameloop/murder_start
         effect give @s minecraft:instant_health 1 10 true
         if entity @s[predicate=!kah:unluck]:
             effect clear @s minecraft:slowness
             effect clear @s minecraft:nausea
             effect clear @s minecraft:blindness
+            effect clear @s minecraft:darkness
             attribute @s minecraft:attack_knockback base set 1
             attribute @s minecraft:jump_strength base reset
         
@@ -42,6 +45,10 @@ as @a:
 
         if entity @s[nbt={active_effects:[{id:"minecraft:invisibility"}]}] run item replace entity @s armor.head with air
         execute if score @s tp matches 1.. run function kah:util/player/teleport
+        if score gamemode main matches 1:
+            effect give @s minecraft:darkness 2 99 true
+            effect give @s minecraft:glowing 2 1 true
+            effect give @s minecraft:speed 2 0 true
 
     if entity @a[team=lobby]:
         attribute @s minecraft:scale base reset
@@ -50,20 +57,38 @@ as @a:
         attribute @s minecraft:sneaking_speed base reset
         attribute @s minecraft:movement_speed base reset
         attribute @s minecraft:jump_strength base reset
-        effect give MorisReal minecraft:instant_health 1 10 true
-
+        effect give @a minecraft:instant_health 2 10 true
+    
     if score @s died matches 1.. run function kah:util/player/died
-    #invisible guy role
-    if entity @s[team=kids,scores={krole=4},predicate=!kah:unluck] unless score @s hp = @s hp2:
-        effect give @s minecraft:invisibility 5 1 false
-        effect give @s minecraft:unluck 30 0 true
-    scoreboard players operation @s hp2 = @s hp
-    if entity @s[team=kids,scores={krole=2}] if stopwatch heal 19.. run effect give @s minecraft:regeneration 1 1 true
+    #kids
+    if entity @s[team=kids]:
+        if entity @s[scores={krole=4},predicate=!kah:unluck] unless score @s hp = @s hp2 unless score gamemode main matches 3:
+            effect give @s minecraft:invisibility 5 1 false
+            effect give @s minecraft:unluck 30 0 true
+        scoreboard players operation @s hp2 = @s hp
+        if entity @s[scores={krole=2}] unless score gamemode main matches 3 if stopwatch heal 19.. run effect give @s minecraft:regeneration 1 1 true
+
+        #Выход
+        at @s[team=kids] if entity @e[tag=exit,type=marker,distance=..3] run function kah:util/player/exit
+
+        if score gamemode main matches 1:
+            effect give @s minecraft:speed 10 1 true
+            attribute @s minecraft:max_health base set 1
+            execute store result score @s hide run stopwatch query minecraft:game
+            if stopwatch minecraft:game 60.. if score stage main matches 4..:
+                effect give @s minecraft:slowness 2 10 true
+                effect give @s minecraft:unluck 2 10 true
+                attribute @s minecraft:jump_strength base set 0
+
     #block
     if entity @s[scores={block=1..}] run function kah:util/attack_block
     #lamp
-    at @s run fill ~-3 ~-3 ~-3 ~3 ~3 ~3 air replace light[level=5] strict
-    if entity @s[nbt={SelectedItem:{id:"minecraft:lantern"}}] at @s run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 light[level=5] replace air strict
+    at @s:
+        fill ~-3 ~-3 ~-3 ~3 ~3 ~3 air replace light[level=5] strict
+        if entity @s[nbt={SelectedItem:{id:"minecraft:lantern"}}] run fill ~-1 ~-1 ~-1 ~1 ~1 ~1 light[level=5] replace air strict
+
+        #interaction_block
+        #anchored eyes run function kah:util/player/interaction_block
 
     #воздух
     if entity @s[scores={air=0..}] at @s if block ~ ~-2 ~ minecraft:furnace run scoreboard players remove @s air 3
@@ -75,9 +100,6 @@ as @a:
     if entity @s[scores={air=200}]:
         title @s subtitle "Тебе становиться плохо!"
         title @s title ""
-
-    #Выход
-    at @s[team=kids] if entity @e[tag=exit,type=marker,distance=..3] run function kah:util/player/exit
 
 effect give @a minecraft:saturation 10 1 true
 
@@ -142,7 +164,9 @@ if score stage main matches 5:
 
     title @a actionbar [{storage:"temp",nbt:"timeColor",interpret:true,bold:true},{score:{name:"minutes",objective:"main"}},{score:{name:"minutes2",objective:"main"}},":",{score:{name:"seconds",objective:"main"}},{score:{name:"seconds2",objective:"main"}}]
     
-    if stopwatch minecraft:game 30..31 as @a[team=murder] run function kah:gameloop/murder_start
+    unless score gamemode main matches 1 if stopwatch minecraft:game 30..31 as @a[team=murder] run function kah:gameloop/murder_start
+    if score gamemode main matches 1 if stopwatch minecraft:game 60..61 as @a[team=murder] run function kah:gameloop/murder_start
+
     unless entity @a[team=kids] run function kah:gameloop/end
     unless entity @a[team=murder] run function kah:gameloop/end
     if score time main matches ..0 run function kah:gameloop/end

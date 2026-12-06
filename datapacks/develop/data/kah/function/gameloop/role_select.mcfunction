@@ -45,7 +45,7 @@ if entity @s[team=kids]:
     if entity @s[scores={krole=2}]:
         attribute @s minecraft:max_health base set 24
     if entity @s[scores={krole=3}]:
-        attribute @s minecraft:max_health base set 3
+        attribute @s minecraft:max_health base set 5
         attribute @s minecraft:scale base set 0.5
         attribute @s minecraft:movement_speed base set .143
     #if entity @s[scores={krole=5}]:

@@ -1,3 +1,5 @@
+attribute @s minecraft:scale base reset
+tag @s remove newMurder
 
 item replace entity @s hotbar.0 from block 75 -13 6 container.26
 
@@ -46,5 +48,5 @@ unless score infect main matches 1:
         item replace entity @s hotbar.8 from block 74 -13 6 container.12
 
 
-if score map main matches 1 run tp @s 11.5 -44 16.0 90 0
-if score map main matches 2 run tp @s -30 -36 190.0 90 0
+data modify storage minecraft:temp type set value "Murder"
+function kah:util/player/teleport_to_spawn with storage minecraft:temp

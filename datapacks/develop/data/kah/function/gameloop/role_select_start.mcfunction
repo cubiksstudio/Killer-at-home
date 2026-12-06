@@ -20,4 +20,5 @@ tp @a[team=kids] 74.0 -26 -48 180 0
 function kah:gameloop/clear
 execute store result storage minecraft:temp map int 1 run scoreboard players get map main
 function kah:maps/set with storage minecraft:temp
-function kah:maps/keyspawn with storage temp
+unless score gamemode main matches 1:
+    function kah:maps/keyspawn with storage temp

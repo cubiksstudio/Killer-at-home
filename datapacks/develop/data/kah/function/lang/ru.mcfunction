@@ -178,11 +178,11 @@ for i in storageLang.items():
 n = 0
 for i in itemLang:
     if i[0] == 1:
-        data modify block (75-n//27) -13 6 Items[(n%27)].components."minecraft:custom_name".text set value i[1]
+        data modify block (75-n//27) -13 6 Items[(n%27)].components."minecraft:custom_name".fallback set value i[1]
     else:
-        data modify block (75-n//27) -13 6 Items[(n%27)].components."minecraft:item_name".text set value i[0]
+        data modify block (75-n//27) -13 6 Items[(n%27)].components."minecraft:item_name".fallback set value i[0]
         if len(i) == 2:
-            data modify block (75-n//27) -13 6 Items[(n%27)].components."minecraft:item_name".extra[0].text set value i[1]
+            data modify block (75-n//27) -13 6 Items[(n%27)].components."minecraft:item_name".with[0].fallback set value i[1]
     n+=1
 
 function kah:lang/update_text_display

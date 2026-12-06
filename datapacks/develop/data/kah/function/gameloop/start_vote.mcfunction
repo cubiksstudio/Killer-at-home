@@ -35,9 +35,7 @@ if score stage main matches 1:
     scoreboard players set stage main 2
     tp @a 85 -26 -17 90 0
 
-    if score map main matches 1 run forceload add 22 57 -52 -25
-    if score map main matches 2 run forceload add -15 201 -44 172
-    if score map main matches 3 run forceload add 5 -106 -137 -250
+    function kah:maps/forceload
 
 
 #map vote
@@ -47,3 +45,6 @@ if score stage main matches 0:
     forceload remove all
     scoreboard players set stage main 1
     tp @a 67 -26 -17 90 0
+
+scoreboard objectives setdisplay sidebar
+team modify murder nametagVisibility never

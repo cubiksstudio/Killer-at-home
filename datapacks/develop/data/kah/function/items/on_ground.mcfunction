@@ -18,11 +18,12 @@ if entity @s[nbt={Item:{count:1,components:{"minecraft:custom_data":{Trap:1}}}}]
 if entity @s[nbt={Item:{count:1,components:{"minecraft:custom_data":{Trap:5}}}}] unless entity @e[tag=noCap,distance=..2]  run function kah:items/make_trap with entity @s
 
 if entity @s[nbt={Item:{components:{"minecraft:custom_data":{trash:1}}}}] at @s:
-        as @e[tag=trapB,limit=5]:
-            execute at @s run playsound minecraft:block.copper_trapdoor.open
+        if entity @e[tag=trapB,distance=..2]:
+            as @e[tag=trapB,limit=5,sort=nearest,distance=..2]:
+                execute at @s run playsound minecraft:block.copper_trapdoor.open master @a ~ ~ ~
+                kill @s
+                kill @n[type=interaction,tag=itemInteraction]
+            data remove entity @s Item
             kill @s
-            kill @n[type=interaction,tag=itemInteraction]
-        data remove entity @s Item
-        kill @s
 
 function kah:items/make_display with entity @s

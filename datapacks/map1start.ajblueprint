@@ -1,0 +1,37 @@
+{
+	"meta": {
+		"format": "animated-java:format/blueprint",
+		"format_version": "1.10.2",
+		"uuid": "404150f1-0b86-6af7-3c92-f0004748c923",
+		"save_location": "",
+		"last_used_blueprint_id": ""
+	},
+	"resolution": {
+		"width": 16,
+		"height": 16
+	},
+	"blueprint_settings": {
+		"blueprint_id": "kahaj:map1start",
+		"render_box": [48, 48],
+		"resource_pack_export_mode": "none",
+		"data_pack_export_mode": "zip",
+		"target_minecraft_version": "26.3",
+		"data_pack": "D:\\PrismLauncher\\instances\\.Карты\\.minecraft\\saves\\Killer at home\\datapacks\\kahaj.zip",
+		"custom_rig_entity_tags": "cutsceneNPC"
+	},
+	"elements": [],
+	"groups": [],
+	"outliner": [],
+	"textures": [],
+	"variants": {
+		"default": {
+			"name": "default",
+			"display_name": "Default",
+			"uuid": "8083cfa7-554c-088d-ad73-7169c75bd7ef",
+			"texture_map": {},
+			"excluded_nodes": [],
+			"is_default": true
+		},
+		"list": []
+	}
+}

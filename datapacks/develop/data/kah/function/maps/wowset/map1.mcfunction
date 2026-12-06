@@ -38,7 +38,7 @@ summon minecraft:interaction -35.4375 -38.0 8.6875 {width:1.5,height:2,data:{key
 summon minecraft:interaction -11.0 -50.0 13.0 {width:2.2,height:2,data:{key:9},Tags:["door"]}
 summon minecraft:interaction -26.0 -50.0 7.0 {width:2.2,height:2,data:{key:10},Tags:["door"]}
 summon minecraft:interaction 32.0 -45.0 16.0 {width:2.2,height:3,data:{key:11},Tags:["door"]}
-summon minecraft:interaction 32.44 -45.00 16.00 {width:2.2,height:3,data:{key:18},Tags:["door"]}
+summon minecraft:interaction 15.50 -45.63 23.88 {width:2.2,height:3,data:{key:18},Tags:["door"]}
 summon minecraft:interaction -53.5 -38.0 6.5 {width:1.5,height:2,data:{key:19},Tags:["door"]}
 summon minecraft:interaction -2.0 -38.0 -7.0 {width:2.2,height:2,data:{key:20},Tags:["door"]}
 
@@ -62,6 +62,16 @@ execute positioned -41 -46 10 run function kah:doors/gate_set {key:10,block:"iro
 execute positioned -28 -50 -8 run function kah:doors/gate_set {key:10,block:"iron_bars",pos:[-0.8,-0.5,-0.5],prop:{east: "false", north: "true", south: "true", waterlogged: "false", west: "false"}}
 execute positioned -26 -50 -8 run function kah:doors/gate_set {key:10,block:"iron_bars",pos:[-0.2,-0.5,-0.5],prop:{east: "false", north: "true", south: "true", waterlogged: "false", west: "false"}}
 execute positioned -8 -50 8 run function kah:doors/gate_set {key:11,block:"iron_bars",pos:[-0.8,-0.5,-0.5],prop:{east: "false", north: "true", south: "true", waterlogged: "false", west: "false"}}
+
+execute positioned -18.5 -37.5 -21.5 run setblock ~ ~ ~ air
+execute positioned -12.5 -37.5 -23.5 run setblock ~ ~ ~ air
+execute positioned -8.5 -34.5 -20.5 run setblock ~ ~ ~ air
+execute positioned -36.5 -43.5 13.5 run setblock ~ ~ ~ air
+execute positioned -21.5 -37.5 29.5 run setblock ~ ~ ~ air
+execute positioned -21.5 -37.5 29.5 run setblock ~ ~ ~ air
+execute positioned -27.5 -37.5 35.5 run setblock ~ ~ ~ air
+execute positioned -19.5 -37.5 33.5 run setblock ~ ~ ~ air
+execute positioned -45.5 -31.5 16.5 run setblock ~ ~ ~ air
 
 
 

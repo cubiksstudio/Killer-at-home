@@ -8,4 +8,4 @@ if score stage main matches 5:
 
     if score infect main matches 1:
         team join murder
-        function kah:gameloop/murder_start
+        tag @s add newMurder

@@ -1,0 +1,2 @@
+$summon minecraft:mannequin ~ ~ ~ {Rotation:$(Rotation),attributes:$(attributes),Tags:["clone"],profile:{id:$(UUID)},Health:20,Team:murder,active_effects:[{id:"minecraft:invisibility",amplifier:1,duration:99999,ambient:false,show_particles:false}],data:{id:$(UUID)}}
+$summon minecraft:interaction ~ ~ ~ {Tags:["CloneKill"],width:0.8,height:1.8,data:{id:$(UUID)}}

@@ -1,1 +1,1 @@
-$summon minecraft:item $(x) $(y) $(z) {Item:{id:"$(itemId)",components:$(components)}}
+$summon minecraft:item $(x) $(y) $(z) {Item:$(item)}
