@@ -2,9 +2,7 @@ path = input()
 with open(path, "r", encoding="utf-8") as f:
     lines = f.readlines()
 
-offx = int(input())
-offy = int(input())
-offz = int(input())
+off = list(map(int,list(input().split())))
 
 new_lines = []
 for line in lines:
@@ -15,20 +13,22 @@ for line in lines:
         new_lines.append(line)
         continue
     
-    offset = 0
+    offset = 1
     if spl[0] in ["execute","summon"]:
-        offset = 1
+        offset = 2
 
-    spl[1+offset] = str( float(spl[1+offset]) + offx )
-    spl[2+offset] = str( float(spl[2+offset]) + offy )
-    spl[3+offset] = str( float(spl[3+offset]) + offz )
+    for i in range(3):
+        if spl[i+offset].find(".") == -1:
+            spl[i+offset] = str( int(spl[i+offset].replace(".0","")) + off[i] )
+        else:
+            spl[i+offset] = str( float(spl[i+offset]) + off[i] )
     
-    if spl[0] in ["fill","cloneclone"]:
-        spl[4] = str( float(spl[4]) + offx )
-        spl[5] = str( float(spl[5]) + offy )
-        spl[6] = str( float(spl[6]) + offz )
+    if spl[0] in ["fill","clone"]:
+        spl[4] = str( int(spl[4]) + off[0] )
+        spl[5] = str( int(spl[5]) + off[1] )
+        spl[6] = str( int(spl[6]) + off[2] )
 
-    new_line = " ".join(spl).replace(".0","") + "\n"
+    new_line = " ".join(spl) + "\n"
     new_lines.append(new_line)
 
 
