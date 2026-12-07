@@ -20,10 +20,10 @@ as @a:
     if entity @s[team=kids,predicate=!kah:unluck] run function kah:items/traps/clear
 
     unless score @s playerData = playerData main run function kah:util/player/reset
-    clear @s[team=lobby] minecraft:stick
+    clear @s[team=!kids] minecraft:stick
 
     #team stuff
-    if entity @s[team=murder]:
+    if entity @s[team=murder]: # murder
         clear @s minecraft:glass_bottle
         if entity @s[tag=newMurder] run function kah:gameloop/murder_start
         effect give @s minecraft:instant_health 1 10 true
@@ -38,10 +38,10 @@ as @a:
         if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{tpj:1}}}}] run function kah:util/player/teleport
         if entity @s[nbt={SelectedItem:{components:{"minecraft:custom_data":{tpj:2}}}}] run function kah:util/player/teleport_reset
 
-        item replace entity @s[scores={mrole=1}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[1]},item_name=[{text:"Маска ",color:dark_red},{text:"медведя",color:"#6b3c10",bold:true}]]
-        item replace entity @s[scores={mrole=2}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[2]},item_name=[{text:"Маска ",color:dark_red},{text:"лисы",color:"#d36f12",bold:true}]]
-        item replace entity @s[scores={mrole=3}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[3]},item_name=[{text:"Маска ",color:dark_red},{text:"жабы",color:"#2b5f0c",bold:true}]]
-        item replace entity @s[scores={mrole=4}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[4]},item_name=[{text:"Маска ",color:dark_red},{text:"зайца",color:"#b9ccd4",bold:true}]]
+        item replace entity @s[scores={mrole=1}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[1]},item_name={translation:"item.mask",fallback:"%s mask",color:dark_red,with:[{translation:"item.mask.bear",fallback:"Bear",color:"#6b3c10",bold:true}]}]
+        item replace entity @s[scores={mrole=2}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[2]},item_name={translation:"item.mask",fallback:"%s mask",color:dark_red,with:[{translation:"item.mask.fox",fallback:"Fox",color:"#d36f12",bold:true}]}]
+        item replace entity @s[scores={mrole=3}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[3]},item_name={translation:"item.mask",fallback:"%s mask",color:dark_red,with:[{translation:"item.mask.frog",fallback:"Frog",color:"#2b5f0c",bold:true}]}]
+        item replace entity @s[scores={mrole=4}] armor.head with minecraft:stick[item_model="minecraft:acacia_button",custom_model_data={floats:[4]},item_name={translation:"item.mask",fallback:"%s mask",color:dark_red,with:[{translation:"item.mask.rabbit",fallback:"Rabbit",color:"#b9ccd4",bold:true}]}]
 
         if entity @s[nbt={active_effects:[{id:"minecraft:invisibility"}]}] run item replace entity @s armor.head with air
         execute if score @s tp matches 1.. run function kah:util/player/teleport

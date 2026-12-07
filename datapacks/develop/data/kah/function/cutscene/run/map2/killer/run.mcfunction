@@ -1,6 +1,5 @@
+function kah:cutscene/prepare
 
-function kah:cutscene/npc/clear
-tag @a remove selected
 
 function kah:util/map_name with storage temp
 

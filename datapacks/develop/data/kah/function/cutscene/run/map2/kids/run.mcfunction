@@ -1,6 +1,5 @@
+function kah:cutscene/prepare
 
-function kah:cutscene/npc/clear
-tag @a remove selected
 
 
 execute as @r[team=kids,tag=!selected] run function kah:cutscene/npc/set_name

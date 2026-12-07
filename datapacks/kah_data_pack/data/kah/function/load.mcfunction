@@ -49,5 +49,4 @@ scoreboard players set 10 main 60
 scoreboard players set 10 main 10
 scoreboard players set 1 main 1
 scoreboard players set playerData main 2
-function kah:lang/ru
-function kah:settings/reset
+function kah:lang/en

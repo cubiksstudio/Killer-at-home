@@ -1,6 +1,4 @@
-
-function kah:cutscene/npc/clear
-tag @a remove selected
+function kah:cutscene/prepare
 
 execute as @r[team=kids,tag=!selected] run function kah:cutscene/npc/set_name
 execute as @n[type=item_display,tag=npcMarker,nbt={data:{id:0}}] unless entity @n[tag=crutch,nbt={text:""}] run function kah:cutscene/npc/summon_npc
@@ -28,6 +26,5 @@ execute as @n[type=item_display,tag=npcMarker,nbt={data:{id:7}}] unless entity @
 
 gamemode spectator @a
 
-function kah:maps/doorset/map1
 
 function kah:cutscene/camera/tp {c:1,w:1}

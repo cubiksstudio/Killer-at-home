@@ -1,2 +1,2 @@
-title @a subtitle [{selector:"@s",color:"#62e8ec",bold:true},{storage:"lang",nbt:"openGate",interpret:true}]
-title @a title {storage:"lang",nbt:"openGateTittle",interpret:true}
+title @a subtitle [{translation:"door.gate.subtitle",fallback:{storage:"lang",nbt:"door.gate.subtitle",interpret:true},with:[{selector:"@s",color:"#62e8ec",bold:true}]}]
+title @a title {translation:"door.gate.tittle",fallback:{storage:"lang",nbt:"door.gate.tittle",interpret:true}}

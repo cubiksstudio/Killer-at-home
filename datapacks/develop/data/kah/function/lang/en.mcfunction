@@ -56,7 +56,7 @@ storageLang = {
     "gamemode4" : "Двойной",
     "gamemoed4Description" : "На карте два маньяка, вдвое сложнее и вдвое больше веселья",
     
-    "needKeyFrom" : "Нужен ключ от ",
+    "key.need" : "Нужен ключ от %s!",
     "key1" : {text:"входной двери",color:"#d67b5b"},
     "key2" : {text:"гостевой комнаты",color:"#81a5c4"},
     "key3" : {text:"офиса",color:"#caa731"},
@@ -74,12 +74,12 @@ storageLang = {
     "key15" : {text:"сада",color:"#5bc21f"},
     "key16" : {text:"кладовой в саду",color:"#3e7e19"},
     "key17" : {text:"прихожей",color:"#d3df66"},
-    "key18" : {text:"сарая",color:"#bfbd3f"},
+    "key18" : {text:"сарая",color:"#defcaf"},
     "key19" : {text:"кладовой",color:"#93e6d1"},
     "key20" : {text:"комнаты слуг",color:"#e197f0"},
 
-    "openGate" : "открыл ворота! Направляйся к выходу!",
-    "openGateTittle" : "Ворота открыты!",
+    "door.gate.subtitle" : "%s открыл ворота! Направляйся к выходу!",
+    "door.gate.tittle" : "Ворота открыты!",
 #  Символов в строке 53    "-----------------------------------------------------"   \/ 45 cимволов    
    # "gameEnd" : {text:   "#|  == ",extra:[{text:"Конец игры",bold:true}]},
    # "opEnd" : {text:   "#|  == ",extra:[{text:"Оператор закончил игру", color:"aqua"}]},
