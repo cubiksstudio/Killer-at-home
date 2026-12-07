@@ -1,1 +1,1 @@
-$summon minecraft:item $(x) $(y) $(z) {Item:$(item)}
+$execute positioned $(x) $(y) $(z) align xz positioned ~.5 ~ ~.5 run summon minecraft:item ~ ~ ~ {Item:$(item),Rotation:[$(rot),0],Motion:[$(offX),0.2,$(offZ)]}

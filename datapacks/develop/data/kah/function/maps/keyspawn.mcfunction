@@ -21,9 +21,9 @@ $function kah:doors/keys/summon {map:$(map),key:20,x:75,id:19}
 
 for i in range(12):
     $execute if score items st matches 1 run function kah:doors/keys/summon {map:$(map),key:h,x:75,id:21}
-for i in range(8):
+for i in range(12):
     $execute if score items st matches 1 run function kah:doors/keys/summon {map:$(map),key:s,x:75,id:22}
-for i in range(8):
+for i in range(12):
     $execute if score items st matches 1 run function kah:doors/keys/summon {map:$(map),key:r,x:75,id:23}
-for i in range(8):
+for i in range(12):
     $execute if score items st matches 1 run function kah:doors/keys/summon {map:$(map),key:c,x:75,id:24}

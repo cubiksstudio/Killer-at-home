@@ -1,4 +1,5 @@
 forceload add 0 0
+forceload add 74 6
 if score map main matches 1:
     forceload add -742 43 -824 -42
 if score map main matches 2:
