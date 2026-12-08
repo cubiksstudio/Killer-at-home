@@ -1,0 +1,1 @@
+$place template kah:parkour_$(name) 100 -27 $(z) none

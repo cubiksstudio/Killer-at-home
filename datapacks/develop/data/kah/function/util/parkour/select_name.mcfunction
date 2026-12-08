@@ -1,0 +1,1 @@
+$data modify storage minecraft:temp Pos set from storage minecraft:parkour list[$(id)]
